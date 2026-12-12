@@ -4,7 +4,8 @@ description: >-
   Design, redesign, implement, repair, and verify frontend interfaces across web
   and native apps. Use for UI/UX briefs, project-specific fonts, color roles,
   layout, design systems, responsive and accessible UI, Figma or image-to-code,
-  visual assets, charts, 2D, motion, shaders, 3D, or browser and native UI testing.
+  interface cloning, logos, image/video assets, charts, 2D, motion, shaders, 3D,
+  or browser and native UI testing.
   Route each task to the smallest relevant set of playbooks and verify the real
   deliverable through the project's normal entry points.
 metadata:
@@ -31,6 +32,10 @@ Use this skill and its relative Markdown references in any host that supports Ag
 | Implement a frontend, responsive layout, or component | [Frontend implementation](references/frontend-implementation.md) |
 | Design or implement native mobile UI | [Native UI](references/native-ui.md) |
 | Work with Figma, mockups, images, or asset handoff | [Design assets](references/design-assets.md) |
+| Reproduce a website, screenshot or recorded UI with matching behavior | [Interface cloning](references/interface-cloning.md) |
+| Generate or edit website imagery | [Image generation](references/image-generation.md) |
+| Generate, render or integrate a website video | [Video assets](references/video-assets.md) |
+| Create or adapt logos, brand marks, favicons, icons and social previews | [Brand assets](references/brand-assets.md) |
 | Build or check 2D graphics, diagrams, and charts | [Graphics and charts](references/graphics-and-charts.md) |
 | Design interaction motion, scrolling effects, and transitions | [Motion](references/motion.md) |
 | Build or review 3D scenes, shaders, or web asset pipelines | [Web 3D](references/web-3d.md) |

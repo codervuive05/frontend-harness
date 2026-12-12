@@ -1,0 +1,13 @@
+{
+  "record_kind": "documentation-template-not-cli-validation",
+  "asset_id": "project-hero-or-brand-mark-v1",
+  "kind": "image",
+  "purpose": "Explain the asset's job in the target screen",
+  "placement": "Project route and component",
+  "source": {"type": "original", "reference": null, "usage_notes": "Record the actual source and applicable usage conditions"},
+  "production": {"tool": null, "provider": null, "job_id": null, "prompt_or_timeline": null, "status": "not-run"},
+  "delivery": {"master": null, "web_files": [], "width": null, "height": null, "duration_seconds": null, "fps": null, "poster": null, "captions": null, "alt_text": null},
+  "variants": [],
+  "checks": {"visual": "not-run", "brand_consistency": "not-run", "small_screen": "not-run", "playback_or_render": "not-run", "accessibility": "not-run"},
+  "notes": "Replace fields with observed facts. Remove inapplicable fields; use kind image, video, logo, icon or social-preview. This record does not trigger generation or validate media."
+}

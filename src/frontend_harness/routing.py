@@ -53,6 +53,17 @@ MODES = {
         "implement", "build", "design to code", "from figma", "chuyển thành code",
         "triển khai", "dựng giao diện", "viết code", "dựng web", "làm landing page", "code từ figma",
     )),
+    "clone": Rule("interface-cloning", (
+        "clone website", "clone a website", "clone this website", "clone ui", "clone giao diện",
+        "clone trang web", "clone this page", "replicate website", "reproduce this site",
+        "screenshot to code", "image to code", "dựng lại từ ảnh", "sao chép giao diện",
+    )),
+    "generate": Rule("design-assets", (
+        "generate image", "generate an image", "generate video", "generate a video",
+        "generate a hero image", "edit image", "edit an image", "remove background",
+        "create a logo", "tạo ảnh", "tạo video", "tạo logo", "tạo favicon", "chỉnh sửa ảnh",
+        "sinh ảnh", "sinh video", "render video", "render a video",
+    )),
     "fix": Rule("redesign-and-repair", (
         "fix", "broken", "overflow", "clipping", "sửa", "lỗi", "bị vỡ", "tràn chữ",
         "chỉnh giao diện",
@@ -86,6 +97,21 @@ CAPABILITIES = {
     "image": Rule("design-assets", (
         "mockup", "image", "illustration", "hero photo", "banner", "ảnh", "hình minh họa",
     )),
+    "ui-clone": Rule("interface-cloning", MODES["clone"].phrases),
+    "image-generation": Rule("image-generation", (
+        "generate image", "generate an image", "image generation", "text to image",
+        "generate a hero image", "edit image", "edit an image", "remove background",
+        "tạo ảnh", "sinh ảnh", "chỉnh sửa ảnh", "xóa nền", "đổi nền",
+    )),
+    "video": Rule("video-assets", (
+        "video", "clip", "remotion", "text to video", "image to video", "b roll",
+        "phim", "đoạn phim", "video nền",
+    )),
+    "brand-assets": Rule("brand-assets", (
+        "logo", "wordmark", "brand kit", "brandkit", "favicon", "app icon", "icon set",
+        "social preview", "open graph", "og image", "bộ nhận diện", "bộ icon",
+        "biểu trưng", "ảnh chia sẻ",
+    )),
     "graphics-2d": Rule("graphics-and-charts", (
         "2d", "canvas", "svg", "sprite", "pixel art", "p5", "đồ họa 2d",
     )),
@@ -116,6 +142,9 @@ CRITERIA = {
     "motion": "Check triggers, interruption, reduced motion and the effect on usability.",
     "3d": "Inspect rendered assets, input, loading, fallback and representative device performance.",
     "native": "Inspect affected states, platform controls and insets on supported native targets.",
+    "fidelity": "Compare reference and implementation at matching content, sizes and interaction states; document approximations.",
+    "media": "Inspect the actual generated/exported media, dimensions, playback or render, and its intended web placement.",
+    "brand": "Inspect exact identity, small-size legibility, light/dark variants and consistency at actual placements.",
 }
 
 CREATIVE_INTENT = Rule("visual-direction", ("create", "design", "make", "tạo", "thiết kế", "làm"))
@@ -123,6 +152,7 @@ DESIGN_ONLY = Rule("product-discovery", (
     "design only", "concept only", "mockup only", "no code", "chỉ thiết kế", "chỉ làm mockup",
     "chưa code", "không code", "không viết code", "không cần code",
 ))
+PROMPT_ONLY = Rule("design-assets", ("prompt only", "chỉ viết prompt", "chỉ tạo prompt"))
 SURFACES = {
     "marketing": ("landing", "marketing", "pricing", "portfolio", "trang giới thiệu"),
     "product-ui": ("dashboard", "admin", "settings", "form", "bảng quản trị", "cài đặt", "biểu mẫu"),
@@ -141,9 +171,10 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
     by_mode = {key: rule.matches(normalized) for key, rule in MODES.items()}
     by_cap = {key: rule.matches(normalized) for key, rule in CAPABILITIES.items()}
     selected = list(dict.fromkeys(modes)) or [key for key, matches in by_mode.items() if matches]
-    design_only = bool(DESIGN_ONLY.matches(normalized))
+    prompt_only = bool(PROMPT_ONLY.matches(normalized))
+    design_only = bool(DESIGN_ONLY.matches(normalized)) or prompt_only
     if design_only and not modes:
-        selected = [key for key in selected if key != "build"]
+        selected = [key for key in selected if key not in {"build", "clone"}]
         selected = list(dict.fromkeys(["plan", "design", *selected]))
     if not selected:
         by_mode["design"] = CREATIVE_INTENT.matches(normalized)
@@ -162,13 +193,15 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
         for key in selected_caps
         if key != "accessibility" and (
             key not in {"browser-ui", "responsive", "native-ui"}
-            or bool(modes_set & {"design", "build", "redesign", "fix"})
+            or bool(modes_set & {"design", "build", "redesign", "fix", "clone"})
         )
     )
+    if "clone" in modes_set:
+        references.append("frontend-implementation")
 
     planning_only = modes_set <= {"plan"}
-    implementation = bool(modes_set & {"build", "redesign", "fix", "audit", "test"}) and (
-        not design_only or bool(modes_set & {"build", "audit", "test"})
+    implementation = bool(modes_set & {"build", "redesign", "fix", "clone", "audit", "test"}) and (
+        not design_only or bool(modes_set & {"build", "clone", "audit", "test"})
     )
     if not planning_only or "accessibility" in cap_set:
         references.append("verification")
@@ -181,13 +214,16 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
         assessments.append("accessibility")
     if not planning_only:
         for supported_caps, criterion in (
-            ({"figma", "image"}, "assets"),
+            ({"figma", "image", "image-generation", "video", "brand-assets"}, "assets"),
+            ({"ui-clone"}, "fidelity"),
+            ({"image-generation", "video"}, "media"),
+            ({"brand-assets"}, "brand"),
             ({"graphics-2d", "charts"}, "graphics"),
             ({"motion"}, "motion"),
             ({"3d"}, "3d"),
             ({"native-ui"}, "native"),
         ):
-            if cap_set & supported_caps:
+            if cap_set & supported_caps and not (prompt_only and criterion == "media"):
                 assessments.append(criterion)
 
     return {
@@ -197,9 +233,11 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
             key for key, phrases in SURFACES.items() if Rule("", phrases).matches(normalized)
         ],
         "deliverable": (
+            "asset-brief" if prompt_only and not modes_set & {"build", "clone"} else
             "design-artifact" if design_only and "build" not in modes_set else
-            "frontend-change" if modes_set & {"build", "redesign", "fix"} else
+            "frontend-change" if modes_set & {"build", "redesign", "fix", "clone"} else
             "review-evidence" if modes_set & {"audit", "test"} else
+            "media-asset" if "generate" in modes_set else
             "design-artifact" if "design" in modes_set else "brief"
         ),
         "capabilities": selected_caps,

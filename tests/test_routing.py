@@ -8,6 +8,29 @@ from frontend_harness.routing import CAPABILITIES, MODES, suggest
 
 
 class RoutingTests(unittest.TestCase):
+    def test_media_deliverables_and_review_evidence_are_distinct(self):
+        generated = suggest("Tạo video logo outro cho website")
+        self.assertEqual(generated["deliverable"], "media-asset")
+        self.assertTrue({"assets", "media", "brand"} <= {c["id"] for c in generated["criteria"]})
+        review = suggest("Review logo và video trên website")
+        self.assertEqual(review["deliverable"], "review-evidence")
+        self.assertNotIn("generate", review["modes"])
+
+    def test_clone_is_not_generic_git_clone(self):
+        result = suggest("Clone giao diện website từ ảnh")
+        self.assertEqual(result["deliverable"], "frontend-change")
+        self.assertIn("fidelity", [c["id"] for c in result["criteria"]])
+        self.assertNotIn("clone", suggest("git clone repository")['modes'])
+        design = suggest("Chỉ thiết kế mockup để clone giao diện website, không code")
+        self.assertEqual(design["deliverable"], "design-artifact")
+        self.assertNotIn("clone", design["modes"])
+
+    def test_prompt_only_does_not_claim_generated_media(self):
+        result = suggest("Chỉ viết prompt tạo video cho website")
+        self.assertEqual(result["deliverable"], "asset-brief")
+        self.assertIn("references/video-assets.md", result["references"])
+        self.assertNotIn("media", [c["id"] for c in result["criteria"]])
+
     def test_vietnamese_mobile_fix_and_test(self):
         result = suggest("Sửa menu bị vỡ trên mobile rồi test lại")
         self.assertEqual(result["modes"], ["fix", "test"])

@@ -79,6 +79,17 @@ class CliTests(unittest.TestCase):
         error = self.cli("verify", "--run", "escape", expected=2)
         self.assertIn("project-relative", error)
 
+    def test_media_plan_records_blocked_generation_without_success_claim(self):
+        self.cli("init")
+        plan = self.cli("route", "Tạo video logo outro cho website", "--save")
+        self.assertEqual(plan["deliverable"], "media-asset")
+        report = self.cli("verify", "--record", "media", "blocked",
+                          "No video generation tool configured; no clip produced", "--save", expected=3)
+        criteria = {item["id"]: item for item in report["criteria"]}
+        self.assertEqual(criteria["media"]["status"], "blocked")
+        self.assertEqual(criteria["media"]["source"], "reported")
+        self.assertEqual(criteria["brand"]["status"], "not-run")
+
     def test_commands_and_observations_require_matching_names(self):
         self.cli("init")
         self.assertIn("unknown check", self.cli("verify", "--run", "missing", expected=2))

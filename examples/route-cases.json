@@ -1,5 +1,40 @@
 [
   {
+    "name": "Clone UI keeps fidelity and implementation without redesign",
+    "request": "Clone giao diện website từ URL rồi test trên mobile",
+    "modes": ["clone", "test"],
+    "include": ["interface-cloning", "frontend-implementation", "verification"],
+    "exclude": ["redesign-and-repair", "image-generation", "video-assets"]
+  },
+  {
+    "name": "Web image generation has its own asset path",
+    "request": "Tạo ảnh hero cho website du lịch",
+    "modes": ["generate"],
+    "include": ["image-generation", "design-assets", "verification"],
+    "exclude": ["interface-cloning", "web-3d"]
+  },
+  {
+    "name": "Logo video requires both brand and temporal checks",
+    "request": "Tạo video logo outro cho website",
+    "modes": ["generate"],
+    "include": ["brand-assets", "video-assets", "design-assets", "verification"],
+    "exclude": ["image-generation"]
+  },
+  {
+    "name": "Reference work does not force image generation",
+    "request": "Clone giao diện website, không tạo ảnh, không video",
+    "modes": ["clone"],
+    "include": ["interface-cloning", "frontend-implementation"],
+    "exclude": ["image-generation", "video-assets"]
+  },
+  {
+    "name": "Brand exports are first-class deliverables",
+    "request": "Tạo logo và favicon cho website",
+    "modes": ["generate"],
+    "include": ["brand-assets", "design-assets", "verification"],
+    "exclude": ["interface-cloning", "video-assets", "image-generation"]
+  },
+  {
     "name": "Scanned operational UI needs its own visual direction",
     "request": "Chọn font, phối màu và bố cục mới cho dashboard kiểm kê tiếng Việt",
     "modes": ["design"],
