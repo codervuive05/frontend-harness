@@ -13,7 +13,15 @@
 
 Agent chịu trách nhiệm diễn giải ý định, đọc code và giao diện thật, chọn công cụ có sẵn và quyết định hướng thiết kế phù hợp. CLI giúp gợi ý và lưu kết quả. Các playbook Markdown chạy được độc lập và không cần có Python hay CLI cài trong phiên agent.
 
-## Luồng làm việc
+## Nguyên tắc tổng hợp skill
+
+Frontend Harness là một skill độc lập được viết lại từ các bài học đã đối chiếu. Không tổ chức thành danh sách gọi skill của bên khác. Gom quy tắc trùng về brief, token, triển khai và kiểm chứng vào playbook chung; module chuyên biệt chỉ giữ quyết định riêng của nhiệm vụ và liên kết nội bộ tới phần chung.
+
+Chọn lọc cả hướng dẫn, dữ liệu và mã hỗ trợ hữu ích từ source đã nghiên cứu rồi tái cấu trúc theo nhu cầu của skill này; không cần nhập 100% source hay giữ nguyên cấu trúc upstream. Có thể viết lại, hợp nhất hoặc bỏ phần dư và lỗi. Nếu tái sử dụng mã hoặc dữ liệu cụ thể, giữ thông báo giấy phép và nguồn gốc tương ứng, kiểm tra tương thích và kiểm thử phần đã tích hợp.
+
+Khi các nguồn mâu thuẫn, chọn theo đầu ra và bối cảnh dự án: clone giữ độ trung thực, redesign cho phép đổi hướng; dashboard không bắt buộc ảnh mỗi section; logo vector không bị ép thành ảnh raster. Ghi nguồn tham khảo trong tài liệu đối chiếu, không biến tên repo nguồn thành một mode mới. Chỉ tách tài liệu khi có nội dung chuyên biệt cần nạp có điều kiện. Định tuyến chọn một tập nhỏ playbook và loại bỏ mục lặp.
+
+## Các bước thực hiện
 
 1. Đọc yêu cầu cùng brief, quy ước repo, token và giao diện hiện tại.
 2. Xác định mode, surface và đầu ra. Xem gợi ý CLI nếu có, rồi chỉnh theo ngữ cảnh.
