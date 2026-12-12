@@ -9,6 +9,8 @@ let reduced=reducedQuery.matches,queued=false,current=-1,disposed=false;
 let preloadTimer;
 const headings=products.map(card=>card.querySelector('h2'));
 const footers=products.map(card=>card.querySelector('footer'));
+const lastProgress=products.map(()=>null);
+const lastReduced=products.map(()=>null);
 function preloadNext(){
   clearTimeout(preloadTimer);
   preloadTimer=setTimeout(()=>{
@@ -31,16 +33,19 @@ function update(){
     const orientation=`0deg 0deg ${angle}deg`;
     // Let the renderer establish its source-matching camera/target from the
     // unrotated model first. Pre-load rotation changes auto-framing.
-    if(model.loaded&&model.orientation!==orientation)model.orientation=orientation;
+    const visible=Math.abs(offset-(i+1)*width)<width;
+    if(model.loaded&&(visible||reduced)&&model.orientation!==orientation)model.orientation=orientation;
+    const footer=footers[i];
+    const opacity=reduced?1:clamp(1-Math.abs(progress-.5)*10);
+    footer.inert=index!==i+1||(opacity<.99&&card.dataset.state!=='error');
+    if(lastProgress[i]===progress&&lastReduced[i]===reduced)return;
+    lastProgress[i]=progress;
+    lastReduced[i]=reduced;
     card.dataset.progress=String(progress);
     const revealLeft=clamp((.5-progress)*4)*100;
     const revealRight=clamp((progress-.5)*4)*100;
     headings[i].style.clipPath=reduced?'none':`inset(0% ${revealRight}% 0% ${revealLeft}%)`;
-    const opacity=reduced?1:clamp(1-Math.abs(progress-.5)*10);
-    const footer=footers[i];
     footer.style.opacity=String(opacity);
-    // Invisible credits must not become an invisible keyboard destination.
-    footer.inert=index!==i+1||(opacity<.99&&card.dataset.state!=='error');
   });
   document.querySelector('#previous').disabled=index<=0;
   document.querySelector('#next').disabled=index>=cards.length-1;

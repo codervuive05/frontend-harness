@@ -1,0 +1,49 @@
+{
+  "before": [
+    {
+      "frames": 179,
+      "span_ms": 3096.317967,
+      "presented_fps": 57.48763592663673,
+      "interval_p95_ms": 16.558594,
+      "first_model_ready_ms": 854.4065999958548
+    },
+    {
+      "frames": 171,
+      "span_ms": 2897.623281,
+      "presented_fps": 58.66877213290861,
+      "interval_p95_ms": 16.558541,
+      "first_model_ready_ms": 867.3635000013746
+    },
+    {
+      "frames": 172,
+      "span_ms": 2914.181717,
+      "presented_fps": 58.67856455294617,
+      "interval_p95_ms": 16.558229,
+      "first_model_ready_ms": 876.2657999977819
+    }
+  ],
+  "after": [
+    {
+      "frames": 168,
+      "span_ms": 2847.95026,
+      "presented_fps": 58.638664567126256,
+      "interval_p95_ms": 16.558334,
+      "first_model_ready_ms": 972.1866999971098
+    },
+    {
+      "frames": 171,
+      "span_ms": 2897.623957,
+      "presented_fps": 58.66875844580132,
+      "interval_p95_ms": 16.558386,
+      "first_model_ready_ms": 934.4240999998874
+    },
+    {
+      "frames": 168,
+      "span_ms": 2831.392603,
+      "presented_fps": 58.981576706478386,
+      "interval_p95_ms": 16.558282,
+      "first_model_ready_ms": 886.3272000016877
+    }
+  ],
+  "conditions": "PLE110 Chrome, portrait, USB localhost. Fresh documents, CDP cache disabled, no disk-cache/service-worker responses observed. Three 3-second ADB swipes per phase. SurfaceFlinger browser content presentation timestamps, not proof of unique WebGL renders. OS and GPU caches not cleared."
+}

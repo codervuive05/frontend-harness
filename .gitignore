@@ -9,3 +9,10 @@ dist/
 /evals/library-preview*.html
 /evals/projects/*/*.png
 /evals/projects/*/verification.json
+
+/.local-research/
+/docs/media-source-snapshot.json
+/docs/skill-consolidation.md
+/docs/upstream-design-skills.md
+/docs/upstream-media-skills.md
+/docs/sources.md
