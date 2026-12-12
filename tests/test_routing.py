@@ -1,0 +1,70 @@
+from pathlib import Path
+import re
+import unittest
+
+from frontend_harness.cli import skill_root
+from frontend_harness.routing import CAPABILITIES, MODES, suggest
+
+
+class RoutingTests(unittest.TestCase):
+    def test_vietnamese_mobile_fix_and_test(self):
+        result = suggest("Sửa menu bị vỡ trên mobile rồi test lại")
+        self.assertEqual(result["modes"], ["fix", "test"])
+        self.assertEqual(result["capabilities"], ["responsive"])
+        self.assertEqual(result["deliverable"], "frontend-change")
+        self.assertEqual(result["references"], [
+            "references/redesign-and-repair.md",
+            "references/frontend-implementation.md",
+            "references/verification.md",
+        ])
+
+    def test_multidomain_3d_landing(self):
+        result = suggest("Làm landing page mới có ảnh hero và hiệu ứng 3D rồi test trên mobile")
+        self.assertEqual(result["modes"], ["design", "build", "test"])
+        self.assertEqual(result["surfaces"], ["marketing", "immersive"])
+        self.assertEqual(set(result["capabilities"]), {"browser-ui", "responsive", "image", "motion", "3d"})
+        self.assertEqual(set(item["id"] for item in result["criteria"]), {
+            "direction", "render", "interaction", "accessibility", "assets", "motion", "3d",
+        })
+        self.assertEqual(len(result["references"]), len(set(result["references"])))
+
+    def test_color_font_layout_routes_to_own_playbook(self):
+        result = suggest("Chọn font, phối màu và bố cục cho công cụ chẩn đoán")
+        self.assertEqual(result["modes"], ["design"])
+        self.assertIn("visual-system", result["capabilities"])
+        self.assertIn("references/visual-direction.md", result["references"])
+        self.assertEqual([item["id"] for item in result["criteria"]], ["direction"])
+
+    def test_design_only_keeps_assets_without_runtime_criteria(self):
+        result = suggest("Chỉ thiết kế mockup Figma cho dashboard, không viết code")
+        self.assertEqual(result["modes"], ["plan", "design"])
+        self.assertEqual(result["deliverable"], "design-artifact")
+        self.assertIn("references/design-assets.md", result["references"])
+        self.assertNotIn("interaction", [item["id"] for item in result["criteria"]])
+
+    def test_english_mixed_review(self):
+        result = suggest("Audit chart labels and keyboard focus on an iOS dashboard")
+        self.assertEqual(result["modes"], ["audit"])
+        self.assertIn("native-mobile", result["surfaces"])
+        self.assertEqual(set(result["capabilities"]), {"accessibility", "browser-ui", "charts", "native-ui"})
+        self.assertNotIn("references/frontend-implementation.md", result["references"])
+
+    def test_underspecified_and_explicit_modes(self):
+        result = suggest("Help with this feature")
+        self.assertTrue(result["needs_review"])
+        self.assertEqual(result["references"], ["references/product-discovery.md"])
+        result = suggest("Review this component", modes=["fix"], capabilities=["native-ui"])
+        self.assertEqual(result["modes"], ["fix"])
+        self.assertIn("references/native-ui.md", result["references"])
+
+    def test_skill_entry_point_and_module_links(self):
+        root = skill_root()
+        source = (root / "SKILL.md").read_text(encoding="utf-8")
+        entry_links = set(re.findall(r"\((references/[^)]+\.md)\)", source))
+        playbooks = {f"references/{item.reference}.md" for item in (*MODES.values(), *CAPABILITIES.values())}
+        self.assertEqual(entry_links, playbooks)
+        for path in sorted(root.rglob("*.md")):
+            source = path.read_text(encoding="utf-8")
+            for link in re.findall(r"\(([^):/#]+\.md|references/[^)]+\.md)\)", source):
+                with self.subTest(path=path.name, link=link):
+                    self.assertTrue((path.parent / Path(link)).is_file())

@@ -1,0 +1,44 @@
+---
+name: frontend-harness
+description: >-
+  Design, redesign, implement, repair, and verify frontend interfaces across web
+  and native apps. Use for UI/UX briefs, project-specific fonts, color roles,
+  layout, design systems, responsive and accessible UI, Figma or image-to-code,
+  visual assets, charts, 2D, motion, shaders, 3D, or browser and native UI testing.
+  Route each task to the smallest relevant set of playbooks and verify the real
+  deliverable through the project's normal entry points.
+metadata:
+  version: "0.1.0"
+---
+
+# Frontend Harness
+
+This skill and its relative Markdown references work directly in the current agent. When the CLI is available, use it to inspect the project, suggest references, and record evidence. The agent interprets intent, reads project context, and selects tools already available in the host.
+
+## Understand the request
+
+1. Read applicable project instructions. Inspect the normal entry point and nearby callers, existing UI, relevant product or design documents, tokens, assets, and affected states. Treat observed UI and confirmed decisions as evidence. Confirm whether fixtures represent production data before using them to judge visual density or flow.
+2. Identify the action (plan, design, redesign, build, repair, audit, or test), the surface (marketing, app, native mobile, data UI, or immersive), the required output (brief, mockup, editable Figma, code, or test evidence), and any explicitly requested capabilities. One app may contain multiple surfaces. Preserve the user's requested boundary between design, implementation, and verification.
+3. If the CLI is available, use `frontend-harness --project <root> route "<request>"` as a suggestion. Correct a wrong route using context and explicit filters or the table below. A small request can go directly to one playbook. For mixed work, share one brief and one set of acceptance criteria across the necessary modules. If a missing choice would materially change the result, ask only for that choice.
+
+## Select playbooks
+
+| Work | Read |
+| --- | --- |
+| Interpret a brief, plan a flow, or choose a surface strategy | [Product discovery](references/product-discovery.md) |
+| Choose fonts, assign and distribute color, plan composition, or establish a design system | [Visual direction](references/visual-direction.md) |
+| Redesign an existing UI or repair a defect | [Redesign and repair](references/redesign-and-repair.md) |
+| Implement a frontend, responsive layout, or component | [Frontend implementation](references/frontend-implementation.md) |
+| Design or implement native mobile UI | [Native UI](references/native-ui.md) |
+| Work with Figma, mockups, images, or asset handoff | [Design assets](references/design-assets.md) |
+| Build or check 2D graphics, diagrams, and charts | [Graphics and charts](references/graphics-and-charts.md) |
+| Design interaction motion, scrolling effects, and transitions | [Motion](references/motion.md) |
+| Build or review 3D scenes, shaders, or web asset pipelines | [Web 3D](references/web-3d.md) |
+| Review UI, exercise real inputs, or report accessibility and regression checks | [Verification](references/verification.md) |
+
+## Carry out the selected work
+
+- Keep the brief, product truth, existing functionality, and confirmed design decisions authoritative. Reuse compatible stack, tokens, components, assets, and established project documents. Make an intentional replacement direction when the request calls for redesign.
+- Derive typography, color distribution, density, layout, and motion from content, audience, brand and user goals. A domain, template, style suggestion, or font library entry supplies options. Verify decisions against actual content and user actions.
+- Read each selected reference and applicable project instructions. Loading tools or specialist guidance requires an actual need and availability in the session. A static preview, fixture, mockup, or successful build supplies only the evidence it can show.
+- Exercise the requested deliverable through the normal entry point. Inspect the result if rendering is available; log the actual commands, observed interactions, blocked checks, and artifacts. Capture shared rules in the project's existing design document if this task establishes or changes durable decisions.

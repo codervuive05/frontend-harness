@@ -1,0 +1,202 @@
+"""Deterministic route suggestions. The agent can refine them using project context."""
+
+import re
+import unicodedata
+from dataclasses import dataclass
+
+
+def words(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value.casefold()).replace("đ", "d")
+    value = "".join(char for char in value if not unicodedata.combining(char))
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+
+@dataclass(frozen=True)
+class Rule:
+    reference: str
+    phrases: tuple[str, ...]
+
+    def matches(self, request: str) -> list[str]:
+        return [phrase for phrase in self.phrases if f" {words(phrase)} " in request]
+
+
+MODES = {
+    "plan": Rule("product-discovery", (
+        "brief", "wireframe", "ux research", "journey map", "concept only", "design only",
+        "lên ý tưởng", "lên phương án", "lên kế hoạch", "nghiên cứu ux",
+        "chỉ thiết kế", "chưa code", "tư vấn",
+    )),
+    "design": Rule("visual-direction", (
+        "new design", "design a", "design new", "create a landing", "new ui", "new page",
+        "build a landing", "thiết kế mới", "tạo giao diện", "làm giao diện mới", "làm landing page",
+        "tạo landing page", "chọn font", "chọn màu", "phối màu", "phân bổ màu", "palette",
+        "concept only", "design only", "chỉ thiết kế",
+    )),
+    "redesign": Rule("redesign-and-repair", (
+        "redesign", "rebrand", "refresh the design", "thiết kế lại", "làm lại giao diện", "đổi phong cách",
+    )),
+    "build": Rule("frontend-implementation", (
+        "implement", "build", "design to code", "from figma", "chuyển thành code",
+        "triển khai", "dựng giao diện", "viết code", "dựng web", "làm landing page", "code từ figma",
+    )),
+    "fix": Rule("redesign-and-repair", (
+        "fix", "broken", "overflow", "clipping", "sửa", "lỗi", "bị vỡ", "tràn chữ",
+        "chỉnh giao diện",
+    )),
+    "audit": Rule("verification", (
+        "audit", "design review", "critique", "review", "đánh giá", "rà soát", "kiểm tra thiết kế",
+    )),
+    "test": Rule("verification", (
+        "test", "verify", "qa", "regression", "kiểm thử", "kiểm tra lại", "kiểm tra giao diện",
+    )),
+}
+
+CAPABILITIES = {
+    "visual-system": Rule("visual-direction", (
+        "design system", "design token", "typography", "font", "palette", "color", "colours",
+        "layout", "branding", "bố cục", "màu sắc", "phối màu", "phân bổ màu", "chọn màu", "kiểu chữ",
+    )),
+    "browser-ui": Rule("frontend-implementation", (
+        "web", "website", "landing", "dashboard", "form", "browser", "html", "css",
+        "trang web", "bảng quản trị", "giao diện web",
+    )),
+    "responsive": Rule("frontend-implementation", (
+        "responsive", "mobile", "desktop", "breakpoint", "small screen", "điện thoại", "màn hình hẹp",
+        "màn hình nhỏ", "co giãn",
+    )),
+    "native-ui": Rule("native-ui", (
+        "ios", "android", "swiftui", "jetpack compose", "expo", "react native", "flutter",
+        "native app", "app mobile", "ứng dụng di động",
+    )),
+    "figma": Rule("design-assets", ("figma", "design to code", "design handoff", "stitch")),
+    "image": Rule("design-assets", (
+        "mockup", "image", "illustration", "hero photo", "banner", "ảnh", "hình minh họa",
+    )),
+    "graphics-2d": Rule("graphics-and-charts", (
+        "2d", "canvas", "svg", "sprite", "pixel art", "p5", "đồ họa 2d",
+    )),
+    "charts": Rule("graphics-and-charts", (
+        "chart", "plot", "data viz", "data visualization", "d3", "biểu đồ", "đồ thị",
+    )),
+    "motion": Rule("motion", (
+        "motion", "animation", "animate", "gsap", "scrolltrigger", "micro interaction",
+        "hiệu ứng", "chuyển động", "chuyển cảnh", "hoạt ảnh",
+    )),
+    "3d": Rule("web-3d", (
+        "3d", "three js", "threejs", "r3f", "react three fiber", "spline", "blender",
+        "webgl", "webgpu", "gltf", "glb", "shader", "tsl",
+    )),
+    "accessibility": Rule("verification", (
+        "accessibility", "a11y", "wcag", "keyboard", "screen reader", "focus",
+        "tiếp cận", "tương phản", "bàn phím",
+    )),
+}
+
+CRITERIA = {
+    "direction": "Design decisions fit the audience, content, product constraints and established visuals.",
+    "render": "Inspect the affected screen at representative sizes and in relevant states.",
+    "interaction": "Exercise the affected user flow through its ordinary entry point.",
+    "accessibility": "Check relevant keyboard, focus, contrast, labels and motion behavior.",
+    "assets": "Check asset source, fidelity, delivery format and handling when an asset is unavailable.",
+    "graphics": "Inspect graphic or chart readability, data mapping, scaling and fallback.",
+    "motion": "Check triggers, interruption, reduced motion and the effect on usability.",
+    "3d": "Inspect rendered assets, input, loading, fallback and representative device performance.",
+    "native": "Inspect affected states, platform controls and insets on supported native targets.",
+}
+
+CREATIVE_INTENT = Rule("visual-direction", ("create", "design", "make", "tạo", "thiết kế", "làm"))
+DESIGN_ONLY = Rule("product-discovery", (
+    "design only", "concept only", "mockup only", "no code", "chỉ thiết kế", "chỉ làm mockup",
+    "chưa code", "không code", "không viết code", "không cần code",
+))
+SURFACES = {
+    "marketing": ("landing", "marketing", "pricing", "portfolio", "trang giới thiệu"),
+    "product-ui": ("dashboard", "admin", "settings", "form", "bảng quản trị", "cài đặt", "biểu mẫu"),
+    "reading": ("documentation", "docs", "article", "bài viết", "tài liệu"),
+    "data-ui": CAPABILITIES["charts"].phrases,
+    "native-mobile": CAPABILITIES["native-ui"].phrases,
+    "immersive": ("3d", "webgl", "gallery", "interactive scene", "trải nghiệm tương tác"),
+}
+
+
+def suggest(request: str, modes=(), capabilities=()) -> dict:
+    if not request.strip():
+        raise ValueError("request must contain text")
+
+    normalized = f" {words(request)} "
+    by_mode = {key: rule.matches(normalized) for key, rule in MODES.items()}
+    by_cap = {key: rule.matches(normalized) for key, rule in CAPABILITIES.items()}
+    selected = list(dict.fromkeys(modes)) or [key for key, matches in by_mode.items() if matches]
+    design_only = bool(DESIGN_ONLY.matches(normalized))
+    if design_only and not modes:
+        selected = [key for key in selected if key != "build"]
+        selected = list(dict.fromkeys(["plan", "design", *selected]))
+    if not selected:
+        by_mode["design"] = CREATIVE_INTENT.matches(normalized)
+        if by_mode["design"]:
+            selected = ["design"]
+    if not selected:
+        selected = ["plan"]
+    selected_caps = list(dict.fromkeys([*capabilities, *(key for key, matches in by_cap.items() if matches)]))
+
+    modes_set = set(selected)
+    cap_set = set(selected_caps)
+    references = ["product-discovery"] if modes_set & {"plan", "design", "redesign"} else []
+    references.extend(MODES[key].reference for key in selected if key not in {"audit", "test"})
+    references.extend(
+        CAPABILITIES[key].reference
+        for key in selected_caps
+        if key != "accessibility" and (
+            key not in {"browser-ui", "responsive", "native-ui"}
+            or bool(modes_set & {"design", "build", "redesign", "fix"})
+        )
+    )
+
+    planning_only = modes_set <= {"plan"}
+    implementation = bool(modes_set & {"build", "redesign", "fix", "audit", "test"}) and (
+        not design_only or bool(modes_set & {"build", "audit", "test"})
+    )
+    if not planning_only or "accessibility" in cap_set:
+        references.append("verification")
+    assessments = []
+    if modes_set & {"plan", "design", "redesign"} or "visual-system" in cap_set:
+        assessments.append("direction")
+    if implementation:
+        assessments.extend(["render", "interaction", "accessibility"])
+    elif "accessibility" in cap_set:
+        assessments.append("accessibility")
+    if not planning_only:
+        for supported_caps, criterion in (
+            ({"figma", "image"}, "assets"),
+            ({"graphics-2d", "charts"}, "graphics"),
+            ({"motion"}, "motion"),
+            ({"3d"}, "3d"),
+            ({"native-ui"}, "native"),
+        ):
+            if cap_set & supported_caps:
+                assessments.append(criterion)
+
+    return {
+        "request": request,
+        "modes": selected,
+        "surfaces": [
+            key for key, phrases in SURFACES.items() if Rule("", phrases).matches(normalized)
+        ],
+        "deliverable": (
+            "design-artifact" if design_only and "build" not in modes_set else
+            "frontend-change" if modes_set & {"build", "redesign", "fix"} else
+            "review-evidence" if modes_set & {"audit", "test"} else
+            "design-artifact" if "design" in modes_set else "brief"
+        ),
+        "capabilities": selected_caps,
+        "needs_review": (
+            (not modes and not any(by_mode.values()))
+            or ("plan" in modes_set and bool(modes_set & {"build", "redesign", "fix"}))
+        ),
+        "references": [f"references/{key}.md" for key in dict.fromkeys(references)],
+        "matches": {
+            "modes": {key: by_mode[key] for key in selected if by_mode[key]},
+            "capabilities": {key: by_cap[key] for key in selected_caps if by_cap[key]},
+        },
+        "criteria": [{"id": key, "description": CRITERIA[key]} for key in assessments],
+    }

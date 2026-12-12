@@ -1,0 +1,92 @@
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import frontend_harness
+
+
+class CliTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.config = self.root / ".frontend-harness" / "config.json"
+        self.env = {**os.environ, "PYTHONPATH": str(Path(frontend_harness.__file__).resolve().parent.parent)}
+
+    def cli(self, *args, expected=0):
+        result = subprocess.run(
+            [sys.executable, "-m", "frontend_harness", "--project", str(self.root), *args],
+            env=self.env, encoding="utf-8", capture_output=True, timeout=20, check=False,
+        )
+        self.assertEqual(result.returncode, expected, result.stderr or result.stdout)
+        return json.loads(result.stdout) if result.stdout else result.stderr
+
+    def write_config(self, **options):
+        self.config.write_text(json.dumps({"schema_version": 1, **options}), encoding="utf-8")
+
+    def test_init_inspect_doctor_and_repeat(self):
+        self.assertEqual(self.cli("init")["status"], "created")
+        self.write_config(design_documents=["DESIGN.md", "docs/theme.md"])
+        (self.root / "DESIGN.md").write_text("# Design", encoding="utf-8")
+        self.assertEqual(self.cli("init")["status"], "present")
+        info = self.cli("inspect")
+        self.assertIn("DESIGN.md", info["observed_paths"])
+        self.assertEqual(info["missing_design_documents"], ["docs/theme.md"])
+        self.assertEqual(self.cli("doctor", expected=1)["issues"], ["missing design document: docs/theme.md"])
+
+    def test_verify_previews_and_only_executes_requested_check(self):
+        self.cli("init")
+        command = [sys.executable, "-c", "from pathlib import Path; Path('ran.txt').touch()"]
+        self.write_config(checks={
+            "smoke": {"argv": command},
+            "failing": {"argv": [sys.executable, "-c", "raise SystemExit(8)"]},
+        })
+        preview = self.cli("verify", expected=3)
+        self.assertEqual([row["status"] for row in preview["checks"]], ["not-run", "not-run"])
+        self.assertFalse((self.root / "ran.txt").exists())
+        report = self.cli("verify", "--run", "smoke", "--run", "failing", "--save", expected=1)
+        self.assertTrue((self.root / "ran.txt").is_file())
+        self.assertEqual([row["status"] for row in report["checks"]], ["passed", "failed"])
+        self.assertEqual(report["checks"][1]["exit_code"], 8)
+        self.assertEqual(json.loads(Path(report["report"]).read_text(encoding="utf-8")), report)
+
+    def test_evidence_keeps_source_and_pending_distinct(self):
+        self.cli("init")
+        plan = self.cli("route", "Sửa menu bị vỡ trên mobile", "--save")
+        self.assertTrue(Path(plan["plan"]).is_file())
+        first = self.cli(
+            "verify", "--record", "render", "source-only", "Reviewed CSS",
+            "--save", expected=3,
+        )
+        self.assertEqual(first["criteria"][0]["source"], "reported")
+        self.assertEqual(first["criteria"][0]["status"], "source-only")
+        self.assertEqual(first["criteria"][1]["status"], "not-run")
+        second = self.cli(
+            "verify", "--record", "render", "passed", "Viewport noted",
+            "--record", "interaction", "passed", "Menu opened and closed",
+            "--record", "accessibility", "passed", "Keyboard focus restored",
+            "--save",
+        )
+        self.assertNotEqual(first["report"], second["report"])
+
+    def test_invalid_config_cannot_trigger_check(self):
+        self.cli("init")
+        self.write_config(checks={"escape": {"argv": [sys.executable], "cwd": "../other"}})
+        error = self.cli("verify", "--run", "escape", expected=2)
+        self.assertIn("project-relative", error)
+
+    def test_commands_and_observations_require_matching_names(self):
+        self.cli("init")
+        self.assertIn("unknown check", self.cli("verify", "--run", "missing", expected=2))
+        self.assertIn("missing from the saved route", self.cli(
+            "verify", "--record", "render", "passed", "A screenshot exists", expected=2,
+        ))
+
+    def test_no_files_for_read_only_route(self):
+        output = self.cli("route", "Design a landing page")
+        self.assertEqual(output["surfaces"], ["marketing"])
+        self.assertEqual(list(self.root.iterdir()), [])
