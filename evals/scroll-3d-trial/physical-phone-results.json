@@ -1,0 +1,65 @@
+{
+  "device": "PLE110",
+  "viewport": {
+    "width": 365,
+    "height": 687,
+    "dpr": 3.5
+  },
+  "checks": [
+    {
+      "case": "swipe model 1",
+      "passed": true
+    },
+    {
+      "case": "swipe model 2",
+      "passed": true
+    },
+    {
+      "case": "swipe model 3",
+      "passed": true
+    },
+    {
+      "case": "swipe model 4",
+      "passed": true
+    },
+    {
+      "case": "reverse swipe",
+      "passed": true
+    },
+    {
+      "case": "reduce motion",
+      "passed": false
+    },
+    {
+      "case": "dialog open",
+      "passed": true
+    },
+    {
+      "case": "dialog close",
+      "passed": false
+    }
+  ],
+  "raf_p95_ms": 33.100000000000364,
+  "long_tasks_ms": [
+    55,
+    100,
+    219,
+    50,
+    118,
+    103
+  ],
+  "scope": "Physical Android Chrome with ADB swipes and CDP touch. rAF cadence includes loading and idle time, not GPU FPS.",
+  "touch_retest": {
+    "wait_ms": 700,
+    "reduced": true,
+    "dialog_open": true,
+    "dialog_close": true
+  },
+  "warm_swipes": {
+    "samples": 370,
+    "median_ms": 16.599999999998545,
+    "p95_ms": 33.10000000000218,
+    "over_50ms": 0,
+    "long_tasks_ms": []
+  }
+}
