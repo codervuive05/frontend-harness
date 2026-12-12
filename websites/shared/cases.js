@@ -1,0 +1,11 @@
+const origin = 'https://github.com/codervuive05/frontend-harness';
+export const cases = [
+  { id:'moc', title:'Woodland Retreat', area:'Landing', brief:'Help couples choose an eco-retreat and send an inquiry for a two-night stay.', evidence:'Tested date entry, invalid inputs, and local confirmation. Includes a screenshot from before the font fix.', proof:'evals/reports/2026-12-12/REPORT.md', before:true, local:'evals/projects/moc-an/' },
+  { id:'stock', title:'Stock Pulse', area:'App', brief:'Spot low stock, combine filters, and recover from an empty search.', evidence:'Tested filters, search, the detail view, Escape, and focus restoration in Chromium and WebKit.', proof:'evals/reports/2026-12-12/REPORT.md', local:'evals/projects/kho-nhip/' },
+  { id:'art', title:'Little Dots', area:'Landing', brief:'Help parents find age-appropriate art classes and register their interest.', evidence:'Compared two design directions and tested the filters, form, and demo confirmation.', proof:'evals/reports/2026-12-12/REPORT.md', before:true, local:'evals/projects/cham-nho/' },
+  { id:'books', title:'Neighborhood Library', area:'Content', brief:'Refresh the catalog, preserve the data and search flow, and add a recovery path when no results match.', evidence:'Passed the scoped Chromium, WebKit, and axe checks, plus touch testing on Android.', proof:'evals/projects/tu-sach/README.md', local:'evals/projects/tu-sach/' },
+  { id:'ceramics', title:'Glaze Marks', area:'Media', brief:'A Vietnamese ceramics exhibition with imagery, a logo, and an AI-generated film that plays on the page.', evidence:'46 Chrome checks across four widths covered the ZeroScope film, its poster, and video error handling.', proof:'evals/media-trial/README.md', local:'evals/media-trial/ai-preview.html' },
+  { id:'shoe', title:'3D Shoe Explorer', area:'Motion & 3D', brief:'Test a horizontal scroll gallery that rotates four GLB models.', evidence:'Tested scrolling, reduced motion, WebGL context loss, and both Android orientations. FPS measures frames presented by Chrome.', proof:'evals/scroll-3d-trial/REPORT.md' },
+];
+export const proofURL = item => origin + '/blob/main/' + item.proof;
+export const repository = origin;

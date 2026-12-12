@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Design Catalog — Frontend Harness</title>
+<meta name="description" content="Browse the Frontend Harness design catalog.">
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="./page.css"><script type="module" src="../shared/app.js?v=public-1"></script>
+</head>
+<body data-page="catalog" class="catalog-light">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="shell nav" aria-label="Main navigation">
+<a class="brand" href="../01-overview/"><span class="mark" aria-hidden="true">H</span> Frontend Harness</a>
+<div class="nav-links"><a href="../01-overview/">Overview</a><a href="../02-gallery/">Gallery</a><a href="../07-playbook/">Playbook</a></div>
+<a class="nav-action" href="../01-overview/#install">Install <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<div class="subhead shell"><h1>A design direction<br>for every brief.</h1><p>Explore font pairings, palettes, color roles, and layouts. Choose a direction based on the content and the main user flow.</p></div>
+<section class="shell sub-content" aria-label="Design catalog"><div class="catalog-toolbar"><button type="button" class="chip" id="catalog-theme" aria-pressed="true">Dark theme</button><a href="../05-workbench/">Try a brief →</a></div><div class="searchbar"><label for="catalog-query">Search by context, font, or color<input type="search" id="catalog-query" placeholder="e.g. Lora, warehouse"></label><label for="catalog-surface">Interface type<select id="catalog-surface"><option value="">All</option></select></label></div><p id="catalog-count" class="count result-count" role="status"></p><div id="catalog-grid" class="gallery-grid"></div><p class="note">Use these pairings as starting points. Check language coverage, font licensing, and contrast in each state of the actual interface.</p></section>
+</main>
+<footer class="site-footer" id="footer"></footer>
+</body></html>

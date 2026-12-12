@@ -2,6 +2,8 @@
 
 Một Agent Skill cho frontend, UI/UX và thiết kế thị giác, kèm CLI tùy chọn. Skill chọn playbook theo yêu cầu, loại giao diện và bối cảnh repo. Mỗi dự án có thể có typography, bảng màu, bố cục và cách phân bổ màu riêng.
 
+[Xem mã nguồn và hướng dẫn chạy website demo](websites/)
+
 ## Dùng skill trong agent
 
 Dùng cùng bộ [`skills/frontend-harness`](skills/frontend-harness/) trên các agent hỗ trợ chuẩn [Agent Skills](https://agentskills.io/specification). Sao chép **cả thư mục** vào một trong các vị trí dưới đây. Thư mục đích phải có `frontend-harness/SKILL.md` và `frontend-harness/references/`.

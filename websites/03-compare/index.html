@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Before and After — Frontend Harness</title>
+<meta name="description" content="Compare two versions of the same Frontend Harness demo.">
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="./page.css"><script type="module" src="../shared/app.js?v=public-1"></script>
+</head>
+<body data-page="compare">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="shell nav" aria-label="Main navigation">
+<a class="brand" href="../01-overview/"><span class="mark" aria-hidden="true">H</span> Frontend Harness</a>
+<div class="nav-links"><a href="../01-overview/">Overview</a><a href="../02-gallery/">Gallery</a><a href="../07-playbook/">Playbook</a></div>
+<a class="nav-action" href="../01-overview/#install">Install <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<div class="subhead shell"><h1>See what<br>changed.</h1><p>Compare two versions of the same project to see changes in typography, hierarchy, and where the user begins.</p></div>
+<section class="shell compare-examples" aria-label="Project previews"><div class="compare-examples-head"><h2>Browse the projects</h2><button type="button" class="chip" id="compare-next">Shuffle previews ↻</button></div><div id="compare-reel" class="compare-reel"></div></section>
+<section class="shell sub-content compare-layout" aria-label="Compare design versions">
+<aside class="compare-notes"><h2>Choose a project</h2><div class="filters" id="compare-choices"></div><p id="compare-brief"></p><p id="compare-change"></p><div id="compare-links" class="detail-after"></div></aside>
+<div class="comparison"><div class="compare-labels"><span>Before</span><span>After</span></div><div class="comparison-stage" id="comparison-stage"></div><label for="comparison-split">Divider position</label><input id="comparison-split" type="range" min="0" max="100" value="50"><p>Drag the divider, move the slider, or use the arrow keys. The preview shows the top of the desktop page.</p></div>
+</section>
+</main>
+<footer class="site-footer" id="footer"></footer>
+</body></html>

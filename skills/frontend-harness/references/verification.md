@@ -21,3 +21,16 @@ Write each actionable finding with a location, reproduction state or viewport, u
 For contextual design trials, use an independently implemented brief where possible. Keep the original request, selected references, design decisions, output and reviewer changes. Compare typography, palette distribution, reading order, information density and primary flow separately. Record font loading and fallback as separate results. Automated overflow and contrast checks supplement visual inspection; they cannot establish aesthetic fit or user preference. Three successful samples do not validate every supported surface, host or model.
 
 Use evidence terms consistently: **passed**, **failed**, **blocked**, **source-only**, and **not run**. A build or static scan only supports claims about the check actually run. Treat a manual observation provided to the CLI as reported evidence, and tie it to this task and source state. Leave gaps visible at handoff. When using `verify`, preview check commands before requesting trusted one-shot checks.
+
+
+## Publish an evidence gallery
+
+Pair each rendered case with its brief, viewport, observed outcome and verification report. Compare revisions of the same project under matched content and states. Label a partial view or a saved frame with its capture scope. Give drag interactions a keyboard-operable control.
+
+Link the runnable demo separately from screenshots and historical measurements. Check that embedded assets and controls still work under the showcase's actual URL prefix. Provide a poster, screenshot or clear status when optional video or 3D assets are absent.
+
+## Browser review and Git delivery
+
+Start the application and open the changed route in a browser. Check the visual result and exercise the intended interaction with realistic inputs. Cover a representative narrow viewport as well as desktop for responsive work. Fix observed defects and rerun the affected actions after each correction. Save the browser, viewport, and observed result in the evidence record.
+
+For an authorized commit or push, use the repository's configured lint, build, and test commands. Run them on the revision intended for delivery, resolve regressions, and rerun the affected checks. If a command is missing or the environment blocks it, record the specific gap. Keep browser and automated-check results distinct.

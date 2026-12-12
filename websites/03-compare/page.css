@@ -1,0 +1,16 @@
+
+:root{--paper:#f5efe2;--ink:#362617;--muted:#605142;--line:#cfc0a8;--white:#fffaf0;--lime:#f5d2ac;--olive:#793b15;--serif:Editorial,Georgia,serif}
+.subhead h1{max-width:12ch;letter-spacing:-.085em}.subhead p:not(.eyebrow){max-width:47ch}
+.compare-layout{grid-template-columns:minmax(0,3fr) minmax(178px,1fr)}.compare-notes{order:2;padding-top:24px;border-top:2px solid #795236}.comparison{order:1;border-radius:0;padding:13px}
+.comparison-stage{border-radius:0;cursor:ew-resize;touch-action:pan-y;user-select:none}.comparison-stage img{pointer-events:none}
+.comparison-stage::before{content:"↔";display:grid;place-items:center;position:absolute;z-index:1;left:var(--split,50%);top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#693a21;color:white;box-shadow:0 2px 10px #0004;pointer-events:none}
+.compare-labels{font:700 .8rem var(--mono);margin-bottom:11px}
+@media(max-width:760px){.compare-layout{grid-template-columns:1fr}.compare-notes{order:0}}
+
+.compare-examples{margin-bottom:35px}.compare-examples-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.compare-examples-head h2{font-size:clamp(1.45rem,2.8vw,2.6rem);margin:0}
+.compare-reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,28px);padding:20px 0 9px}
+.compare-reel a{display:block;border:1px solid #bbab94;padding:7px;border-radius:9px;background:#fcf7ed;text-decoration:none;animation:deal-in .42s var(--ease) both;transition:box-shadow .2s,transform .2s}
+.compare-reel a:nth-child(2){animation-delay:.035s}.compare-reel a:nth-child(3){animation-delay:.07s}.compare-reel a:nth-child(4){animation-delay:.105s}.compare-reel a:hover{transform:translateY(-4px);box-shadow:0 8px 18px #422a1930}
+.compare-reel img{object-fit:cover;object-position:top;width:100%;aspect-ratio:1.55;border-radius:4px}.compare-reel span{display:block;font-size:.88rem;padding:3px 4px}
+@keyframes deal-in{from{opacity:.45;transform:translateY(12px) rotate(-3deg)}to{opacity:1;transform:none}}
+@media(max-width:620px){.compare-reel{grid-template-columns:repeat(2,minmax(0,1fr))}}

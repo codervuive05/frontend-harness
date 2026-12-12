@@ -1,0 +1,16 @@
+
+:root{--paper:#12232d;--ink:#f1fbfc;--muted:#b9cfd0;--line:#39575f;--white:#19333d;--lime:#a6efd6;--olive:#8ce7d0;--rust:#ffd398;--serif:"Segoe UI",system-ui,sans-serif}
+.subhead{border-bottom:1px solid var(--line);margin-bottom:20px;background:radial-gradient(ellipse at 35% 25%,#1d434c,transparent 68%)}
+.subhead h1{font-weight:800;letter-spacing:-.072em;font-size:clamp(2.65rem,7vw,6rem)}
+.sub-content .searchbar input,.sub-content .searchbar select{color:var(--ink);color-scheme:dark;border-color:#62828a}
+.design-card{border-radius:4px;padding:20px;box-shadow:inset 0 2px #79b6aa44}.design-card h2{font-size:1.27rem;font-weight:750;letter-spacing:-.025em}.type-list div,.palette-list div{font-family:var(--mono)}.swatches{height:62px;border-color:#557681}
+.site-header a:hover,.nav-menu-panel a:hover,.nav-menu-panel a[aria-current=page]{color:var(--ink);background:#264653}.note{border-color:#8ce7d0}.nav-action:hover{color:#12232d}
+
+.catalog-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}
+.catalog-toolbar .chip:hover{color:#152e38}.catalog-toolbar .chip[aria-pressed=true]{background:#dce9ff;color:#1e3e64}
+.palette-example{padding:9px;background:var(--demo-bg);color:var(--demo-text);border-radius:5px;margin:10px 0}
+.palette-example div{display:grid;gap:9px;background:var(--demo-panel);border-radius:4px;padding:9px}.palette-example span{justify-self:start;background:var(--demo-action);color:var(--demo-action-text);border-radius:4px;padding:4px 8px;font-size:.78rem;font-weight:650}
+.catalog-light{--paper:#f5f8fe;--ink:#19243a;--muted:#465774;--line:#cbd5e6;--white:#fff;--lime:#c5dafb;--olive:#17437c;background:var(--paper);color:var(--ink)}
+.catalog-light .subhead{background:radial-gradient(ellipse at 19% 38%,#dbe8fa,transparent 60%),radial-gradient(ellipse at 84% 80%,#ffebdc,transparent 66%)}
+.catalog-light .sub-content .searchbar input,.catalog-light .sub-content .searchbar select{color-scheme:light;border-color:#8296b2}.catalog-light .design-card{box-shadow:inset 0 2px #83aae850}
+.catalog-light .nav-links a:hover,.catalog-light .nav-menu-panel a:hover,.catalog-light .nav-menu-panel a[aria-current=page]{background:#dce9ff}

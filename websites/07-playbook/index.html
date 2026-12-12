@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Playbooks — Frontend Harness</title>
+<meta name="description" content="Browse Frontend Harness playbooks and installation guides.">
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="./page.css"><script type="module" src="../shared/app.js?v=public-1"></script>
+</head>
+<body data-page="playbook">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="shell nav" aria-label="Main navigation">
+<a class="brand" href="../01-overview/"><span class="mark" aria-hidden="true">H</span> Frontend Harness</a>
+<div class="nav-links"><a href="../01-overview/">Overview</a><a href="../02-gallery/">Gallery</a><a aria-current="page" href="../07-playbook/">Playbook</a></div>
+<a class="nav-action" href="../01-overview/#install">Install <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<div class="subhead shell"><h1>A playbook<br>for every task.</h1><p>Browse the guides Frontend Harness selects for a brief. Each entry links to its source in the skill repository.</p></div>
+<section class="shell handbook" aria-label="User guide"><aside class="handbook-nav"><a href="#guides">Browse playbooks</a><a href="#install-hosts">Set up the skill</a><a href="#verification">Verification</a></aside><div>
+<div id="guides" class="section-head"><h2>Browse playbooks</h2><p>Filter by task or output to find the right guide.</p></div><div class="searchbar"><label for="guide-query">Search by name or task<input type="search" id="guide-query" placeholder="Video, charts, responsive"></label></div><div class="searchbar guide-secondary"><label for="guide-output">Output<select id="guide-output"><option value="">All outputs</option><option value="design-artifact">Design</option><option value="frontend-change">Working interface</option><option value="asset">Assets</option><option value="evidence">Evidence</option></select></label><label for="guide-order">Sort<select id="guide-order"><option value="">Workflow order</option><option value="name">Name A–Z</option></select></label></div><div class="filters" id="guide-choices"></div><p id="guide-count" class="count result-count" role="status"></p><div class="play-index" id="guide-grid"></div><div id="install-hosts" class="section-head"><h2>Set up the skill</h2><p>Copy the entire <code>skills/frontend-harness</code> directory into the appropriate location. Use the optional CLI to try the router.</p></div><div class="manual-list">
+<details open><summary>Install the CLI</summary><div class="codebar"><code>pip install git+https://github.com/codervuive05/frontend-harness.git</code><button type="button" data-copy>Copy</button></div></details>
+<details><summary>Codex CLI</summary><p>Place the <code>frontend-harness</code> directory in <code>.agents/skills/</code> in your project or <code>~/.agents/skills/</code>, then run <code>$frontend-harness</code> in a new session.</p></details>
+<details><summary>Antigravity</summary><p>Place the <code>frontend-harness</code> directory in <code>.agents/skills/</code> in your project or <code>~/.gemini/config/skills/</code>, then run <code>/frontend-harness</code> in a new session.</p></details>
+<details><summary>Claude Code</summary><p>Place the <code>frontend-harness</code> directory in <code>.claude/skills/</code> in your project or <code>~/.claude/skills/</code>, then run <code>/frontend-harness</code> in a new session.</p></details>
+</div>
+<div id="verification" class="note"><strong>Verify the result</strong><p>Render the real page, exercise the main flow in a browser, and save screenshots or measurements for the scope you tested.</p><a href="../02-gallery/">Browse project evidence →</a></div></div></section>
+</main>
+<footer class="site-footer" id="footer"></footer>
+</body></html>

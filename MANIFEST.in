@@ -1,5 +1,6 @@
 include AGENTS.md
-recursive-include docs *.md *.json
+prune docs
+include docs/architecture.md docs/library.md docs/release.md
 recursive-include examples *.json
 recursive-include scripts *.py
 recursive-include tests *.py

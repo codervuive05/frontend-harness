@@ -1,0 +1,404 @@
+[
+  {
+    "id": "inventory-console",
+    "surface": "product-ui",
+    "context": "Warehouse operations and approval workflows",
+    "typography": {
+      "heading": "Be Vietnam Pro",
+      "body": "Be Vietnam Pro",
+      "data": "IBM Plex Mono"
+    },
+    "palette": {
+      "canvas": "#F4F7FA",
+      "surface": "#FFFFFF",
+      "text": "#15273A",
+      "muted": "#506174",
+      "action": "#00645B",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use a cool gray workspace, white data panels, and dark teal for the primary action. Give each status a label and icon.",
+    "layout": "Put filters immediately above the table. On narrow screens, prioritize item codes, quantities, and status, with secondary details in an expandable area."
+  },
+  {
+    "id": "destination-guide",
+    "surface": "marketing",
+    "context": "A visual guide to a destination",
+    "typography": {
+      "heading": "Lora",
+      "body": "Be Vietnam Pro"
+    },
+    "palette": {
+      "canvas": "#FAF4E8",
+      "surface": "#FFFBF3",
+      "text": "#30271E",
+      "muted": "#665442",
+      "action": "#843A25",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use a cream reading canvas, preserve the photographs’ colors, and reserve terracotta for actions and navigation anchors.",
+    "layout": "Open with a captioned destination photograph. Lead from discovery to an itinerary and practical travel details."
+  },
+  {
+    "id": "studio-launch",
+    "surface": "marketing",
+    "context": "A launch page for a creative tool",
+    "typography": {
+      "heading": "Lexend",
+      "body": "Be Vietnam Pro"
+    },
+    "palette": {
+      "canvas": "#F3F0FC",
+      "surface": "#FFFFFF",
+      "text": "#251A3B",
+      "muted": "#605175",
+      "action": "#5620A3",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Keep the canvas pale violet, use deep violet for the trial action, and frame product imagery with neutral colors.",
+    "layout": "Show an example of the output before the specifications. Separate proof of value from pricing."
+  },
+  {
+    "id": "public-reading",
+    "surface": "reading",
+    "context": "Long-form instructional content",
+    "typography": {
+      "heading": "Noto Serif",
+      "body": "Noto Sans"
+    },
+    "palette": {
+      "canvas": "#FBF8F2",
+      "surface": "#FFFFFF",
+      "text": "#2B2520",
+      "muted": "#5F534B",
+      "action": "#74471E",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use an ivory reading canvas and deep brown for underlined links and the active section.",
+    "layout": "Limit line length. Place the contents next to the article on desktop and in a collapsible menu on mobile."
+  },
+  {
+    "id": "field-checklist",
+    "surface": "native-mobile",
+    "context": "An on-site work checklist",
+    "typography": {
+      "heading": "Lexend",
+      "body": "Noto Sans"
+    },
+    "palette": {
+      "canvas": "#EDF5F7",
+      "surface": "#FFFFFF",
+      "text": "#122C35",
+      "muted": "#415A61",
+      "action": "#005D72",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use pale blue for the list and deep blue for the active action. Label sync status in text.",
+    "layout": "Prioritize one-handed use, local saving, and sync error recovery. Preserve item states when users return."
+  },
+  {
+    "id": "trend-workbench",
+    "surface": "data-ui",
+    "context": "Comparing trends over time",
+    "typography": {
+      "heading": "Be Vietnam Pro",
+      "body": "Noto Sans",
+      "data": "IBM Plex Mono"
+    },
+    "palette": {
+      "canvas": "#F5F4FB",
+      "surface": "#FFFFFF",
+      "text": "#221F36",
+      "muted": "#55516B",
+      "action": "#493B82",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Reserve accent colors for actions. Give data series independent colors, with line styles or labels for distinction.",
+    "layout": "Place the metric, units, and date range near the chart. Share scales where comparisons require them and provide a data table when needed."
+  },
+  {
+    "id": "visual-gallery",
+    "surface": "immersive",
+    "context": "Exploring 3D works or collections",
+    "typography": {
+      "heading": "Lora",
+      "body": "Noto Sans"
+    },
+    "palette": {
+      "canvas": "#191D25",
+      "surface": "#262C36",
+      "text": "#F4F1EA",
+      "muted": "#C7C3BC",
+      "action": "#D4B086",
+      "action_text": "#211A14"
+    },
+    "distribution": "Use a dark viewing area and reserve bright copper for the primary action and control hints.",
+    "layout": "Keep controls outside the canvas. Provide a poster and a description if the scene cannot load."
+  },
+  {
+    "id": "purchase-comparison",
+    "status": "candidate",
+    "surface": "product-ui",
+    "context": "Comparing shortlisted products before buying",
+    "typography": {
+      "heading": "Manrope",
+      "body": "Source Sans 3",
+      "data": "IBM Plex Mono"
+    },
+    "palette": {
+      "canvas": "#F0F3F8",
+      "surface": "#FFFFFF",
+      "text": "#182232",
+      "muted": "#4D596B",
+      "action": "#254DA5",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use roughly 70% white for the comparison matrix and 25% cool gray for the selection area. Reserve cobalt for purchase actions and active filters. Give differences a text label and icon.",
+    "layout": "Align criteria in shared rows and show total prices with their units and terms. Keep product names visible while scrolling. On mobile, compare two items side by side in a labeled scroll area."
+  },
+  {
+    "id": "conference-day-planner",
+    "status": "candidate",
+    "surface": "product-ui",
+    "context": "Choosing conference sessions without schedule conflicts",
+    "typography": {
+      "heading": "Space Grotesk",
+      "body": "DM Sans",
+      "data": "JetBrains Mono"
+    },
+    "palette": {
+      "canvas": "#F3F0FA",
+      "surface": "#FFFFFF",
+      "text": "#291D3D",
+      "muted": "#62516E",
+      "action": "#702D99",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use a pale lavender canvas around white time blocks. Apply deep purple to selected sessions and calendar actions. Label each track in text.",
+    "layout": "Show the day and time zone before the schedule. Align concurrent sessions by room and include titles, hours, and locations. On mobile, use a chronological list with room filters and visible conflict warnings."
+  },
+  {
+    "id": "appointment-slot-picker",
+    "status": "candidate",
+    "surface": "product-ui",
+    "context": "Booking a clinic appointment by location, specialty, and availability",
+    "typography": {
+      "heading": "Noto Sans",
+      "body": "Source Sans 3"
+    },
+    "palette": {
+      "canvas": "#EDF6FA",
+      "surface": "#FFFFFF",
+      "text": "#163443",
+      "muted": "#49616B",
+      "action": "#135B89",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use white for form fields and appointment times, and ice blue for context. Use dark blue for the next action and selected time. Label unavailable slots clearly.",
+    "layout": "Lead through location, specialty, time, and review. Keep the selection summary near the schedule on desktop and above the continue button on mobile. Show dates, time zones, loading and error states, and recheck availability before confirming."
+  },
+  {
+    "id": "junior-science-lab",
+    "status": "candidate",
+    "surface": "marketing",
+    "context": "Helping parents find age-appropriate weekend science activities",
+    "typography": {
+      "heading": "Nunito Sans",
+      "body": "Be Vietnam Pro"
+    },
+    "palette": {
+      "canvas": "#EDF4FF",
+      "surface": "#FFFFFF",
+      "text": "#1D3157",
+      "muted": "#485B77",
+      "action": "#A13349",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use a pale blue canvas and white cards. Reserve raspberry for choosing an activity and keep colorful illustrations in their own area.",
+    "layout": "Pair a short question with an illustration, then offer an age filter and activities with durations, supervision needs, and materials. On mobile, keep the age filter and preparation details easy to reach."
+  },
+  {
+    "id": "legal-clause-reader",
+    "status": "candidate",
+    "surface": "reading",
+    "context": "Reading and comparing contract clauses",
+    "typography": {
+      "heading": "IBM Plex Serif",
+      "body": "Source Serif 4",
+      "data": "IBM Plex Sans"
+    },
+    "palette": {
+      "canvas": "#F4F4F3",
+      "surface": "#FFFFFF",
+      "text": "#25252C",
+      "muted": "#5E5D65",
+      "action": "#773348",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use white for the reading pane, neutral gray for navigation and version details, and burgundy for underlined links and the active clause. Label additions and removals explicitly.",
+    "layout": "Aim for 65–75 characters per line. Keep clause numbers, source links, and effective dates with the text. Use a desktop sidebar, a collapsible mobile index, and labeled overflow for wide tables."
+  },
+  {
+    "id": "developer-reference-dark",
+    "status": "candidate",
+    "surface": "reading",
+    "context": "Browsing versioned API documentation and code examples",
+    "typography": {
+      "heading": "IBM Plex Sans",
+      "body": "IBM Plex Sans",
+      "data": "JetBrains Mono"
+    },
+    "palette": {
+      "canvas": "#101827",
+      "surface": "#1B2739",
+      "text": "#EEF4FC",
+      "muted": "#BAC8DB",
+      "action": "#8CC8FF",
+      "action_text": "#10233E"
+    },
+    "distribution": "Use near-black navy for navigation, dark slate for code, and light text. Reserve bright blue for links and copy actions. Check syntax colors separately.",
+    "layout": "Place navigation on the left, prose in the center, and examples on the right at wide widths. Put examples after the related text on mobile, with individually scrollable code blocks and explicit copy feedback."
+  },
+  {
+    "id": "independent-music-listening",
+    "status": "candidate",
+    "surface": "immersive",
+    "context": "Discovering an independent artist through albums, previews, and shows",
+    "typography": {
+      "heading": "Space Grotesk",
+      "body": "Work Sans",
+      "data": "IBM Plex Mono"
+    },
+    "palette": {
+      "canvas": "#151219",
+      "surface": "#25202D",
+      "text": "#FAF4FA",
+      "muted": "#CCBED1",
+      "action": "#EFABE0",
+      "action_text": "#301A30"
+    },
+    "distribution": "Use a dark violet-black surround with ivory text. Reserve bright pink for playback and the selected track. Keep artwork colors inside the image area and check contrast wherever controls overlap.",
+    "layout": "Pair large artwork with a track list containing titles, durations, and play controls. Avoid autoplay, support keyboard control, preserve playback state, and provide a useful fallback if audio fails."
+  },
+  {
+    "id": "museum-exhibition-index",
+    "status": "candidate",
+    "surface": "marketing",
+    "context": "Planning a museum visit around an exhibition",
+    "typography": {
+      "heading": "Fraunces",
+      "body": "Work Sans"
+    },
+    "palette": {
+      "canvas": "#FFFFFF",
+      "surface": "#F2F2F2",
+      "text": "#202020",
+      "muted": "#575757",
+      "action": "#AF291D",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use white for the gallery and pale gray for visitor information. Reserve vermilion for dates and tickets. Let credited artwork supply most of the color without altering it with an overlay.",
+    "layout": "Lead with a large title and featured work, then add captions and curatorial context. Keep hours, location, and accessibility information easy to find, including before the artwork sequence on mobile."
+  },
+  {
+    "id": "finance-reconciliation-ledger",
+    "status": "candidate",
+    "surface": "data-ui",
+    "context": "Reconciling recorded transactions against supporting documents",
+    "typography": {
+      "heading": "Manrope",
+      "body": "IBM Plex Sans",
+      "data": "IBM Plex Mono"
+    },
+    "palette": {
+      "canvas": "#F2F4F6",
+      "surface": "#FFFFFF",
+      "text": "#212C36",
+      "muted": "#52616E",
+      "action": "#214B76",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use white for the ledger, cool gray for filters and summaries, and navy for reconciliation. Show minus signs and written status labels. Define alert colors separately.",
+    "layout": "Put the date range, account, and currency above the table. Right-align amounts and use verified tabular numerals. Open documents without losing the selected row. Keep currencies separate and distinguish missing amounts from zero."
+  },
+  {
+    "id": "stay-availability-search",
+    "status": "candidate",
+    "surface": "product-ui",
+    "context": "Choosing accommodation by dates, guests, policies, and total cost",
+    "typography": {
+      "heading": "Bitter",
+      "body": "DM Sans"
+    },
+    "palette": {
+      "canvas": "#F1F5FC",
+      "surface": "#FFFFFF",
+      "text": "#202D49",
+      "muted": "#53617A",
+      "action": "#354C91",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use white for room details and forms, mist blue for search, and indigo for availability checks and selection. Give photos their own area without covering prices or policies.",
+    "layout": "Show dates and guests before results, then list nights, totals, and known fees together. Keep the previous selection when dates change and mark it for a fresh availability check."
+  },
+  {
+    "id": "community-fund-campaign",
+    "status": "candidate",
+    "surface": "marketing",
+    "context": "Evaluating a community campaign before contributing",
+    "typography": {
+      "heading": "Bitter",
+      "body": "Source Sans 3"
+    },
+    "palette": {
+      "canvas": "#FFF2F0",
+      "surface": "#FFFFFF",
+      "text": "#3B242A",
+      "muted": "#70515B",
+      "action": "#9A3047",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use pale pink for the story, white for funding and evidence, and berry red for the contribution action. Caption documentary photos and date any reported progress.",
+    "layout": "Pair a specific goal with a sourced story, budget, and milestones. Show fees and recurrence terms. Put essential evidence before the mobile form and label unverified data clearly."
+  },
+  {
+    "id": "research-evidence-map",
+    "status": "candidate",
+    "surface": "data-ui",
+    "context": "Filtering studies and reviewing evidence for a research question",
+    "typography": {
+      "heading": "Source Serif 4",
+      "body": "Source Sans 3",
+      "data": "JetBrains Mono"
+    },
+    "palette": {
+      "canvas": "#F2F7F7",
+      "surface": "#FFFFFF",
+      "text": "#19353A",
+      "muted": "#496369",
+      "action": "#00636B",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use pale cyan gray for the workspace, white for study panels, and deep teal for active filters and source links. Combine color with symbols and avoid implying study quality from a single scale.",
+    "layout": "Lead with the question and selection criteria, then connect the map to its sources. Keep years, methods, citations, and limitations visible. Use a list by default on mobile and provide a clear filter reset."
+  },
+  {
+    "id": "maker-workshop-booking",
+    "status": "candidate",
+    "surface": "native-mobile",
+    "context": "Booking a short hands-on workshop by date and experience level",
+    "typography": {
+      "heading": "Fraunces",
+      "body": "Nunito Sans"
+    },
+    "palette": {
+      "canvas": "#FFF4D9",
+      "surface": "#FFFEF8",
+      "text": "#3D3020",
+      "muted": "#6D5A3D",
+      "action": "#7C431A",
+      "action_text": "#FFFFFF"
+    },
+    "distribution": "Use pale yellow for the schedule, warm white for forms, and deep brown for session selection. Use material photography to add texture. Pair warnings with distinct labels and icons.",
+    "layout": "Show the skill, prerequisites, dates, and duration before selection. Present material requirements and cancellation terms before confirmation. On mobile, keep the total near the action without obscuring inputs or errors."
+  }
+]

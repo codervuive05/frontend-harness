@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Motion and 3D — Frontend Harness</title>
+<meta name="description" content="Explore motion and 3D in the Frontend Harness showcase.">
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="./page.css"><script type="module" src="../shared/app.js?v=public-1"></script>
+</head>
+<body data-page="motion">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="shell nav" aria-label="Main navigation">
+<a class="brand" href="../01-overview/"><span class="mark" aria-hidden="true">H</span> Frontend Harness</a>
+<div class="nav-links"><a href="../01-overview/">Overview</a><a href="../02-gallery/">Gallery</a><a href="../07-playbook/">Playbook</a></div>
+<a class="nav-action" href="../01-overview/#install">Install <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<div class="motion-hero"><div class="subhead shell"><h1>Scroll. Rotate.<br>Then verify.</h1><div><p>Explore how scrolling moves through the 3D models, then check the measurements and fallback behavior.</p><a class="button primary" href="#motion-heading">Explore the demo →</a></div></div></div>
+<section class="shell section" aria-labelledby="motion-heading"><div class="section-head"><h2 id="motion-heading">3D Shoe Explorer</h2><p>Select a scroll position to see a browser capture, or open the WebGL demo to try it live.</p></div>
+<div class="motion-stage"><figure><div id="motion-frame"></div><figcaption id="motion-caption" aria-live="polite"></figcaption></figure><div class="surface"><h3>Scroll position</h3><div class="filters" id="motion-choices"></div><p class="motion-description">Scroll to change models. The demo supports reduced motion and shows a fallback if WebGL fails.</p><button class="button primary" type="button" id="launch-motion" aria-expanded="false" aria-controls="live-motion">Open WebGL demo</button></div></div>
+<div id="live-motion" class="live-motion" hidden></div>
+</section>
+<section class="shell section transform-study" aria-labelledby="transform-title">
+<div class="section-head"><h2 id="transform-title">Explore 3D perspective</h2><p>Rotate the cube to see its faces change with perspective. This CSS 3D demo also works with the arrow keys.</p><label for="transform-angle">Rotation angle <output id="angle-value" for="transform-angle">32°</output></label><input id="transform-angle" type="range" min="-65" max="65" value="32"></div>
+<div class="transform-stage" aria-hidden="true"><div class="study-object" id="study-object"><div class="study-face study-front"></div><div class="study-face study-right"></div><div class="study-face study-left"></div><div class="study-face study-top"></div></div></div>
+</section>
+<section class="full-ink section"><div class="shell motion-metrics"><div class="section-head"><h2>Measured on Android</h2><p>Three runs after optimization measured frames presented by Chrome on Android.</p><a href="https://github.com/codervuive05/frontend-harness/blob/main/evals/scroll-3d-trial/REPORT.md">Read the test report ↗</a></div><div><strong>58.6–59.0</strong><p>frames per second in the recorded runs</p></div></div></section>
+</main>
+<footer class="site-footer" id="footer"></footer>
+</body></html>

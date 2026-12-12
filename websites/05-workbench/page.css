@@ -1,0 +1,18 @@
+
+:root{--paper:#f9f9f7;--white:#fff;--ink:#171a20;--muted:#53565e;--line:#d9dadd;--lime:#ddedfc;--olive:#174674;--serif:"Segoe UI",system-ui,sans-serif}
+.shell{max-width:1100px}.subhead{padding-top:clamp(56px,10vw,138px);padding-bottom:47px}
+.subhead h1{font-weight:780;font-size:clamp(3.05rem,8vw,7rem);letter-spacing:-.085em}
+.workbench-band.full-ink{background:#edf1f7;color:var(--ink);border-block:1px solid #d8dce5}
+.workbench-band .section-head p:not(.eyebrow){color:var(--muted)}.workbench-band .section-head h2{font-size:clamp(2rem,3.5vw,3.25rem);font-weight:740}
+.workbench-band .route-section{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);padding-block:36px}
+.workbench-band .route-section .chip{color:#243449;border-color:#9bafc1;border-radius:999px}.workbench-band .route-section .chip:not([aria-pressed=true]):hover{background:#dbe5f0}
+.workbench-band .route-panel{background:#fff;color:#182530;border:1px solid #b6c7d7;box-shadow:0 10px 30px #1835540c}
+.workbench-band .route-panel blockquote{padding:10px 13px;background:#f0f5fa;border-left:3px solid #477ab1;border-radius:2px}
+.workbench-band .route-panel code{color:#24456a}.workbench-band .route-criteria{color:#435870}.codebar{background:#eef4fa}
+@media(max-width:760px){.workbench-band .route-section{grid-template-columns:1fr}}
+
+.prompt-shelf{display:grid;grid-template-columns:minmax(150px,.28fr) minmax(0,1fr);gap:clamp(15px,4vw,42px);padding-top:30px}
+.prompt-shelf-head h2{font-size:1.55rem;font-weight:720;letter-spacing:-.045em;margin-bottom:7px}.prompt-shelf-head p{font-size:.86rem;color:var(--muted)}
+.prompt-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prompt-cards button{min-width:0;text-align:left;background:#fafcff;border:1px solid #a7b8cb;border-left:3px solid #477ab1;border-radius:5px;padding:9px 10px;font:500 .81rem/1.5 var(--mono);transition:background .25s,transform .25s}
+.prompt-cards button:hover{background:#e3ecf9;transform:translateX(3px)}.prompt-cards button:active{transform:translateX(1px)}
+@media(max-width:660px){.prompt-shelf,.prompt-cards{grid-template-columns:1fr}}

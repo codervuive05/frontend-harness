@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Frontend Harness — Design, build, and test</title>
+<meta name="description" content="A frontend design skill with a CLI, a design catalog, and browser-tested demos.">
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="./page.css?v=overview-public-1"><script type="module" src="../shared/app.js?v=public-1"></script>
+<script type="module" src="./overview.js?v=overview-public-1"></script></head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="shell nav" aria-label="Main navigation">
+<a class="brand" href="./"><span class="mark" aria-hidden="true">H</span> Frontend Harness</a>
+<div class="nav-links"><a aria-current="page" href="./">Overview</a><a href="../02-gallery/">Gallery</a><a href="../07-playbook/">Playbook</a></div>
+<a class="nav-action" href="#install">Install <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="hero-field"><div class="shell hero">
+<div class="hero-copy">
+<p class="eyebrow"><span class="dot"></span> OPEN SOURCE / AGENT SKILL</p>
+<h1>Interfaces with <em>intent.</em></h1>
+<p class="lede">Frontend Harness helps coding agents understand a brief, choose a design direction, and test the interface in a browser.</p>
+<div class="actions"><a class="button primary" href="#install">Install Frontend Harness <span aria-hidden="true">↗</span></a><a class="button ghost" href="../02-gallery/">See results <span aria-hidden="true">→</span></a></div>
+<div class="host-line"><span>TESTED HOSTS</span> Codex CLI <span aria-hidden="true">·</span> Antigravity</div>
+</div>
+<div class="hero-gallery" id="hero-gallery"></div>
+</div></section>
+
+<section class="home-proof shell section" aria-labelledby="proof-heading">
+<div class="section-head"><h2 id="proof-heading">Watch the UI review.</h2><p>Choose a viewport to see real screenshots and issues found during testing.</p></div>
+<div class="audit-replay" aria-label="Replay the UI review">
+<div class="audit-head"><div><strong>Reviewing the rendered page</strong><p id="audit-round" aria-live="polite"></p></div><div class="audit-controls"><button type="button" id="audit-replay" class="chip">Replay fixes</button><button type="button" id="audit-skip" class="chip" hidden>Show results</button></div></div>
+<ol id="audit-playback"></ol>
+</div>
+<div class="proof-console" id="home-proof"></div>
+</section>
+
+<section class="shell section" id="workflow">
+<div class="section-head"><p class="eyebrow">WORKFLOW</p><h2>From brief<br>to a testable page.</h2><p>The agent identifies the work, opens the relevant playbook, and verifies the result through the real user interface.</p></div>
+<div class="workflow-grid">
+<article><span class="step-label">01 / ROUTING</span><h3>Define the scope</h3><p>Identify whether the brief calls for design, fixes, reconstruction, media, or testing. Respect constraints such as “design only” and “preserve the existing flow.”</p><a href="../05-workbench/">See how routing works →</a></article>
+<article><span class="step-label">02 / VISUAL DIRECTION</span><h3>Design for the project</h3><p>Choose fonts that support the content, assign color by role, and organize the page for the audience.</p><a href="../04-catalog/">Browse the design catalog →</a></article>
+<article><span class="step-label">03 / VERIFICATION</span><h3>Test the real page</h3><p>Check the relevant screen sizes, keyboard input, error states, media, and reduced motion.</p><a href="../02-gallery/">View evidence →</a></article>
+</div>
+</section>
+<section class="full-ink"><div class="shell section route-section"><div class="section-head"><p class="eyebrow">ROUTING EXAMPLES</p><h2>A playbook for<br>each brief.</h2><p>Pick an example to see the CLI result, including the recommended playbooks and verification criteria.</p></div><div id="route-workbench"></div></div></section>
+
+<section class="shell section comparison-story" id="case-study" aria-labelledby="case-study-title">
+  <div class="case-study-intro">
+    <h2 id="case-study-title">One brief, two revisions.</h2>
+    <div><p>Help parents find a weekend art class by age and register their interest.</p>
+    <p>Follow the same opening section of Little Dots before and after a design review.</p>
+    <a href="../03-compare/?case=art">Open the side-by-side comparison →</a></div>
+  </div>
+  <div id="revision-player" class="revision-grid"></div>
+</section>
+
+<section class="shell section" id="install">
+  <div class="section-head"><h2>Install Frontend Harness.</h2><p>Load it as an agent skill, or use the CLI to route a brief and check the result.</p></div>
+  <div id="install-options" class="setup-options">
+    <p>Copy the <code>skills/frontend-harness</code> directory into your agent's skills folder.</p>
+    <a href="../07-playbook/#install-hosts">Read the setup guide →</a>
+  </div>
+</section>
+<section class="agent-session" aria-labelledby="session-heading">
+  <div class="shell section session-layout">
+    <div class="section-head"><h2 id="session-heading">Follow a design review.</h2><p>Replay a recorded project workflow from the brief to the browser checks.</p><a href="../02-gallery/?case=art">Open the project evidence →</a></div>
+    <div id="session-replay"></div>
+  </div>
+</section>
+<section class="shell section quick-answers" aria-labelledby="faq-heading">
+  <div class="section-head"><h2 id="faq-heading">Common questions.</h2><p>What the skill needs and what the showcase demonstrates.</p></div>
+  <div class="manual-list">
+    <details><summary>Do I need the CLI?</summary><p>No. Agents can read the skill and its playbooks directly. The CLI helps with routing, catalog lookup, and verification records.</p></details>
+    <details><summary>Can I use it on an existing project?</summary><p>Yes. The workflow starts from the current interface, keeps agreed flows, and checks the affected pages after changes.</p></details>
+    <details><summary>Are the example projects connected to production?</summary><p>These are local prototypes. Their reports explain which flows and environments were tested.</p></details>
+  </div>
+</section>
+</main>
+<footer class="site-footer" id="footer"></footer>
+</body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Brief Workbench — Frontend Harness</title>
+<meta name="description" content="See how Frontend Harness routes a project brief.">
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="./page.css"><script type="module" src="../shared/app.js?v=public-1"></script>
+</head>
+<body data-page="workbench">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="shell nav" aria-label="Main navigation">
+<a class="brand" href="../01-overview/"><span class="mark" aria-hidden="true">H</span> Frontend Harness</a>
+<div class="nav-links"><a href="../01-overview/">Overview</a><a href="../02-gallery/">Gallery</a><a href="../07-playbook/">Playbook</a></div>
+<a class="nav-action" href="../01-overview/#install">Install <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<div class="subhead shell"><h1>From brief<br>to next steps.</h1><p>See how Frontend Harness classifies requests, selects playbooks, and decides what to verify.</p></div>
+<section class="workbench-band full-ink"><div class="shell prompt-shelf" id="prompt-shelf"></div><div class="shell section route-section"><div class="section-head"><h2>Try a brief</h2><p>These results come from the Frontend Harness CLI. Pick a brief to see what the agent receives.</p><p><a href="../07-playbook/#install-hosts">Install the CLI →</a></p></div><div id="route-workbench"></div></div></section>
+<section class="section shell"><div class="section-head"><h2>Run your own brief</h2><p>Replace the text in quotes with your request. The CLI returns JSON you can use in another workflow.</p></div><div class="codebar"><code>frontend-harness route "Design a landing page for a ceramics exhibition"</code><button type="button" data-copy>Copy</button></div><div class="play-index workbench-next"><article class="surface"><h2>Choose a visual direction</h2><p><a href="../04-catalog/">Browse fonts, colors, and layouts →</a></p></article><article class="surface"><h2>Review the testing workflow</h2><p><a href="../07-playbook/#verification">Open the testing playbook →</a></p></article></div></section>
+</main>
+<footer class="site-footer" id="footer"></footer>
+</body></html>
