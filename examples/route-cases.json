@@ -1,0 +1,53 @@
+[
+  {
+    "name": "Scanned operational UI needs its own visual direction",
+    "request": "Chọn font, phối màu và bố cục mới cho dashboard kiểm kê tiếng Việt",
+    "modes": ["design"],
+    "surfaces": ["product-ui"],
+    "include": ["visual-direction", "product-discovery", "verification"],
+    "exclude": ["motion", "web-3d"]
+  },
+  {
+    "name": "Narrow repair plus real interaction evidence",
+    "request": "Sửa menu bị vỡ ở mobile, test lại; không redesign",
+    "modes": ["fix", "test"],
+    "include": ["redesign-and-repair", "frontend-implementation", "verification"],
+    "exclude": ["visual-direction", "motion"]
+  },
+  {
+    "name": "Creative marketing work with one shared review",
+    "request": "Làm landing page mới có ảnh hero và hiệu ứng 3D rồi test trên mobile",
+    "modes": ["design", "build", "test"],
+    "surfaces": ["marketing", "immersive"],
+    "include": ["visual-direction", "design-assets", "frontend-implementation", "motion", "web-3d", "verification"]
+  },
+  {
+    "name": "Figma deliverable with coding explicitly excluded",
+    "request": "Chỉ thiết kế mockup Figma cho dashboard, không viết code",
+    "modes": ["plan", "design"],
+    "include": ["product-discovery", "visual-direction", "design-assets"],
+    "exclude": ["web-3d"]
+  },
+  {
+    "name": "Accessible chart audit with a platform requirement",
+    "request": "Audit chart labels and keyboard focus on an iOS dashboard",
+    "modes": ["audit"],
+    "surfaces": ["product-ui", "data-ui", "native-mobile"],
+    "include": ["graphics-and-charts", "verification"],
+    "exclude": ["frontend-implementation"]
+  },
+  {
+    "name": "User excludes motion from the requested direction",
+    "request": "Chọn font và phối màu dashboard, không cần animation",
+    "modes": ["design"],
+    "include": ["visual-direction"],
+    "exclude": ["motion"]
+  },
+  {
+    "name": "Affirmative work remains active after a separate exclusion",
+    "request": "Build an SVG pricing diagram without animation, then test the mobile interaction",
+    "modes": ["build", "test"],
+    "include": ["frontend-implementation", "graphics-and-charts", "verification"],
+    "exclude": ["motion"]
+  }
+]

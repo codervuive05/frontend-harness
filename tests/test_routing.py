@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 import unittest
 
@@ -68,3 +69,16 @@ class RoutingTests(unittest.TestCase):
             for link in re.findall(r"\(([^):/#]+\.md|references/[^)]+\.md)\)", source):
                 with self.subTest(path=path.name, link=link):
                     self.assertTrue((path.parent / Path(link)).is_file())
+
+    def test_checked_in_request_examples(self):
+        path = Path(__file__).resolve().parents[1] / "examples" / "route-cases.json"
+        cases = json.loads(path.read_text(encoding="utf-8"))
+        for case in cases:
+            with self.subTest(case=case["name"]):
+                route = suggest(case["request"])
+                references = {Path(reference).stem for reference in route["references"]}
+                self.assertEqual(route["modes"], case["modes"])
+                if "surfaces" in case:
+                    self.assertEqual(route["surfaces"], case["surfaces"])
+                self.assertTrue(set(case["include"]) <= references)
+                self.assertFalse(set(case.get("exclude", [])) & references)

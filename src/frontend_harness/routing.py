@@ -5,6 +5,13 @@ import unicodedata
 from dataclasses import dataclass
 
 
+NEGATED_PREFIX = (
+    " no ", " not ", " don't ", " don t ", " do not ", " without ", " skip ",
+    " khong ", " khong can ", " khong phai ", " khong dung ",
+    " chua can ", " bo qua ", " tranh dung ",
+)
+
+
 def words(value: str) -> str:
     value = unicodedata.normalize("NFKD", value.casefold()).replace("đ", "d")
     value = "".join(char for char in value if not unicodedata.combining(char))
@@ -17,7 +24,14 @@ class Rule:
     phrases: tuple[str, ...]
 
     def matches(self, request: str) -> list[str]:
-        return [phrase for phrase in self.phrases if f" {words(phrase)} " in request]
+        matches = []
+        for phrase in self.phrases:
+            token = words(phrase)
+            for match in re.finditer(rf"(?<= ){re.escape(token)}(?= )", request):
+                if not request[:match.start()].endswith(NEGATED_PREFIX):
+                    matches.append(phrase)
+                    break
+        return matches
 
 
 MODES = {

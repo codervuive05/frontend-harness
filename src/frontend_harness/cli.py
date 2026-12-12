@@ -3,12 +3,12 @@
 import argparse
 import json
 import os
-import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+from .checks import run_check
 from .project import (
     PLAN, contained, harness_path, initialize, inspect_project, read_config,
     read_object, verify_ignores, write_object,
@@ -25,26 +25,6 @@ def skill_root() -> Path:
     if (checkout / "SKILL.md").is_file():
         return checkout
     raise ValueError("could not locate the packaged frontend-harness skill")
-
-
-def run_check(root: Path, name: str, spec: dict, selected: bool) -> dict:
-    cwd = contained(root, spec.get("cwd", "."))
-    result = {"id": name, "argv": spec["argv"], "cwd": str(cwd), "status": "not-run"}
-    if not selected:
-        return result
-    try:
-        # A subprocess streams to stderr while stdout stays machine-readable JSON.
-        process = subprocess.run(
-            spec["argv"], cwd=cwd, stdin=subprocess.DEVNULL,
-            stdout=sys.stderr, stderr=sys.stderr, timeout=spec.get("timeout_seconds", 60),
-            check=False,
-        )
-        result.update(status="passed" if process.returncode == 0 else "failed", exit_code=process.returncode)
-    except subprocess.TimeoutExpired:
-        result.update(status="failed", reason="timeout")
-    except OSError as exc:
-        result.update(status="failed", reason=str(exc))
-    return result
 
 
 def verification(args, root: Path) -> tuple[dict, int]:
