@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-12",
+  "browser": "158.0.8127.90",
+  "book_checks": {
+    "total": 64,
+    "failed": []
+  },
+  "motion_checks": {
+    "total": 46,
+    "failed": []
+  },
+  "regression_tests": 33,
+  "packaged_skill_files": 22,
+  "routing": {
+    "before": {
+      "modes": [
+        "test"
+      ],
+      "references": [
+        "references/visual-direction.md",
+        "references/design-assets.md",
+        "references/verification.md"
+      ],
+      "deliverable": "review-evidence"
+    },
+    "after": {
+      "modes": [
+        "clone",
+        "test"
+      ],
+      "references": [
+        "references/interface-cloning.md",
+        "references/frontend-implementation.md",
+        "references/verification.md"
+      ],
+      "deliverable": "frontend-change"
+    },
+    "motion": {
+      "modes": [
+        "clone",
+        "test"
+      ],
+      "references": [
+        "references/interface-cloning.md",
+        "references/frontend-implementation.md",
+        "references/motion.md",
+        "references/verification.md"
+      ],
+      "deliverable": "frontend-change"
+    }
+  },
+  "book_geometry_max_px": {
+    "home-1440": 0.016,
+    "home-768": 0.016,
+    "home-390": 0.031,
+    "travel-1440": 0.016,
+    "travel-768": 0.016,
+    "travel-390": 0.031,
+    "detail-1440": 0.031,
+    "detail-768": 0.031,
+    "detail-390": 0.062
+  },
+  "book_pixels": {
+    "home-1440": {
+      "source_size": [
+        1440,
+        2549
+      ],
+      "local_size": [
+        1440,
+        2549
+      ],
+      "overlap_rgb_mae_255": 0.307,
+      "compared_region": [
+        1440,
+        2549
+      ]
+    },
+    "home-768": {
+      "source_size": [
+        768,
+        3409
+      ],
+      "local_size": [
+        768,
+        3409
+      ],
+      "overlap_rgb_mae_255": 0.433,
+      "compared_region": [
+        768,
+        3409
+      ]
+    },
+    "home-390": {
+      "source_size": [
+        390,
+        5768
+      ],
+      "local_size": [
+        390,
+        5768
+      ],
+      "overlap_rgb_mae_255": 0.456,
+      "compared_region": [
+        390,
+        5768
+      ]
+    },
+    "travel-1440": {
+      "source_size": [
+        1440,
+        1677
+      ],
+      "local_size": [
+        1440,
+        1677
+      ],
+      "overlap_rgb_mae_255": 0.343,
+      "compared_region": [
+        1440,
+        1677
+      ]
+    },
+    "travel-768": {
+      "source_size": [
+        768,
+        2127
+      ],
+      "local_size": [
+        768,
+        2127
+      ],
+      "overlap_rgb_mae_255": 0.409,
+      "compared_region": [
+        768,
+        2127
+      ]
+    },
+    "travel-390": {
+      "source_size": [
+        390,
+        4076
+      ],
+      "local_size": [
+        390,
+        4076
+      ],
+      "overlap_rgb_mae_255": 0.355,
+      "compared_region": [
+        390,
+        4076
+      ]
+    },
+    "detail-1440": {
+      "source_size": [
+        1440,
+        2258
+      ],
+      "local_size": [
+        1440,
+        2258
+      ],
+      "overlap_rgb_mae_255": 0.634,
+      "compared_region": [
+        1440,
+        2258
+      ]
+    },
+    "detail-768": {
+      "source_size": [
+        768,
+        2378
+      ],
+      "local_size": [
+        768,
+        2378
+      ],
+      "overlap_rgb_mae_255": 1.12,
+      "compared_region": [
+        768,
+        2378
+      ]
+    },
+    "detail-390": {
+      "source_size": [
+        390,
+        3566
+      ],
+      "local_size": [
+        390,
+        3566
+      ],
+      "overlap_rgb_mae_255": 0.498,
+      "compared_region": [
+        390,
+        3566
+      ]
+    }
+  },
+  "actual_price_fonts": {
+    "source": [
+      {
+        "familyName": "Arial",
+        "postScriptName": "ArialMT",
+        "isCustomFont": false,
+        "glyphCount": 6
+      }
+    ],
+    "local": [
+      {
+        "familyName": "Arial",
+        "postScriptName": "ArialMT",
+        "isCustomFont": false,
+        "glyphCount": 6
+      }
+    ]
+  },
+  "motion_pixels": {
+    "1440": {
+      "initial": {
+        "source_size": [
+          755,
+          313
+        ],
+        "local_size": [
+          756,
+          312
+        ],
+        "overlap_rgb_mae_255": 6.461
+      },
+      "opened": {
+        "source_size": [
+          755,
+          313
+        ],
+        "local_size": [
+          756,
+          312
+        ],
+        "overlap_rgb_mae_255": 6.466
+      }
+    },
+    "768": {
+      "initial": {
+        "source_size": [
+          670,
+          337
+        ],
+        "local_size": [
+          670,
+          336
+        ],
+        "overlap_rgb_mae_255": 0.945
+      },
+      "opened": {
+        "source_size": [
+          670,
+          337
+        ],
+        "local_size": [
+          670,
+          336
+        ],
+        "overlap_rgb_mae_255": 0.941
+      }
+    },
+    "390": {
+      "initial": {
+        "source_size": [
+          358,
+          457
+        ],
+        "local_size": [
+          358,
+          456
+        ],
+        "overlap_rgb_mae_255": 1.303
+      },
+      "opened": {
+        "source_size": [
+          358,
+          457
+        ],
+        "local_size": [
+          358,
+          456
+        ],
+        "overlap_rgb_mae_255": 1.298
+      }
+    }
+  },
+  "accessibility": "failed: preserved source contrast, keyboard/focus checks passed",
+  "sha256": {
+    "build.py": "829abab33d2c536bd0e16a8736632c10b508fb8dc705db2e2ddfd320fe2d7967",
+    "build_motion.py": "1491efddbfcd7ca2efa7190134d78c57b6a0b2800f9a79f3436b43db6c23c323",
+    "inspect_motion.py": "10f60cc78134e745911fb4da0aa8bd7fa25b1189674a470cc49d511c100d22d4",
+    "inspect_source.py": "5d5a12ff177b84890c6356518bd8439e13dd81c81baab81e424ae8b39a7d5a57",
+    "verify_clone.py": "76682907b93db66bcd1d3abe21fe6abaaf2b996912c66f08130049ee28fca900",
+    "verify_motion.py": "1286249c4c073ce49efaa9c6a9e0e509077b0e7ca953a221ef51aac725e26f0d",
+    "motion.css": "ef684e7046e3257203b2a52456788855d53edc7248d209c9c7f02728b6bfd75f",
+    "styles.css": "5aaaf7e91620714f0da9f630e59a2eb1ac0edb560d72907b366561aa70f2357d",
+    "motion.js": "3d00a64cc9bfc712b4d32b563bd36390c8d71b73ccf524cb86203551f5233b1c",
+    "evidence/source/content.json": "0e862803b9966c0be57c51436a2fa36aefc1aac70a1682c7fd070dd416164cba",
+    "evidence/source/asset-manifest.json": "151134a35789323afe3ff1176d1ebaf463aa7bb401f2bf204030191d76a4d575",
+    "evidence/motion-source/content.json": "952fa5d89ed94dc07611a42749a31088708e6d9c3e5cf99ecda910b593cffb34"
+  }
+}

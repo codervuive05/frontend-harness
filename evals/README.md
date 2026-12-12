@@ -1,5 +1,7 @@
 # Contextual design trials
 
+For a real website reconstruction and motion comparison, see the [end-to-end clone trial](clone-trial/README.md): three Books to Scrape routes plus a Bootstrap accordion component, with routing corrections and actual browser evidence.
+
 These prototypes evaluate the skill's observable output across different briefs. They are outside the installed skill. Serve the repository using `python -m http.server 8765 --bind 127.0.0.1` and open `/evals/projects/<name>/`. Data and submissions are demonstrations.
 
 See the [2026-12-12 report](reports/2026-12-12/REPORT.md) for original outcomes, reviewer corrections, screenshots and verification limits. `python evals/verify_projects.py` runs assertions against actual file entry points with Python Playwright and installed Chrome; these are optional evaluation dependencies, not CLI runtime dependencies.

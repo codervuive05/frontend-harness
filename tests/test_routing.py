@@ -8,6 +8,24 @@ from frontend_harness.routing import CAPABILITIES, MODES, suggest
 
 
 class RoutingTests(unittest.TestCase):
+    def test_url_clone_preserves_fidelity_without_design_or_media_generation(self):
+        result = suggest('Clone https://books.toscrape.com/ giữ font, màu và bố cục gốc; không tạo ảnh, không video; test desktop và mobile')
+        self.assertEqual(result['modes'], ['clone', 'test'])
+        self.assertEqual(result['deliverable'], 'frontend-change')
+        self.assertEqual(result['references'], ['references/interface-cloning.md', 'references/frontend-implementation.md', 'references/verification.md'])
+        self.assertIn('fidelity', [item['id'] for item in result['criteria']])
+        explicit=suggest('Reproduce the supplied reference',modes=['clone'])
+        self.assertTrue({'fidelity','assets'} <= {item['id'] for item in explicit['criteria']})
+        self.assertNotIn('image', result['capabilities'])
+        for request in ('git clone https://example.org/repo.git', 'Clone https://github.com/acme/site', 'Không clone https://example.org/', 'Review https://example.org/design/animation/video'):
+            with self.subTest(request=request):
+                route = suggest(request)
+                self.assertNotIn('clone', route['modes'])
+                self.assertNotIn('video', route['capabilities'])
+        adapted = suggest('Clone https://example.org/ và redesign font màu theo thương hiệu mới')
+        self.assertIn('references/visual-direction.md', adapted['references'])
+        self.assertIn('references/visual-direction.md', suggest('Clone https://example.org/', capabilities=['visual-system'])['references'])
+
     def test_media_deliverables_and_review_evidence_are_distinct(self):
         generated = suggest("Tạo video logo outro cho website")
         self.assertEqual(generated["deliverable"], "media-asset")

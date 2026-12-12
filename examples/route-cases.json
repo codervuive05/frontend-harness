@@ -84,5 +84,26 @@
     "modes": ["build", "test"],
     "include": ["frontend-implementation", "graphics-and-charts", "verification"],
     "exclude": ["motion"]
+  },
+  {
+    "name": "URL-only website clone preserves source direction",
+    "request": "Clone https://books.toscrape.com/ giữ font, màu và bố cục gốc; không tạo ảnh, không video; test desktop và mobile",
+    "modes": ["clone", "test"],
+    "include": ["interface-cloning", "frontend-implementation", "verification"],
+    "exclude": ["visual-direction", "image-generation", "video-assets", "design-assets"]
+  },
+  {
+    "name": "Clone observed accordion effects",
+    "request": "Clone https://getbootstrap.com/docs/5.3/components/accordion/ và test hiệu ứng accordion, hover, focus, reduced motion trên mobile",
+    "modes": ["clone", "test"],
+    "include": ["interface-cloning", "frontend-implementation", "verification", "motion"],
+    "exclude": ["visual-direction", "image-generation", "video-assets"]
+  },
+  {
+    "name": "Explicit brand adaptation after clone retains design playbook",
+    "request": "Clone https://example.org/ và redesign font màu theo thương hiệu mới",
+    "modes": ["redesign", "clone"],
+    "include": ["interface-cloning", "visual-direction", "redesign-and-repair"],
+    "exclude": ["image-generation"]
   }
 ]

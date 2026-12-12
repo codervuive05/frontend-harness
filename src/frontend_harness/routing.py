@@ -3,12 +3,15 @@
 import re
 import unicodedata
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 
 NEGATED_PREFIX = (
     " no ", " not ", " don't ", " don t ", " do not ", " without ", " skip ",
     " khong ", " khong can ", " khong phai ", " khong dung ",
     " chua can ", " bo qua ", " tranh dung ",
+    " khong tao ", " khong sinh ", " without generating ", " do not generate ",
+    " don't generate ", " don t generate ", " no generated ",
 )
 
 
@@ -54,7 +57,7 @@ MODES = {
         "triển khai", "dựng giao diện", "viết code", "dựng web", "làm landing page", "code từ figma",
     )),
     "clone": Rule("interface-cloning", (
-        "clone website", "clone a website", "clone this website", "clone ui", "clone giao diện",
+        "clone website", "clone a website", "clone this website", "clone web", "clone ui", "clone giao diện",
         "clone trang web", "clone this page", "replicate website", "reproduce this site",
         "screenshot to code", "image to code", "dựng lại từ ảnh", "sao chép giao diện",
     )),
@@ -167,7 +170,16 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
     if not request.strip():
         raise ValueError("request must contain text")
 
-    normalized = f" {words(request)} "
+    # URLs are evidence locations, not task keywords. A directly requested web
+    # clone may use only a URL; repository URLs must not become UI-clone intent.
+    def url_intent(match):
+        url = urlsplit(match.group(0).rstrip('.,;)'))
+        repository = url.hostname in {"github.com", "gitlab.com", "bitbucket.org"} or url.path.endswith('.git')
+        prefix = words(request[:match.start()])
+        direct_clone = prefix.endswith('clone') and not prefix.endswith('git clone')
+        return 'website' if direct_clone and not repository else ' '
+
+    normalized = f" {words(re.sub(r'https?://[^\s<>]+', url_intent, request))} "
     by_mode = {key: rule.matches(normalized) for key, rule in MODES.items()}
     by_cap = {key: rule.matches(normalized) for key, rule in CAPABILITIES.items()}
     selected = list(dict.fromkeys(modes)) or [key for key, matches in by_mode.items() if matches]
@@ -183,6 +195,11 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
     if not selected:
         selected = ["plan"]
     selected_caps = list(dict.fromkeys([*capabilities, *(key for key, matches in by_cap.items() if matches)]))
+
+    # In a faithful clone, mentioning fonts/colors/layout describes evidence to
+    # preserve, not a request to invent a design system. Explicit overrides win.
+    if 'clone' in selected and not set(selected) & {'design', 'redesign'} and 'visual-system' not in capabilities:
+        selected_caps = [key for key in selected_caps if key != 'visual-system']
 
     modes_set = set(selected)
     cap_set = set(selected_caps)
@@ -213,8 +230,9 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
     elif "accessibility" in cap_set:
         assessments.append("accessibility")
     if not planning_only:
+        criteria_caps = cap_set | ({'ui-clone'} if 'clone' in modes_set else set())
         for supported_caps, criterion in (
-            ({"figma", "image", "image-generation", "video", "brand-assets"}, "assets"),
+            ({"figma", "image", "image-generation", "video", "brand-assets", "ui-clone"}, "assets"),
             ({"ui-clone"}, "fidelity"),
             ({"image-generation", "video"}, "media"),
             ({"brand-assets"}, "brand"),
@@ -223,7 +241,7 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
             ({"3d"}, "3d"),
             ({"native-ui"}, "native"),
         ):
-            if cap_set & supported_caps and not (prompt_only and criterion == "media"):
+            if criteria_caps & supported_caps and not (prompt_only and criterion == "media"):
                 assessments.append(criterion)
 
     return {

@@ -16,6 +16,6 @@ If no usable generator is available, deliver the asset brief/prompt and mark gen
 
 ## Review and integrate
 
-Inspect the actual output at its intended size and crop. Check unwanted text, artifacts, product accuracy, identity continuity, transparency edges and relevance. On the page, check contrast under overlaid text, focal point at narrow widths, intrinsic dimensions, loading and fallback. Save selected assets in the project's normal asset directory when the tool exposes a usable output; do not reference an ephemeral generation path as the final deployment asset.
+Inspect the actual output at its intended size and crop. Check unwanted text, artifacts, product accuracy, identity continuity and transparency edges. Test whether the focal point survives narrow-width cropping and whether overlaid copy remains legible.
 
-Keep the editable/high-quality master where appropriate and deliver web variants using available project tooling. Declare dimensions, responsive sources and alt text according to the image's function; decorative imagery should not compete with meaningful content for assistive technology. Record provider/source, prompt or edit intent, selected version, output paths and review status in the [asset record](../data/web-asset-record.example.json). Use the record as a template, not as a claim that automatic media validation exists in the CLI.
+Follow the shared asset handoff in [Design assets](design-assets.md). Add provider, prompt/edit intent, preserved invariants and selected version to the record.
