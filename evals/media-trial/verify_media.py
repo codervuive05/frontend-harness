@@ -22,7 +22,7 @@ def require(condition, description):
     checks.append(description)
 
 
-def export_assets(page, url, ffmpeg):
+def export_assets(page, url, ffmpeg, authored_clip=True):
     page.goto(url + "/assets/master.png")
     files = page.evaluate("""async () => {
       const image = document.querySelector("img");
@@ -46,6 +46,8 @@ def export_assets(page, url, ffmpeg):
     for name, value in files.items():
         (ASSETS / name).write_bytes(base64.b64decode(value.split(",", 1)[1]))
 
+    if not authored_clip:
+        return
     subprocess.run([
         ffmpeg, "-y", "-loglevel", "error",
         "-loop", "1", "-framerate", "24", "-i", str(ASSETS / "intro.png"),
@@ -58,7 +60,36 @@ def export_assets(page, url, ffmpeg):
     ], check=True)
 
 
-def verify(browser, url):
+def import_generated_video(ffmpeg, source):
+    """Create web derivatives of a supplied clip and preserve the authored trial."""
+    if not source.is_file():
+        raise SystemExit(f"Generated video input not found: {source}")
+    video = ASSETS / "ai-exhibition.webm"
+    poster = ASSETS / "ai-poster.jpg"
+    if source in {video.resolve(), poster.resolve()}:
+        raise SystemExit("Choose a source outside the generated web output paths.")
+    subprocess.run([
+        ffmpeg, "-y", "-loglevel", "error", "-i", str(source), "-map", "0:v:0",
+        "-vf", "scale=960:540:force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2,setsar=1",
+        "-an", "-c:v", "libvpx", "-pix_fmt", "yuv420p", "-b:v", "800k", str(video),
+    ], check=True)
+    subprocess.run([
+        ffmpeg, "-y", "-loglevel", "error", "-i", str(video),
+        "-frames:v", "1", "-update", "1", str(poster),
+    ], check=True)
+    markup = (ROOT / "index.html").read_text(encoding="utf-8")
+    markup = markup.replace("assets/exhibition.webm", "assets/ai-exhibition.webm")
+    markup = markup.replace('poster="assets/hero.webp"', 'poster="assets/ai-poster.jpg"')
+    markup = markup.replace(
+        "Đoạn phim ngắn không lời mở đầu bằng dấu hiệu hình bình, rồi chuyển sang ba hiện vật trong phòng trưng bày.",
+        "Clip minh họa không lời do AI tạo cho triển lãm gốm.",
+    )
+    (ROOT / "ai-preview.html").write_text(markup, encoding="utf-8")
+
+
+def verify(browser, url, generated=False):
+    filename = "ai-exhibition.webm" if generated else "exhibition.webm"
+    label = "exhibition-ai" if generated else "exhibition"
     for width in (320, 390, 768, 1440):
         page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
         page.goto(url)
@@ -83,34 +114,47 @@ def verify(browser, url):
         video = page.locator("video")
         require(video.evaluate("v => v.paused && v.controls && v.playsInline && !v.autoplay"),
                 f"{width}: poster with user-controlled inline playback")
+        if generated:
+            require(video.evaluate("""async v => {
+              const poster = new Image();
+              poster.src = v.poster;
+              await poster.decode();
+              return poster.naturalWidth === 960 && poster.src.endsWith('/assets/ai-poster.jpg');
+            }"""), f"{width}: generated poster decoded from separate web asset")
+            require(video.evaluate("v => v.currentSrc.endsWith('/assets/ai-exhibition.webm')"),
+                    f"{width}: video points to the generated web export")
         page.get_by_role("button", name="Phát phim", exact=True).click()
         page.wait_for_function("document.querySelector('video').currentTime > .2")
         require(video.evaluate("v => v.videoWidth === 960 && v.videoHeight === 540"), f"{width}: exported WebM plays")
-        require(video.evaluate("v => Number.isFinite(v.duration) && v.duration > 3"),
+        require(video.evaluate("(v, minimum) => Number.isFinite(v.duration) && v.duration > minimum",
+                               0.8 if generated else 3),
                 f"{width}: export reports its finite duration")
-        page.wait_for_function("document.querySelector('video').currentTime >= 2.2")
-        colors = video.evaluate("""v => {
-          const c = document.createElement('canvas');
-          c.width = 960;
-          c.height = 540;
-          const context = c.getContext('2d');
-          context.drawImage(v, 0, 0);
-          const videoPixel = context.getImageData(700, 70, 1, 1).data;
-          context.drawImage(document.querySelector('#hero'), 0, 0, 960, 540);
-          const imagePixel = context.getImageData(700, 70, 1, 1).data;
-          return [Array.from(videoPixel), Array.from(imagePixel)];
-        }""")
-        require(max(abs(a - b) for a, b in zip(*colors)) < 20,
-                f"{width}: later frame displays the exhibition image {colors}")
+        if generated:
+            page.wait_for_function("document.querySelector('video').currentTime >= .5")
+        else:
+            page.wait_for_function("document.querySelector('video').currentTime >= 2.2")
+            colors = video.evaluate("""v => {
+              const c = document.createElement('canvas');
+              c.width = 960;
+              c.height = 540;
+              const context = c.getContext('2d');
+              context.drawImage(v, 0, 0);
+              const videoPixel = context.getImageData(700, 70, 1, 1).data;
+              context.drawImage(document.querySelector('#hero'), 0, 0, 960, 540);
+              const imagePixel = context.getImageData(700, 70, 1, 1).data;
+              return [Array.from(videoPixel), Array.from(imagePixel)];
+            }""")
+            require(max(abs(a - b) for a, b in zip(*colors)) < 20,
+                    f"{width}: later frame displays the exhibition image {colors}")
         page.get_by_role("button", name="Tạm dừng phim", exact=True).click()
         require(video.evaluate("v => v.paused"), f"{width}: video pauses")
         page.evaluate("window.scrollTo(0,0)")
-        page.screenshot(path=OUT / f"exhibition-{width}.png", full_page=True)
+        page.screenshot(path=OUT / f"{label}-{width}.png", full_page=True)
         page.close()
 
     page = browser.new_page()
     page.route("**/assets/hero.webp", lambda route: route.abort())
-    page.route("**/assets/exhibition.webm", lambda route: route.abort())
+    page.route(f"**/assets/{filename}", lambda route: route.abort())
     page.goto(url)
     page.locator("#image-status").wait_for(state="visible")
     require(page.get_by_role("heading", name="Dấu Men").is_visible(), "image error preserves exhibition content")
@@ -123,6 +167,7 @@ def verify(browser, url):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ffmpeg", default="ffmpeg")
+    parser.add_argument("--generated-video", type=Path, help="Silent exhibit clip to import and test separately")
     args = parser.parse_args()
     if not (ASSETS / "master.png").is_file():
         raise SystemExit("Place the generated source image at assets/master.png first.")
@@ -134,14 +179,19 @@ def main():
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(channel="chrome")
                 page = browser.new_page()
-                export_assets(page, url, args.ffmpeg)
+                export_assets(page, url, args.ffmpeg, authored_clip=not args.generated_video)
                 page.close()
-                verify(browser, url)
+                if args.generated_video:
+                    import_generated_video(args.ffmpeg, args.generated_video.resolve())
+                verify(browser, url + ("/ai-preview.html" if args.generated_video else ""),
+                       generated=bool(args.generated_video))
         finally:
             server.shutdown()
-    result = {"checks": checks, "asset_bytes": {name: (ASSETS / name).stat().st_size for name in
-                                               ("master.png", "hero.webp", "exhibition.webm")}}
-    (OUT / "report.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    names = ["master.png", "hero.webp"]
+    names += ["ai-exhibition.webm", "ai-poster.jpg"] if args.generated_video else ["exhibition.webm"]
+    result = {"checks": checks, "asset_bytes": {name: (ASSETS / name).stat().st_size for name in names}}
+    (OUT / ("report-ai.json" if args.generated_video else "report.json")).write_text(
+        json.dumps(result, indent=2), encoding="utf-8")
     print(f"{len(checks)} checks passed. {result['asset_bytes']}")
 
 

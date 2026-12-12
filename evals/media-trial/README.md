@@ -28,3 +28,18 @@ python -B verify_media.py --ffmpeg ffmpeg
 ```
 
 Script xuất ảnh và video, mở server loopback tự động và lưu ảnh chụp cùng JSON vào `evidence/`. Tài nguyên tạo ra và bằng chứng thô được giữ local.
+
+## Kiểm tra lại hai host
+
+Hai dự án thử được cài cùng nội dung skill vào `.agents/skills/frontend-harness/`. Bài kiểm tra yêu cầu đọc hai playbook, sửa thẻ video cho phép phát inline khi người xem chủ động, rồi chạy một kiểm tra HTML xác nhận thuộc tính. Bài thử markup dùng đường dẫn clip và poster giả định. Phần phát file thật được kiểm riêng trên Chrome.
+
+| Host | Quan sát |
+| --- | --- |
+| Codex CLI 0.167.0 | Bản gọi ban đầu bị Windows chặn đọc/ghi. Bản npm độc lập chạy với `workspace-write`, cấu hình hiện có và `--add-dir` trỏ đúng thư mục test đã đọc hai playbook, ghi và đọc lại báo cáo, sửa HTML và chạy kiểm tra với exit code 0. |
+| Antigravity CLI 1.5.30 | Sau khi người dùng xác minh tài khoản, host đọc hai playbook, ghi và đọc lại báo cáo, rồi sửa đúng HTML. Phiên CLI không tương tác từ chối quyền chạy lệnh kiểm tra Python. |
+
+Khi đã sinh và tải clip minh họa không lời về máy, chạy `python -B verify_media.py --ffmpeg ffmpeg --generated-video <đường-dẫn-clip>`. Bài thử giữ clip nguồn, sinh WebM và poster riêng, mở trang xem thử AI, kiểm tra phát/dừng ở bốn độ rộng và xử lý khi tải lỗi. Kết quả lưu tại `evidence/report-ai.json`. Trang và tài nguyên thử được bỏ qua trong Git.
+
+Lượt sinh trực tiếp dùng ZeroScope v2 576w qua Diffusers, RTX 4050 Laptop, seed 1723, 18 bước. Prompt yêu cầu một góc trưng bày gốm men ngọc và đất nung với ánh sáng dịu, máy tiến chậm, không chữ. MP4 gốc dài 1,6 giây với 16 frame ở 320 × 192 và 10 FPS. Ba khung được giải mã cho thấy chủ thể ổn định và nền chuyển nhẹ. Đây là clip minh họa cho bài thử kỹ thuật.
+
+FFmpeg xuất WebM 960 × 540 giữ tỷ lệ bằng viền, kích thước 178.188 byte. Chrome qua 46 kiểm tra với chính clip xuất từ model ở 320, 390, 768 và 1440 CSS px, gồm đúng URL tài nguyên, poster, thời lượng, phát/dừng và thông báo khi chặn yêu cầu video. Bài đồ họa trước đó qua lại 42 kiểm tra. Clip gốc, bản giao web, log và ảnh chụp lưu local.
