@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dấu Men — Triển lãm gốm Việt</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    @font-face { font-family: "Noto Serif"; src: url("assets/NotoSerif-vi.woff") format("woff");
+      font-weight: 100 900; font-display: swap; }
+    body { margin: 0; background: #f7f2e9; color: #241c15; font: 1rem/1.6 "Noto Serif", "Segoe UI", sans-serif; }
+    header, main { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: .75rem; padding-block: 1.15rem; border-bottom: 1px solid #bbb1a0;
+      font-family: "Segoe UI", sans-serif; }
+    a { color: #2e4b37; text-underline-offset: .2em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #84511d; outline-offset: 4px; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; }
+    .hero { display: grid; grid-template-columns: 2fr 3fr; align-items: center;
+      gap: clamp(1rem, 4vw, 4rem); padding-block: clamp(1.75rem, 7vw, 6rem); }
+    h1, h2 { line-height: 1.1; font-weight: 400; margin: 0; }
+    h1 { font-size: clamp(2.8rem, 6vw, 6.1rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(2rem, 4vw, 3.75rem); }
+    .intro { color: #51453b; max-width: 32ch; font-size: clamp(1.1rem, 2vw, 1.45rem); }
+    .hero-image { width: 100%; height: auto; display: block; background: #e8dece; }
+    [hidden] { display: none !important; }
+    .action { display: inline-block; min-height: 44px; padding: .65rem 1rem;
+      background: #2e4b37; color: #fff; border: 0; font: 600 1rem/1.5 "Segoe UI", sans-serif;
+      text-decoration: none; cursor: pointer; }
+    .film { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; background: #fff7eb;
+      padding: clamp(1rem, 4vw, 3.5rem); margin-bottom: 3rem; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #241c15; }
+    #play-film { margin-top: .75rem; }
+    #media-status { margin: .6rem 0 0; }
+    @media (max-width: 700px) { .hero, .film { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="mark.svg" alt="" width="32" height="32">Dấu Men</div>
+    <a href="#phim">Phim triển lãm</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Dấu Men</h1>
+        <p class="intro">Triển lãm gốm Việt, từ dáng bình và lớp men đến dấu vết bàn tay trên đất.</p>
+        <a class="action" href="#phim">Xem phim giới thiệu</a>
+      </div>
+      <div>
+        <img id="hero" class="hero-image" src="assets/hero.webp" width="1672" height="941"
+          alt="Bình men ngọc cùng hai món gốm đất nung trên bục đá">
+        <p id="image-status" hidden>Ảnh minh họa hiện chưa tải được.</p>
+      </div>
+    </section>
+    <section class="film" id="phim" aria-labelledby="film-title">
+      <div>
+        <h2 id="film-title">Đất qua lửa</h2>
+        <p>Đoạn phim ngắn không lời mở đầu bằng dấu hiệu hình bình, rồi chuyển sang ba hiện vật trong phòng trưng bày.</p>
+      </div>
+      <div>
+        <video controls playsinline preload="none" poster="assets/hero.webp"
+          src="assets/exhibition.webm" aria-label="Đất qua lửa, phim giới thiệu không lời"></video>
+        <button class="action" id="play-film" type="button">Phát phim</button>
+        <p id="media-status" role="status" hidden>Video hiện chưa phát được. Bạn vẫn có thể đọc phần giới thiệu bên cạnh.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const hero = document.querySelector("#hero");
+    const showImageError = () => {
+      hero.hidden = true;
+      document.querySelector("#image-status").hidden = false;
+    };
+    hero.addEventListener("error", showImageError);
+    if (hero.complete && !hero.naturalWidth) showImageError();
+    const video = document.querySelector("video");
+    const play = document.querySelector("#play-film");
+    const showVideoError = () => {
+      document.querySelector("#media-status").hidden = false;
+    };
+    video.addEventListener("error", showVideoError);
+    video.addEventListener("play", () => play.textContent = "Tạm dừng phim");
+    video.addEventListener("pause", () => play.textContent = "Phát phim");
+    play.addEventListener("click", () => {
+      if (video.paused) video.play().catch(showVideoError);
+      else video.pause();
+    });
+  </script>
+</body>
+</html>

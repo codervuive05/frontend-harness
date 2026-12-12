@@ -13,6 +13,7 @@ NEGATED_PREFIX = (
     " khong tao ", " khong sinh ", " without generating ", " do not generate ",
     " don't generate ", " don t generate ", " no generated ",
 )
+COMPLETED_PREFIX = (" da ", " vua ", " already ", " previously ")
 
 
 def words(value: str) -> str:
@@ -35,12 +36,12 @@ class Rule:
     reference: str
     phrases: tuple[str, ...]
 
-    def matches(self, request: str) -> list[str]:
+    def matches(self, request: str, excluded_prefixes=NEGATED_PREFIX) -> list[str]:
         matches = []
         for phrase in self.phrases:
             token = words(phrase)
             for match in re.finditer(rf"(?<= ){re.escape(token)}(?= )", request):
-                if not request[:match.start()].endswith(NEGATED_PREFIX):
+                if not request[:match.start()].endswith(excluded_prefixes):
                     matches.append(phrase)
                     break
         return matches
@@ -64,6 +65,8 @@ MODES = {
     "build": Rule("frontend-implementation", (
         "implement", "build", "design to code", "from figma", "chuyển thành code",
         "triển khai", "dựng giao diện", "viết code", "dựng web", "làm landing page", "code từ figma",
+        "rồi tích hợp vào web", "rồi tích hợp vào trang web", "tích hợp ảnh", "tích hợp video",
+        "integrate into the website",
     )),
     "clone": Rule("interface-cloning", (
         "clone website", "clone a website", "clone this website", "clone web", "clone ui", "clone giao diện",
@@ -192,9 +195,10 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
 
     request_text = re.sub(r'https?://[^\s<>]+', url_intent, request)
     normalized = f" {expand_excluded_lists(words(request_text))} "
-    by_mode = {key: rule.matches(normalized) for key, rule in MODES.items()}
+    by_mode = {key: rule.matches(normalized) for key, rule in MODES.items() if key != "build"}
+    by_mode["build"] = MODES["build"].matches(normalized, NEGATED_PREFIX + COMPLETED_PREFIX)
     by_cap = {key: rule.matches(normalized) for key, rule in CAPABILITIES.items()}
-    selected = list(dict.fromkeys(modes)) or [key for key, matches in by_mode.items() if matches]
+    selected = list(dict.fromkeys(modes)) or [key for key in MODES if by_mode[key]]
     prompt_only = bool(PROMPT_ONLY.matches(normalized))
     design_only = bool(DESIGN_ONLY.matches(normalized)) or prompt_only
     if design_only and not modes:

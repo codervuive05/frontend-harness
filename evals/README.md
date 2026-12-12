@@ -4,6 +4,8 @@ For a real website reconstruction and motion comparison, see the [end-to-end clo
 
 For nested scrolling and real WebGL meshes, see the [scroll-driven 3D trial](scroll-3d-trial/README.md): four shoe models, text/renderer discovery routing, forward/reverse wheel, touch emulation, reduced motion and blocked-renderer/model failure tests. Matched-pose rendering and actual input behavior are assessed separately.
 
+The [exhibition media trial](media-trial/README.md) covers routing a combined design, media integration and QA brief, shipping Vietnamese typography, and exporting then testing image, logo and video in a browser. It also records which assistant hosts could be exercised.
+
 These prototypes evaluate the skill's observable output across different briefs. They are outside the installed skill. Serve the repository using `python -m http.server 8765 --bind 127.0.0.1` and open `/evals/projects/<name>/`. Data and submissions are demonstrations.
 
 See the [2026-12-12 report](reports/2026-12-12/REPORT.md) for original outcomes, reviewer corrections, screenshots and verification limits. `python evals/verify_projects.py` runs assertions against actual file entry points with Python Playwright and installed Chrome; these are optional evaluation dependencies, not CLI runtime dependencies.

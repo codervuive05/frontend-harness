@@ -97,3 +97,9 @@ Email GitHub Actions của cf03c8e báo lỗi Python 3.10 do backslash trong bi�
 Tab chuyển sang document mới giữa các lượt, vô hiệu browser cache qua CDP, không thấy response dùng disk cache hoặc service worker. Tải model đầu qua USB mất 854–876 ms trước và 886–972 ms sau. Chưa có cải thiện thời gian tải; OS/GPU cache vẫn có thể ảnh hưởng. Đã khôi phục chế độ cache của phiên test.
 
 Bản mới bỏ cập nhật orientation khi model nằm ngoài màn hình và tránh ghi style khi tiến trình không đổi. Khi trở lại vùng nhìn hoặc bật reduced motion, pose được cập nhật. Bộ 152 kiểm tra UI đạt. Số liệu tổng hợp lưu trong presented-frame-results.json; timestamp thô giữ local.
+
+## Thử tải song song module trên Android
+
+So sánh HTML hiện tại với HTML thêm `modulepreload` cho renderer. Sáu lượt mỗi biến thể trên PLE110 qua USB, xen kẽ thứ tự ABBA, vô hiệu browser cache và bỏ qua service worker. Mỗi lượt đều có byte truyền dương cho GLB và module. Mốc kết thúc là sự kiện `load` của model đầu tính từ navigation start.
+
+Trung vị HTML hiện tại **705 ms**, biến thể preload **711 ms**. Hai dải kết quả chồng lấn. Giữ đường tải hiện tại vì bài thử này chưa chứng minh preload có lợi. Kết quả áp dụng cho kết nối USB thử nghiệm.

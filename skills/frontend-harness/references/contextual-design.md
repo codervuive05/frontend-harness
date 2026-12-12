@@ -19,6 +19,8 @@ Record family, role, weights actually used, source and license verification stat
 
 Distinguish font selection from font delivery. A computed `font-family` value only describes the requested stack. Inspect loaded FontFace entries or network resources and the rendered text. `document.fonts.check()` alone can succeed for fallback text and does not prove glyph coverage. If offline or blocked, keep the fallback usable and report the preferred font as unverified. Compare font load and fallback layout before claiming the pairing passed. For production, follow the project's font hosting and licensing conventions.
 
+For Vietnamese typography, test precomposed accents and combined accents in rendered headings and paragraphs. On Chromium, `CSS.getPlatformFontsForNode` can identify per-run fallback that a computed style hides. Verify the loaded subset contains the needed Latin and Vietnamese glyphs, then inspect the actual line breaks and diacritic positioning at narrow widths.
+
 ## Palette as a hierarchy
 
 Describe which large regions use canvas and surface colors, which action gets the accent, and how selection differs from success/error. Define text-on-accent explicitly. A pleasing swatch collection can still yield an unreadable button. Review actual button, badge, muted text, focus ring and placeholder pairs; check imagery/gradient text at its least favorable background. Never infer contrast from hex colors alone when transparency or compositing is involved.

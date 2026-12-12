@@ -8,6 +8,16 @@ from frontend_harness.routing import CAPABILITIES, MODES, suggest
 
 
 class RoutingTests(unittest.TestCase):
+    def test_media_integration_and_test_keeps_frontend_deliverable(self):
+        plan = suggest("Chọn font, tạo ảnh hero, logo, video rồi tích hợp vào web và test")
+        self.assertIn("build", plan["modes"])
+        self.assertEqual(plan["deliverable"], "frontend-change")
+        self.assertTrue({"assets", "media", "brand", "interaction"} <= {c["id"] for c in plan["criteria"]})
+        review = suggest("Kiểm thử video và logo đã tích hợp vào web")
+        self.assertEqual(review["deliverable"], "review-evidence")
+        self.assertEqual(suggest("Kiểm thử trang đã tích hợp video")["deliverable"], "review-evidence")
+        self.assertEqual(suggest("Tích hợp video vào web rồi test")["deliverable"], "frontend-change")
+
     def test_scroll_discovery_and_coordinated_exclusions(self):
         request = 'Clone https://example.org/3d/ với cuộn ngang, mô hình xoay theo vị trí cuộn, tiêu đề reveal và footer fade; test UI/UX desktop/mobile, không tạo ảnh hoặc video.'
         result = suggest(request)
