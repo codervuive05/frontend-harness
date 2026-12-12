@@ -13,7 +13,7 @@ metadata:
 
 # Frontend Harness
 
-This skill and its relative Markdown references work directly in the current agent. When the CLI is available, use it to inspect the project, suggest references, and record evidence. The agent interprets intent, reads project context, and selects tools already available in the host.
+Use this skill and its relative Markdown references in any host that supports Agent Skills, or pass the entry point and relevant references together when working from attachments. Interpret intent, read project context, and select tools already available in the host. When the optional CLI is available, use it to inspect the project, suggest references, and record evidence. Otherwise, apply the routing table and write evidence using the project's conventions. In an attachment-only session, work from the supplied inputs and state which execution or live checks still require a repository or runtime.
 
 ## Understand the request
 
