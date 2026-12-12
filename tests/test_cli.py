@@ -90,3 +90,28 @@ class CliTests(unittest.TestCase):
         output = self.cli("route", "Design a landing page")
         self.assertEqual(output["surfaces"], ["marketing"])
         self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_design_catalog_filters_and_validates_its_bundled_examples(self):
+        examples = self.cli("catalog")["examples"]
+        self.assertEqual(len({item["id"] for item in examples}), len(examples))
+        self.assertEqual({item["surface"] for item in examples}, {
+            "marketing", "product-ui", "reading", "data-ui", "native-mobile", "immersive",
+        })
+        for item in examples:
+            self.assertEqual(len(item["text_contrast"]), 5)
+            self.assertTrue(all(pair["meets_4_5"] for pair in item["text_contrast"]), item["id"])
+            self.assertEqual(set(item["typography"].values()), set(item["font_sources"]))
+        marketing = self.cli("catalog", "--surface", "marketing")["examples"]
+        self.assertGreater(len(marketing), 1)
+        self.assertEqual(marketing, [item for item in examples if item["surface"] == "marketing"])
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_preview_contains_selected_examples_and_never_overwrites(self):
+        target = self.root / "compare.html"
+        self.cli("catalog", "--surface", "marketing", "--preview", str(target))
+        content = target.read_text(encoding="utf-8")
+        self.assertEqual(content.count("<article "), 2)
+        self.assertIn("#843A25", content)
+        self.assertIn("Xem độ tương phản", content)
+        self.cli("catalog", "--preview", str(target), expected=2)
+        self.assertEqual(target.read_text(encoding="utf-8"), content)

@@ -12,7 +12,8 @@ class SkillArchiveTests(unittest.TestCase):
         source = root / "skills" / "frontend-harness"
         expected = {
             path.relative_to(source.parent).as_posix(): path.read_bytes()
-            for path in source.rglob("*.md")
+            for path in source.rglob("*")
+            if path.is_file() and path.suffix in {".md", ".json"}
         }
         with TemporaryDirectory() as temporary:
             target = Path(temporary) / "first.zip"

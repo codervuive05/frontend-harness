@@ -8,7 +8,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+from .catalog import catalog
 from .checks import run_check
+from .preview import preview
 from .project import (
     PLAN, contained, harness_path, initialize, inspect_project, read_config,
     read_object, verify_ignores, write_object,
@@ -106,6 +108,8 @@ def doctor(root: Path) -> tuple[dict, int]:
     )
     references = {rule.reference for rule in [*MODES.values(), *CAPABILITIES.values()]}
     directory = skill_root()
+    if not (directory / "data" / "design-directions.json").is_file():
+        repository_issues.append("missing design direction catalog")
     repository_issues.extend(
         f"missing skill reference: {name}"
         for name in sorted(references) if not (directory / "references" / f"{name}.md").is_file()
@@ -127,6 +131,11 @@ def parser() -> argparse.ArgumentParser:
     subs.add_parser("inspect", help="show candidate project documents, entry points and checks")
     subs.add_parser("doctor", help="validate configuration, paths and bundled skill references")
     subs.add_parser("skill-path", help="show the directory that contains SKILL.md")
+    design_catalog = subs.add_parser("catalog", help="show bundled design direction examples")
+    design_catalog.add_argument(
+        "--surface", choices=("marketing", "product-ui", "reading", "data-ui", "native-mobile", "immersive"),
+    )
+    design_catalog.add_argument("--preview", type=Path, metavar="HTML", help="write a new offline HTML specimen")
     route = subs.add_parser("route", help="suggest a design route from a Vietnamese or English request")
     route.add_argument("request")
     route.add_argument("--mode", action="append", choices=MODES, default=[])
@@ -146,6 +155,14 @@ def main(argv=None) -> int:
     try:
         if args.action == "skill-path":
             print(os.fspath(skill_root()))
+            return 0
+        if args.action == "catalog":
+            result = catalog(skill_root(), args.surface)
+            if args.preview is not None:
+                with args.preview.open("x", encoding="utf-8") as output:
+                    output.write(preview(result))
+                result["preview"] = str(args.preview.resolve())
+            emit(result)
             return 0
         root = args.project.resolve(strict=True)
         if not root.is_dir():

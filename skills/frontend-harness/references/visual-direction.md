@@ -2,6 +2,14 @@
 
 Read the relevant route, product intent, current styles, tokens and real content. Find the dominant task, the desired tone, and where users will see the design. Reuse approved brand choices and tested tokens for scoped improvements. For a new direction, derive a small set of design decisions from the audience, purpose, content, and reference evidence. Record why the chosen system suits this product and which parts adapt by surface.
 
+## Compare directions with the project
+
+If the brief leaves the direction open, prepare a representative slice with real labels, controls and data. Compare two plausible compositions when their tradeoffs matter. Use the same content and actions in each. On a marketing page, compare where the story and main action land. In an operational interface, compare scan paths, state distinction and the work required to finish the main task. Choose a direction from those observations and the brief.
+
+Read the bundled [design direction examples](../data/design-directions.json) when a concrete starting point helps. With the optional CLI, use `frontend-harness catalog --surface product-ui` or the surface selected for the task. Each example includes a layout decision, font roles, color roles and a description of their distribution. Compare the example's context with the actual brief before adopting any of its choices. Follow the project's existing typography or approved palette when it fits. The catalog supplies font source links and text-pair contrast on opaque colors. Check loaded font files, all text scripts in the UI, and composition-specific colors and states in the actual render.
+
+For a new or changed design document, record the screen's job and audience, type roles with example labels, palette and its intended visual distribution, layout at representative widths, and component states. Include a short reason for each decision so another agent can extend the system. Mark open decisions and include available preview evidence.
+
 ## Typography
 
 Define roles before picking families: display, heading, body, label, action, and numeric/data as needed. For each role define size, weight, line height and use. Choose families with appropriate tone and usable weights. Rendering on Vietnamese UI must support the actual labels and names, including stacked diacritics. Use tabular numerals when comparing values benefits, inspect narrow-screen text wrapping and zoom, and choose a compatible fallback. Verify font file source, licensing and available styles; use project conventions for delivery and loading.

@@ -21,4 +21,4 @@ frontend_harness = "src/frontend_harness"
 "frontend_harness.skill" = "skills/frontend-harness"
 
 [tool.setuptools.package-data]
-"frontend_harness.skill" = ["SKILL.md", "references/*.md"]
+"frontend_harness.skill" = ["SKILL.md", "references/*.md", "data/*.json"]

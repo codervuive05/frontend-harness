@@ -1,0 +1,147 @@
+{
+  "fonts": {
+    "Be Vietnam Pro": "https://github.com/google/fonts/tree/main/ofl/bevietnampro",
+    "Lora": "https://github.com/google/fonts/tree/main/ofl/lora",
+    "Lexend": "https://github.com/google/fonts/tree/main/ofl/lexend",
+    "Noto Sans": "https://github.com/google/fonts/tree/main/ofl/notosans",
+    "Noto Serif": "https://github.com/google/fonts/tree/main/ofl/notoserif",
+    "IBM Plex Mono": "https://github.com/google/fonts/tree/main/ofl/ibmplexmono"
+  },
+  "directions": [
+    {
+      "id": "inventory-console",
+      "surface": "product-ui",
+      "context": "vận hành kho và duyệt nghiệp vụ",
+      "typography": {
+        "heading": "Be Vietnam Pro",
+        "body": "Be Vietnam Pro",
+        "data": "IBM Plex Mono"
+      },
+      "palette": {
+        "canvas": "#F4F7FA",
+        "surface": "#FFFFFF",
+        "text": "#15273A",
+        "muted": "#506174",
+        "action": "#00645B",
+        "action_text": "#FFFFFF"
+      },
+      "distribution": "Nền xám lạnh ở vùng làm việc, panel trắng cho dữ liệu và xanh đậm dành cho hành động chính. Giữ trạng thái bằng nhãn và biểu tượng.",
+      "layout": "Đặt lọc ngay trước bảng. Màn hình hẹp ưu tiên mã, số lượng và trạng thái, đưa chi tiết ít dùng vào phần mở rộng."
+    },
+    {
+      "id": "destination-guide",
+      "surface": "marketing",
+      "context": "giới thiệu điểm đến qua hình ảnh",
+      "typography": {
+        "heading": "Lora",
+        "body": "Be Vietnam Pro"
+      },
+      "palette": {
+        "canvas": "#FAF4E8",
+        "surface": "#FFFBF3",
+        "text": "#30271E",
+        "muted": "#665442",
+        "action": "#843A25",
+        "action_text": "#FFFFFF"
+      },
+      "distribution": "Nền kem cho khoảng đọc, ảnh giữ màu riêng, màu đất nung nhấn nút và điểm neo điều hướng.",
+      "layout": "Bắt đầu bằng ảnh địa điểm có chú thích. Chuyển từ khám phá sang lịch trình và thông tin đi lại theo thứ tự đọc."
+    },
+    {
+      "id": "studio-launch",
+      "surface": "marketing",
+      "context": "giới thiệu công cụ sáng tạo",
+      "typography": {
+        "heading": "Lexend",
+        "body": "Be Vietnam Pro"
+      },
+      "palette": {
+        "canvas": "#F3F0FC",
+        "surface": "#FFFFFF",
+        "text": "#251A3B",
+        "muted": "#605175",
+        "action": "#5620A3",
+        "action_text": "#FFFFFF"
+      },
+      "distribution": "Giữ nền tím nhạt. Dành tím đậm cho hành động dùng thử và giữ màu của ảnh sản phẩm trong khung trung tính.",
+      "layout": "Cho người dùng xem một ví dụ đầu ra trước thông số. Tách phần chứng minh giá trị khỏi bảng giá."
+    },
+    {
+      "id": "public-reading",
+      "surface": "reading",
+      "context": "tài liệu hướng dẫn dài",
+      "typography": {
+        "heading": "Noto Serif",
+        "body": "Noto Sans"
+      },
+      "palette": {
+        "canvas": "#FBF8F2",
+        "surface": "#FFFFFF",
+        "text": "#2B2520",
+        "muted": "#5F534B",
+        "action": "#74471E",
+        "action_text": "#FFFFFF"
+      },
+      "distribution": "Nền ngà cho bài đọc. Dùng màu nâu đậm ở liên kết có gạch chân và điểm neo đang chọn.",
+      "layout": "Giới hạn độ dài dòng. Đặt mục lục cạnh bài trên màn rộng và chuyển thành mục mở gọn trên mobile."
+    },
+    {
+      "id": "field-checklist",
+      "surface": "native-mobile",
+      "context": "checklist công việc ngoài hiện trường",
+      "typography": {
+        "heading": "Lexend",
+        "body": "Noto Sans"
+      },
+      "palette": {
+        "canvas": "#EDF5F7",
+        "surface": "#FFFFFF",
+        "text": "#122C35",
+        "muted": "#415A61",
+        "action": "#005D72",
+        "action_text": "#FFFFFF"
+      },
+      "distribution": "Nền lam nhạt ở danh sách và lam đậm cho hành động đang thực hiện. Trạng thái đồng bộ đi cùng văn bản.",
+      "layout": "Ưu tiên thao tác một tay, lưu tại chỗ và lỗi đồng bộ. Giữ trạng thái từng mục khi người dùng quay lại."
+    },
+    {
+      "id": "trend-workbench",
+      "surface": "data-ui",
+      "context": "so sánh số liệu theo thời gian",
+      "typography": {
+        "heading": "Be Vietnam Pro",
+        "body": "Noto Sans",
+        "data": "IBM Plex Mono"
+      },
+      "palette": {
+        "canvas": "#F5F4FB",
+        "surface": "#FFFFFF",
+        "text": "#221F36",
+        "muted": "#55516B",
+        "action": "#493B82",
+        "action_text": "#FFFFFF"
+      },
+      "distribution": "Giữ màu nhấn cho thao tác. Chọn màu chuỗi dữ liệu độc lập và phân biệt các chuỗi bằng nét hoặc nhãn.",
+      "layout": "Đặt chỉ số, đơn vị và khoảng thời gian cạnh biểu đồ. Dùng chung thang đo ở các biểu đồ con khi so sánh và kèm bảng dữ liệu khi cần."
+    },
+    {
+      "id": "visual-gallery",
+      "surface": "immersive",
+      "context": "khám phá tác phẩm 3D hoặc bộ sưu tập",
+      "typography": {
+        "heading": "Lora",
+        "body": "Noto Sans"
+      },
+      "palette": {
+        "canvas": "#191D25",
+        "surface": "#262C36",
+        "text": "#F4F1EA",
+        "muted": "#C7C3BC",
+        "action": "#D4B086",
+        "action_text": "#211A14"
+      },
+      "distribution": "Dùng khung tối cho vùng hiển thị. Giới hạn màu đồng sáng ở hành động chính và hướng dẫn điều khiển.",
+      "layout": "Giữ nút điều khiển bên ngoài canvas. Có ảnh poster và mô tả tác phẩm khi không tải được cảnh."
+    }
+  ]
+}
