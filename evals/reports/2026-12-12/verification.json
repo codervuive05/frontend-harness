@@ -1,0 +1,585 @@
+{
+  "generated": "2026-12-12T18:04:16.463887",
+  "entry": "file:// index.html",
+  "browser": "installed Chrome, isolated headless contexts",
+  "checks": [
+    {
+      "check": "cham-nho 320: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: age filter selects correct single class",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: class choice prefills age and class and focuses name",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: empty name error and focus",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: invalid email rejected",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: age change clears and disables incompatible course",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: keyboard submit creates truthful local success and focus",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: editing dismisses success",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: reload clears personal input",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 320: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: age filter selects correct single class",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: class choice prefills age and class and focuses name",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: empty name error and focus",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: invalid email rejected",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: age change clears and disables incompatible course",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: keyboard submit creates truthful local success and focus",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: editing dismisses success",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: reload clears personal input",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 390: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: age filter selects correct single class",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: class choice prefills age and class and focuses name",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: empty name error and focus",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: invalid email rejected",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: age change clears and disables incompatible course",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: keyboard submit creates truthful local success and focus",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: editing dismisses success",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: reload clears personal input",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 768: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: age filter selects correct single class",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: class choice prefills age and class and focuses name",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: empty name error and focus",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: invalid email rejected",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: age change clears and disables incompatible course",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: keyboard submit creates truthful local success and focus",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: editing dismisses success",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: reload clears personal input",
+      "status": "passed"
+    },
+    {
+      "check": "cham-nho 1440: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: room selection and date focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: empty submit error and first-invalid focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: past date and malformed email rejected",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: keyboard submit with truthful demo success and focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: checkout exactly two calendar nights later",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: edit dismisses stale success",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: reload removes personal input",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 320: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: room selection and date focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: empty submit error and first-invalid focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: past date and malformed email rejected",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: keyboard submit with truthful demo success and focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: checkout exactly two calendar nights later",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: edit dismisses stale success",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: reload removes personal input",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 390: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: room selection and date focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: empty submit error and first-invalid focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: past date and malformed email rejected",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: keyboard submit with truthful demo success and focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: checkout exactly two calendar nights later",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: edit dismisses stale success",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: reload removes personal input",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 768: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: room selection and date focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: empty submit error and first-invalid focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: past date and malformed email rejected",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: keyboard submit with truthful demo success and focus",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: checkout exactly two calendar nights later",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: edit dismisses stale success",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: reload removes personal input",
+      "status": "passed"
+    },
+    {
+      "check": "moc-an 1440: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: eight initial stock rows",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: accent-insensitive search",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: empty state",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: empty reset restores eight rows and search focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: low-stock filter includes exhausted stock",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: combined category/status filter",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: keyboard opens detail with replenishment value",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: Escape closes modal and restores opener focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: done closes modal and restores focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: reset restores complete inventory",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 320: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: eight initial stock rows",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: accent-insensitive search",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: empty state",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: empty reset restores eight rows and search focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: low-stock filter includes exhausted stock",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: combined category/status filter",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: keyboard opens detail with replenishment value",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: Escape closes modal and restores opener focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: done closes modal and restores focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: reset restores complete inventory",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 390: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: eight initial stock rows",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: accent-insensitive search",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: empty state",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: empty reset restores eight rows and search focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: low-stock filter includes exhausted stock",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: combined category/status filter",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: keyboard opens detail with replenishment value",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: Escape closes modal and restores opener focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: done closes modal and restores focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: reset restores complete inventory",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 768: no page JavaScript errors",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: no document horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: first Tab reaches skip link",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: eight initial stock rows",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: accent-insensitive search",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: empty state",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: empty reset restores eight rows and search focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: low-stock filter includes exhausted stock",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: combined category/status filter",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: keyboard opens detail with replenishment value",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: Escape closes modal and restores opener focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: done closes modal and restores focus",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: reset restores complete inventory",
+      "status": "passed"
+    },
+    {
+      "check": "kho-nhip 1440: no page JavaScript errors",
+      "status": "passed"
+    }
+  ],
+  "fonts": {
+    "cham-nho": {
+      "fonts": [
+        {
+          "familyName": "Segoe UI Black",
+          "postScriptName": "SegoeUIBlack",
+          "isCustomFont": false,
+          "glyphCount": 23
+        }
+      ]
+    },
+    "moc-an": {
+      "fonts": [
+        {
+          "familyName": "Times New Roman",
+          "postScriptName": "TimesNewRomanPSMT",
+          "isCustomFont": false,
+          "glyphCount": 29
+        }
+      ]
+    },
+    "kho-nhip": {
+      "fonts": [
+        {
+          "familyName": "Segoe UI",
+          "postScriptName": "SegoeUI-Bold",
+          "isCustomFont": false,
+          "glyphCount": 23
+        }
+      ]
+    }
+  },
+  "browser_version": "158.0.8127.90",
+  "status": "passed"
+}

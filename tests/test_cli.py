@@ -110,7 +110,9 @@ class CliTests(unittest.TestCase):
         target = self.root / "compare.html"
         self.cli("catalog", "--surface", "marketing", "--preview", str(target))
         content = target.read_text(encoding="utf-8")
-        self.assertEqual(content.count("<article "), 2)
+        expected = self.cli("catalog", "--surface", "marketing")["examples"]
+        self.assertEqual(content.count("<article "), len(expected))
+        self.assertIn('data-id="destination-guide"', content)
         self.assertIn("#843A25", content)
         self.assertIn("Xem độ tương phản", content)
         self.cli("catalog", "--preview", str(target), expected=2)

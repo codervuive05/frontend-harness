@@ -1,0 +1,14 @@
+const form = document.querySelector('#inquiry-form');
+const arrival = document.querySelector('#arrival');
+const departure = document.querySelector('#departure');
+const result = document.querySelector('#result');
+function localISO(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
+function today() { const d=new Date(); d.setHours(0,0,0,0); return d; }
+arrival.min=localISO(today());
+function parseDate(value) { if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null; const [y,m,d]=value.split('-').map(Number); const date=new Date(y,m-1,d); return localISO(date)===value?date:null; }
+function updateDeparture(){const date=parseDate(arrival.value);if(!date){departure.value='';return;}date.setDate(date.getDate()+2);departure.value=date.toLocaleDateString('vi-VN');}
+arrival.addEventListener('input',updateDeparture);
+form.addEventListener('input',()=>{result.hidden=true;});
+form.addEventListener('change',()=>{result.hidden=true;});
+document.querySelectorAll('[data-room]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#room').value=button.dataset.room;result.hidden=true;document.querySelector('#inquiry').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});arrival.focus({preventScroll:true});}));
+form.addEventListener('submit',event=>{event.preventDefault();let first=null;const fields=[arrival,document.querySelector('#name'),document.querySelector('#email')];fields.forEach(field=>{let error='';if(!field.value.trim())error=field===arrival?'Vui lòng chọn ngày đến.':field.id==='name'?'Vui lòng nhập tên của bạn.':'Vui lòng nhập email.';else if(field===arrival){const date=parseDate(field.value);if(!date||date<today())error='Chọn ngày hôm nay hoặc một ngày trong tương lai.';}else if(field.id==='email'&&!field.validity.valid)error='Email chưa đúng định dạng, ví dụ: ban@example.com.';document.querySelector(`#${field.id}-error`).textContent=error;field.setAttribute('aria-invalid',String(Boolean(error)));if(error&&!first)first=field;});if(first){result.hidden=true;first.focus();return;}updateDeparture();const room=document.querySelector('#room');result.replaceChildren();const title=document.createElement('strong');title.textContent='Đã tạo lời hỏi thử.';const summary=document.createElement('p');summary.textContent=`${document.querySelector('#name').value.trim()} · ${room.options[room.selectedIndex].text} · 2 khách · ${parseDate(arrival.value).toLocaleDateString('vi-VN')} đến ${departure.value}.`;const note=document.createElement('p');note.textContent='Thông tin hợp lệ trong bản mẫu. Chưa gửi tới Mộc An, chưa xác nhận còn phòng và chưa tạo đặt chỗ. Bạn có thể sửa thông tin để thử lại.';result.append(title,summary,note);result.hidden=false;result.focus();});

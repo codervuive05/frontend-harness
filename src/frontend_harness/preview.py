@@ -36,7 +36,8 @@ def specimen(item: dict) -> str:
     )
     fonts = ", ".join(escape(font) for font in dict.fromkeys(typography.values()))
     return f"""
-<article style="{escape(variables, quote=True)}">
+<article data-id="{escape(item['id'], quote=True)}" style="{escape(variables, quote=True)}">
+  <p>{escape(item['id'])} · {escape(item.get('library_status', item.get('status', 'curated example')))}</p>
   <h2>{escape(item["context"].capitalize())}</h2>
   <div class="sample">
     <strong>Mẫu nội dung tiếng Việt</strong>

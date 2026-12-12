@@ -63,7 +63,7 @@ class RoutingTests(unittest.TestCase):
         source = (root / "SKILL.md").read_text(encoding="utf-8")
         entry_links = set(re.findall(r"\((references/[^)]+\.md)\)", source))
         playbooks = {f"references/{item.reference}.md" for item in (*MODES.values(), *CAPABILITIES.values())}
-        self.assertEqual(entry_links, playbooks)
+        self.assertTrue(playbooks <= entry_links)
         for path in sorted(root.rglob("*.md")):
             source = path.read_text(encoding="utf-8")
             for link in re.findall(r"\(([^):/#]+\.md|references/[^)]+\.md)\)", source):

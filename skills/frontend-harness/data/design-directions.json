@@ -5,8 +5,21 @@
     "Lexend": "https://github.com/google/fonts/tree/main/ofl/lexend",
     "Noto Sans": "https://github.com/google/fonts/tree/main/ofl/notosans",
     "Noto Serif": "https://github.com/google/fonts/tree/main/ofl/notoserif",
-    "IBM Plex Mono": "https://github.com/google/fonts/tree/main/ofl/ibmplexmono"
+    "IBM Plex Mono": "https://github.com/google/fonts/tree/main/ofl/ibmplexmono",
+    "Fraunces": "https://github.com/google/fonts/tree/main/ofl/fraunces",
+    "Manrope": "https://github.com/google/fonts/tree/main/ofl/manrope",
+    "DM Sans": "https://github.com/google/fonts/tree/main/ofl/dmsans",
+    "Work Sans": "https://github.com/google/fonts/tree/main/ofl/worksans",
+    "Space Grotesk": "https://github.com/google/fonts/tree/main/ofl/spacegrotesk",
+    "Source Sans 3": "https://github.com/google/fonts/tree/main/ofl/sourcesans3",
+    "Source Serif 4": "https://github.com/google/fonts/tree/main/ofl/sourceserif4",
+    "IBM Plex Sans": "https://github.com/google/fonts/tree/main/ofl/ibmplexsans",
+    "IBM Plex Serif": "https://github.com/google/fonts/tree/main/ofl/ibmplexserif",
+    "JetBrains Mono": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono",
+    "Nunito Sans": "https://github.com/google/fonts/tree/main/ofl/nunitosans",
+    "Bitter": "https://github.com/google/fonts/tree/main/ofl/bitter"
   },
+  "validation_note": "Curated candidate examples, not browser-tested product designs. Font source directory links checked on 2026-12-12; no font binaries bundled or loaded. Language coverage, Vietnamese diacritics, chosen styles, licensing details and rendering must be verified for the actual project. Palette checks cover only the catalog's five opaque text/background pairs; focus, hover, imagery, charts and other states require separate checks.",
   "directions": [
     {
       "id": "inventory-console",
@@ -142,6 +155,136 @@
       },
       "distribution": "Dùng khung tối cho vùng hiển thị. Giới hạn màu đồng sáng ở hành động chính và hướng dẫn điều khiển.",
       "layout": "Giữ nút điều khiển bên ngoài canvas. Có ảnh poster và mô tả tác phẩm khi không tải được cảnh."
+    },
+    {
+      "id": "purchase-comparison",
+      "status": "candidate",
+      "surface": "product-ui",
+      "context": "người mua đã chọn vài sản phẩm và cần so sánh thông số, tổng giá và điều kiện giao hàng trước khi quyết định",
+      "typography": {"heading": "Manrope", "body": "Source Sans 3", "data": "IBM Plex Mono"},
+      "palette": {"canvas": "#F0F3F8", "surface": "#FFFFFF", "text": "#182232", "muted": "#4D596B", "action": "#254DA5", "action_text": "#FFFFFF"},
+      "distribution": "Khoảng 70% trắng cho ma trận so sánh và 25% xám lạnh cho vùng chọn sản phẩm. Xanh cobalt chỉ giữ ở thao tác chọn mua hoặc tiêu chí đang lọc; ảnh sản phẩm đặt trên nền trung tính, nhãn khác biệt có cả chữ và biểu tượng.",
+      "layout": "Tên tiêu chí nằm cùng hàng để so sánh trực tiếp, giá tổng đi với đơn vị và điều kiện. Cố định tên sản phẩm khi cuộn bảng dài. Trên màn hẹp cho chọn hai sản phẩm cạnh nhau và cuộn ngang trong vùng có nhãn, không biến mỗi sản phẩm thành một trang dài mất khả năng đối chiếu."
+    },
+    {
+      "id": "conference-day-planner",
+      "status": "candidate",
+      "surface": "product-ui",
+      "context": "người tham dự chọn phiên hội thảo theo ngày, khung giờ và phòng; cần nhận biết phiên trùng lịch",
+      "typography": {"heading": "Space Grotesk", "body": "DM Sans", "data": "JetBrains Mono"},
+      "palette": {"canvas": "#F3F0FA", "surface": "#FFFFFF", "text": "#291D3D", "muted": "#62516E", "action": "#702D99", "action_text": "#FFFFFF"},
+      "distribution": "Nền lavender nhạt bao quanh các khối thời gian trắng; tím đậm tập trung vào phiên đã chọn và thao tác thêm vào lịch. Mỗi luồng nội dung có nhãn chữ, không phụ thuộc vào một màu riêng cho từng phòng.",
+      "layout": "Ngày và múi giờ đứng trước lưới thời gian; phiên đồng thời thẳng hàng theo phòng. Giữ tiêu đề, giờ bắt đầu/kết thúc và địa điểm trong mỗi ô. Mobile chuyển thành danh sách theo giờ có bộ lọc phòng, vẫn hiện cảnh báo trùng phiên và không giấu lịch cá nhân sau hover."
+    },
+    {
+      "id": "appointment-slot-picker",
+      "status": "candidate",
+      "surface": "product-ui",
+      "context": "đặt lịch khám theo cơ sở, chuyên khoa và giờ còn trống; giao diện hành chính, không đưa lời khuyên y khoa",
+      "typography": {"heading": "Noto Sans", "body": "Source Sans 3"},
+      "palette": {"canvas": "#EDF6FA", "surface": "#FFFFFF", "text": "#163443", "muted": "#49616B", "action": "#135B89", "action_text": "#FFFFFF"},
+      "distribution": "Trắng chiếm vùng nhập và lịch hẹn; xanh băng nhạt phân tách bối cảnh. Lam đậm dành cho bước tiếp tục và giờ đang chọn; giờ hết chỗ có nhãn rõ thay vì chỉ làm mờ. Không dùng màu báo động để tạo áp lực đặt lịch.",
+      "layout": "Tiến trình ngắn cơ sở → chuyên khoa → thời gian → kiểm tra; tóm tắt lựa chọn cạnh lịch trên desktop. Mobile đặt tóm tắt ngay trước nút tiếp tục. Hiển thị ngày đầy đủ, múi giờ và trạng thái tải/lỗi; kiểm tra lại khả dụng trước xác nhận thay vì hứa giữ chỗ từ dữ liệu cũ."
+    },
+    {
+      "id": "junior-science-lab",
+      "status": "candidate",
+      "surface": "marketing",
+      "context": "phụ huynh tìm hoạt động khoa học cuối tuần phù hợp độ tuổi, mức hỗ trợ và vật liệu cần chuẩn bị",
+      "typography": {"heading": "Nunito Sans", "body": "Be Vietnam Pro"},
+      "palette": {"canvas": "#EDF4FF", "surface": "#FFFFFF", "text": "#1D3157", "muted": "#485B77", "action": "#A13349", "action_text": "#FFFFFF"},
+      "distribution": "Nền xanh phấn giữ trang nhẹ; thẻ trắng tập trung nội dung cho phụ huynh. Đỏ mâm xôi xuất hiện ở lời mời chọn hoạt động. Minh họa thí nghiệm có thể nhiều màu trong vùng riêng, không tô mỗi đoạn chữ hoặc nút thành một màu cạnh tranh.",
+      "layout": "Đặt một câu hỏi khoa học ngắn cạnh minh họa, sau đó là bộ chọn tuổi và các hoạt động có thời lượng, mức hỗ trợ người lớn và danh sách vật liệu. Trên mobile đưa bộ chọn lên trước dải minh họa phụ; thông tin chuẩn bị không bị ẩn dưới hiệu ứng lật thẻ."
+    },
+    {
+      "id": "legal-clause-reader",
+      "status": "candidate",
+      "surface": "reading",
+      "context": "đọc và đối chiếu điều khoản hợp đồng dài, cần giữ số mục, ngày hiệu lực và liên kết nguồn",
+      "typography": {"heading": "IBM Plex Serif", "body": "Source Serif 4", "data": "IBM Plex Sans"},
+      "palette": {"canvas": "#F4F4F3", "surface": "#FFFFFF", "text": "#25252C", "muted": "#5E5D65", "action": "#773348", "action_text": "#FFFFFF"},
+      "distribution": "Giấy trắng chiếm vùng đọc; xám trung tính dành cho mục lục và thông tin phiên bản. Burgundy giới hạn ở liên kết gạch chân và điều khoản đang xem. Dấu sửa đổi phải có nhãn thêm/xóa, không suy ra nội dung pháp lý chỉ từ màu.",
+      "layout": "Giới hạn dòng khoảng 65–75 ký tự, giữ tiêu đề điều khoản với đoạn đầu và cho sao chép liên kết tới mục. Mục lục cố định cạnh nội dung trên desktop; mobile dùng mục lục mở được, giữ số điều khoản ở đầu mỗi khối. Bảng đối chiếu dài có vùng cuộn có nhãn; ngày hiệu lực luôn đi kèm phiên bản."
+    },
+    {
+      "id": "developer-reference-dark",
+      "status": "candidate",
+      "surface": "reading",
+      "context": "lập trình viên tra API và sao chép ví dụ theo phiên bản, đọc xen kẽ giải thích và mã",
+      "typography": {"heading": "IBM Plex Sans", "body": "IBM Plex Sans", "data": "JetBrains Mono"},
+      "palette": {"canvas": "#101827", "surface": "#1B2739", "text": "#EEF4FC", "muted": "#BAC8DB", "action": "#8CC8FF", "action_text": "#10233E"},
+      "distribution": "Navy gần đen ở khung điều hướng, slate đậm cho mã và tham số; chữ sáng giữ vai trò chính. Xanh sáng dành cho liên kết và nút sao chép. Màu cú pháp là hệ bổ sung phải kiểm tra riêng, không coi palette văn bản này là bảo đảm cho mọi token.",
+      "layout": "Điều hướng API bên trái, nội dung ở giữa và ví dụ bên phải khi đủ rộng. Chọn phiên bản gần tên tài liệu và giữ cảnh báo phiên bản cũ. Mobile đưa ví dụ ngay sau đoạn liên quan, cho cuộn ngang từng khối mã thay vì cả trang; nút copy thông báo thành công hoặc thất bại bằng chữ."
+    },
+    {
+      "id": "independent-music-listening",
+      "status": "candidate",
+      "surface": "immersive",
+      "context": "người nghe khám phá một nghệ sĩ độc lập qua album, bản nghe thử và lịch biểu diễn đã được xác nhận",
+      "typography": {"heading": "Space Grotesk", "body": "Work Sans", "data": "IBM Plex Mono"},
+      "palette": {"canvas": "#151219", "surface": "#25202D", "text": "#FAF4FA", "muted": "#CCBED1", "action": "#EFABE0", "action_text": "#301A30"},
+      "distribution": "Khung đen tím lùi sau ảnh bìa; chữ trắng ngà làm tên bài và thông tin dễ đọc. Hồng sáng chỉ xuất hiện ở phát/tạm dừng và bản đang chọn. Màu bìa được giữ trong vùng ảnh, không phủ chữ điều khiển lên ảnh chưa kiểm tra tương phản.",
+      "layout": "Ảnh bìa lớn cạnh danh sách bài có tên, thời lượng và nút phát riêng. Không tự phát âm thanh. Trình phát giữ trạng thái khi đổi phần và có điều khiển bàn phím. Mobile thu ảnh bìa trước danh sách, thanh điều khiển không che bài cuối; có trạng thái nguồn âm thanh không tải được và thông tin văn bản thay thế."
+    },
+    {
+      "id": "museum-exhibition-index",
+      "status": "candidate",
+      "surface": "marketing",
+      "context": "khách bảo tàng cân nhắc một triển lãm từ tác phẩm, thời gian mở cửa và khả năng tiếp cận",
+      "typography": {"heading": "Fraunces", "body": "Work Sans"},
+      "palette": {"canvas": "#FFFFFF", "surface": "#F2F2F2", "text": "#202020", "muted": "#575757", "action": "#AF291D", "action_text": "#FFFFFF"},
+      "distribution": "Nền trắng như tường triển lãm, vùng xám nhạt cho thông tin chuyến thăm. Đỏ vermilion tập trung ở ngày triển lãm và hành động đặt vé; phần lớn màu đến từ tác phẩm có ghi nguồn. Không dùng lớp phủ làm thay đổi màu tác phẩm.",
+      "layout": "Tiêu đề lớn lệch trục với một tác phẩm chủ đạo, sau đó là chú thích và câu chuyện tuyển chọn. Khối giờ mở cửa, vị trí và tiếp cận đứng cạnh nội dung trên desktop. Mobile đưa ngày và thông tin chuyến thăm lên trước chuỗi tác phẩm, giữ ảnh đúng tỷ lệ và chú thích sát ảnh."
+    },
+    {
+      "id": "finance-reconciliation-ledger",
+      "status": "candidate",
+      "surface": "data-ui",
+      "context": "nhân viên đối soát giao dịch đã ghi nhận với chứng từ, cần nhìn rõ đơn vị tiền, chênh lệch và dữ liệu thiếu",
+      "typography": {"heading": "Manrope", "body": "IBM Plex Sans", "data": "IBM Plex Mono"},
+      "palette": {"canvas": "#F2F4F6", "surface": "#FFFFFF", "text": "#212C36", "muted": "#52616E", "action": "#214B76", "action_text": "#FFFFFF"},
+      "distribution": "Trắng ở sổ giao dịch, xám lạnh ở bộ lọc và tóm tắt; xanh navy dành cho hành động đối soát. Số âm có dấu và trạng thái có chữ; màu lãi/lỗ hoặc cảnh báo phải là lớp token bổ sung, tránh biến toàn bộ bảng thành các ô màu.",
+      "layout": "Khoảng thời gian, tài khoản và đơn vị tiền đứng ngay trên bảng. Căn phải số tiền và dùng số tabular sau khi kiểm tra font; mở chứng từ ở panel giữ ngữ cảnh hàng. Mobile giữ ngày, số tiền và trạng thái, các trường khác trong chi tiết mở được; tổng không trộn các loại tiền hoặc coi dữ liệu thiếu là số 0."
+    },
+    {
+      "id": "stay-availability-search",
+      "status": "candidate",
+      "surface": "product-ui",
+      "context": "khách chọn phòng lưu trú theo ngày, số người, chính sách hủy và tổng chi phí của cùng một kỳ nghỉ",
+      "typography": {"heading": "Bitter", "body": "DM Sans"},
+      "palette": {"canvas": "#F1F5FC", "surface": "#FFFFFF", "text": "#202D49", "muted": "#53617A", "action": "#354C91", "action_text": "#FFFFFF"},
+      "distribution": "Trắng ở thông tin phòng và biểu mẫu, xanh sương ở nền tìm kiếm. Indigo tập trung ở kiểm tra phòng và lựa chọn đang giữ. Ảnh không gian chiếm vùng riêng khoảng một phần ba thẻ phòng, không che giá hoặc chính sách bằng lớp ảnh.",
+      "layout": "Ngày đến/đi và số khách xuất hiện trước kết quả, kết quả ghi tổng đêm và tổng tiền cùng thuế/phí đã biết. Desktop chia ảnh với thông tin và so sánh chính sách; mobile xếp ảnh, điều kiện và tổng giá theo một luồng đọc. Khi thay ngày giữ lựa chọn trước để sửa nhưng đánh dấu cần kiểm tra khả dụng lại."
+    },
+    {
+      "id": "community-fund-campaign",
+      "status": "candidate",
+      "surface": "marketing",
+      "context": "người ủng hộ xem mục tiêu một chiến dịch cộng đồng, cách dùng tiền và tiến độ có bằng chứng trước khi đóng góp",
+      "typography": {"heading": "Bitter", "body": "Source Sans 3"},
+      "palette": {"canvas": "#FFF2F0", "surface": "#FFFFFF", "text": "#3B242A", "muted": "#70515B", "action": "#9A3047", "action_text": "#FFFFFF"},
+      "distribution": "Nền hồng rất nhạt cho câu chuyện, trắng cho ngân sách và bằng chứng; đỏ berry chỉ giữ ở hành động đóng góp. Ảnh tài liệu được chú thích, số tiến độ có giá trị và ngày cập nhật, không dùng màu hoặc ảnh đau khổ để thay cho thông tin kiểm chứng.",
+      "layout": "Mục tiêu cụ thể cạnh một câu chuyện có nguồn, tiếp theo là ngân sách và mốc thực hiện. Khối đóng góp không che phí, hình thức định kỳ hoặc điều kiện. Mobile đặt bằng chứng ngắn và mục tiêu trước biểu mẫu, cho mở bảng chi tiết; dữ liệu chưa xác thực phải được ghi rõ thay vì tạo thanh tiến độ giả."
+    },
+    {
+      "id": "research-evidence-map",
+      "status": "candidate",
+      "surface": "data-ui",
+      "context": "nhóm nghiên cứu lọc nghiên cứu theo phương pháp, năm và mức liên quan, rồi đọc bằng chứng cho một câu hỏi cụ thể",
+      "typography": {"heading": "Source Serif 4", "body": "Source Sans 3", "data": "JetBrains Mono"},
+      "palette": {"canvas": "#F2F7F7", "surface": "#FFFFFF", "text": "#19353A", "muted": "#496369", "action": "#00636B", "action_text": "#FFFFFF"},
+      "distribution": "Xám cyan rất nhạt ở không gian làm việc, panel trắng cho bài nghiên cứu và kết quả. Teal đậm dành cho bộ lọc đang dùng và mở nguồn. Màu trên bản đồ bằng chứng được bổ sung cùng ký hiệu, không dùng một thang màu để suy diễn chất lượng nghiên cứu.",
+      "layout": "Câu hỏi và tiêu chí chọn đứng trước bản đồ; danh sách nguồn đồng bộ với lựa chọn trên hình. Giữ năm, phương pháp, nguồn và giới hạn của từng nghiên cứu. Mobile dùng danh sách làm mặc định và bản đồ như chế độ phụ; luôn có trạng thái không có kết quả và nút bỏ bộ lọc."
+    },
+    {
+      "id": "maker-workshop-booking",
+      "status": "candidate",
+      "surface": "native-mobile",
+      "context": "người dùng đã biết kỹ năng muốn học và chọn một buổi thực hành ngắn theo lịch, vật liệu và mức kinh nghiệm",
+      "typography": {"heading": "Fraunces", "body": "Nunito Sans"},
+      "palette": {"canvas": "#FFF4D9", "surface": "#FFFEF8", "text": "#3D3020", "muted": "#6D5A3D", "action": "#7C431A", "action_text": "#FFFFFF"},
+      "distribution": "Vàng nhạt tạo nền cho lịch buổi học, trắng ấm dành cho biểu mẫu và điều kiện tham gia. Nâu đậm tập trung ở chọn suất; ảnh vật liệu tạo chất liệu thật trong khung riêng. Dải vàng không dùng cho cảnh báo nếu không có nhãn và biểu tượng phân biệt.",
+      "layout": "Một cột: tên kỹ năng, yêu cầu kinh nghiệm, ngày và các suất có thời lượng. Điều kiện vật liệu và hủy hiện trước xác nhận. Trên màn rộng chia thông tin buổi học với bộ chọn lịch; mobile giữ tổng lựa chọn gần nút hành động nhưng chừa safe area và không che bàn phím hoặc trường lỗi."
     }
   ]
 }

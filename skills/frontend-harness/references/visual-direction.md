@@ -4,6 +4,8 @@ Read the relevant route, product intent, current styles, tokens and real content
 
 ## Compare directions with the project
 
+For a new visual system or a review of domain fit, read [Contextual design](contextual-design.md) for the decision record, font-delivery checks and content stress cases.
+
 If the brief leaves the direction open, prepare a representative slice with real labels, controls and data. Compare two plausible compositions when their tradeoffs matter. Use the same content and actions in each. On a marketing page, compare where the story and main action land. In an operational interface, compare scan paths, state distinction and the work required to finish the main task. Choose a direction from those observations and the brief.
 
 Read the bundled [design direction examples](../data/design-directions.json) when a concrete starting point helps. With the optional CLI, use `frontend-harness catalog --surface product-ui` or the surface selected for the task. Each example includes a layout decision, font roles, color roles and a description of their distribution. Compare the example's context with the actual brief before adopting any of its choices. Follow the project's existing typography or approved palette when it fits. The catalog supplies font source links and text-pair contrast on opaque colors. Check loaded font files, all text scripts in the UI, and composition-specific colors and states in the actual render.
@@ -27,3 +29,5 @@ Check actual foreground/background pairs, including text on imagery, focus and h
 Plan around content priority, body width, grouping, alignment, gap rhythm, scanning and changes in density across viewports. Describe how the composition reflows when text expands or content is missing. Inspect a real screen at representative sizes before locking the system. Define tokens for reusable roles and spacing, then express how components and states consume them. Use the repository's styling and token conventions.
 
 Capture accepted decisions in the existing design system or in a project-level design document when that would be useful. Record typography, role-based palette, layout rules and surface variants. Keep proposals as proposals until accepted or intentionally implemented. Reuse verified source references selectively, including an available local design library when relevant. A new project can develop a different system from existing work even in the same domain.
+
+When the catalog has no suitable direction, follow [Library growth](library-growth.md) to create, test and save a reusable original entry. Read the configured shared library alongside bundled examples; do not change the project's requirements to fit the catalog.

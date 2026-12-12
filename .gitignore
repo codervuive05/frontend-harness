@@ -5,3 +5,7 @@ build/
 dist/
 .venv/
 .frontend-harness/local/
+/library/
+/evals/library-preview*.html
+/evals/projects/*/*.png
+/evals/projects/*/verification.json

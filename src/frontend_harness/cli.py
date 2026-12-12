@@ -9,6 +9,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .catalog import catalog
+from .library import learn, library_path
 from .checks import run_check
 from .preview import preview
 from .project import (
@@ -136,6 +137,12 @@ def parser() -> argparse.ArgumentParser:
         "--surface", choices=("marketing", "product-ui", "reading", "data-ui", "native-mobile", "immersive"),
     )
     design_catalog.add_argument("--preview", type=Path, metavar="HTML", help="write a new offline HTML specimen")
+    design_catalog.add_argument("--query", help="filter context, font, distribution and layout words (accent-insensitive)")
+    design_catalog.add_argument("--library", type=Path, help="shared local library; defaults to FRONTEND_HARNESS_LIBRARY")
+    design_catalog.add_argument("--include-candidates", action="store_true", help="include unverified proposals")
+    learning = subs.add_parser("learn", help="add original reusable directions to an explicit local library")
+    learning.add_argument("input_json", type=Path)
+    learning.add_argument("--library", type=Path, help="shared local library; defaults to FRONTEND_HARNESS_LIBRARY")
     route = subs.add_parser("route", help="suggest a design route from a Vietnamese or English request")
     route.add_argument("request")
     route.add_argument("--mode", action="append", choices=MODES, default=[])
@@ -157,12 +164,16 @@ def main(argv=None) -> int:
             print(os.fspath(skill_root()))
             return 0
         if args.action == "catalog":
-            result = catalog(skill_root(), args.surface)
+            result = catalog(skill_root(), args.surface, args.library, args.include_candidates, args.query)
             if args.preview is not None:
                 with args.preview.open("x", encoding="utf-8") as output:
                     output.write(preview(result))
                 result["preview"] = str(args.preview.resolve())
             emit(result)
+            return 0
+        if args.action == "learn":
+            emit(learn(args.input_json, library_path(args.library),
+                       read_object(skill_root() / "data" / "design-directions.json")))
             return 0
         root = args.project.resolve(strict=True)
         if not root.is_dir():

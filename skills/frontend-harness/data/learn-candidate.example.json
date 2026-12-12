@@ -1,0 +1,29 @@
+{
+  "fonts": {
+    "Segoe UI": "https://learn.microsoft.com/en-us/typography/font-list/segoe-ui"
+  },
+  "directions": [{
+    "id": "warehouse-exceptions-mobile-v1",
+    "surface": "product-ui",
+    "context": "Kiểm kê vật tư nhiều đơn vị, ưu tiên mã thiếu hàng trong ca vận hành",
+    "typography": {"heading": "Segoe UI", "body": "Segoe UI"},
+    "palette": {
+      "canvas": "#F4F5F2", "surface": "#FFFFFF", "text": "#202D29",
+      "muted": "#62716A", "action": "#255443", "action_text": "#FFFFFF"
+    },
+    "distribution": "Nền xám nhạt cho vùng làm việc, bảng trắng, xanh đậm cho hành động. Dùng nhãn cảnh báo và chữ giải thích cho thiếu hàng; không phủ màu trạng thái lên mọi panel.",
+    "layout": "Bộ lọc ngay trên bảng, xếp ngoại lệ trước. Trên điện thoại chuyển hàng thành bản ghi với mã, vị trí, tồn, ngưỡng và phần thiếu. Tổng quan đếm SKU, không cộng thùng, cuộn và đôi thành một tổng vô nghĩa. Font hệ thống cần fallback theo thiết bị, không phân phối file font."
+  }],
+  "status": "candidate",
+  "provenance": {
+    "original": true, "sanitized": true,
+    "summary": "Original generalized pattern from a fictional inventory prototype; no client source, personal data or font binaries included."
+  },
+  "evidence": [
+    {"kind": "visual", "status": "passed", "note": "Reviewer inspected rendered desktop inventory and shortage hierarchy in Chrome; this is a subjective observation, not a user preference study."},
+    {"kind": "responsive", "status": "passed", "note": "Chrome DOM checks found no page horizontal overflow at 320, 390, 768 and 1440 CSS pixels."},
+    {"kind": "behavior", "status": "passed", "note": "Browser: shortage filter returned 4 records, impossible search showed recovery, reset restored 8; Enter opened details and Escape restored focus."},
+    {"kind": "typography", "status": "source-only", "note": "System Segoe UI stack chosen. Font source identified; cross-device fallback and complete glyph coverage remain unverified."},
+    {"kind": "accessibility", "status": "source-only", "note": "Observed dialog keyboard recovery and labeled filters; full accessibility review and assistive technology testing remain incomplete."}
+  ]
+}

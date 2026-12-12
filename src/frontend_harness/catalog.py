@@ -22,11 +22,30 @@ def luminance(color: str) -> float:
     return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
 
 
-def catalog(skill_directory, surface=None) -> dict:
+def catalog(skill_directory, surface=None, library=None, include_candidates=False, query=None) -> dict:
     source = read_object(skill_directory / "data" / "design-directions.json")
+    from .library import entries, library_path
+    local = entries(library_path(library), source)
+    source = {"fonts": dict(source["fonts"]), "directions": list(source["directions"])}
+    for entry in local:
+        if entry['status'] == 'candidate' and not include_candidates:
+            continue
+        for name, url in entry['fonts'].items():
+            if name in source['fonts'] and source['fonts'][name] != url:
+                raise ValueError(f'conflicting library font source: {name}')
+            source['fonts'][name] = url
+        source['directions'].extend({**direction, 'library_status': entry['status'],
+            'provenance': entry['provenance'], 'evidence': entry['evidence'],
+            'evidence_source': 'reported'} for direction in entry['directions'])
     results = []
+    from .routing import words
+    terms = words(query or "").split()
     for direction in source["directions"]:
         if surface is not None and direction["surface"] != surface:
+            continue
+        searchable = words(" ".join(str(direction[key]) for key in
+            ("id", "context", "typography", "distribution", "layout")))
+        if terms and not set(terms).issubset(searchable.split()):
             continue
         palette = direction["palette"]
         pairs = []
@@ -44,4 +63,5 @@ def catalog(skill_directory, surface=None) -> dict:
             },
             "text_contrast": pairs,
         })
-    return {"surface": surface, "examples": results}
+    return {"surface": surface, "query": query, "examples": results,
+            "guidance": "Examples are contextual options. If none fit, create and verify a new direction before learning it."}
