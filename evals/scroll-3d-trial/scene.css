@@ -9,9 +9,12 @@ model-viewer{position:absolute;inset:0;width:100%;height:100%;display:block;z-in
 dialog{max-width:min(560px,calc(100vw - 40px));border:1px solid #333;border-radius:12px;padding:24px;font:16px/1.5 system-ui,sans-serif}dialog::backdrop{background:rgb(0 0 0/.4)}dialog h2{margin-top:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .product footer{background:#fff;color:#171717;font:400 .8125rem/1.4 system-ui,sans-serif;padding:6px 8px}
 .product footer p{margin:0}
+.controls button,dialog button{touch-action:manipulation}
 .controls button,dialog button{min-width:44px;min-height:44px;border-color:#666}
 @media(max-height:500px){
   body{padding-bottom:60px}
-  .cards{width:min(90vmin,calc(100svh - 76px));height:min(90vmin,calc(100svh - 76px))}
-  .card h2{margin:0;top:.5rem;left:.5rem;max-width:calc(100% - 1rem)}
+  .cards{width:min(90vw,700px);height:calc(100svh - 76px)}
+  .card h2{margin:0;top:.5rem;left:.5rem;max-width:40%;font-size:1rem;padding:.35rem}
+  .product model-viewer{left:44%;width:56%}
+  .product footer{right:auto;width:42%;font-size:.75rem;max-height:48%;overflow:auto}
 }

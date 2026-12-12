@@ -1,0 +1,39 @@
+{
+  "portrait": {
+    "raf_median_ms": 16.599999999999454,
+    "raf_p95_ms": 33.099999999999454,
+    "first_model_ready_ms": 847,
+    "swipes": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "layout": {
+      "width": 365,
+      "height": 687,
+      "noOverflow": true,
+      "toolbarVisible": true,
+      "noOverlap": true
+    }
+  },
+  "landscape": {
+    "raf_median_ms": 16.599999999999454,
+    "raf_p95_ms": 33.09999999999991,
+    "first_model_ready_ms": 657,
+    "swipes": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "layout": {
+      "width": 759,
+      "height": 253,
+      "noOverflow": true,
+      "toolbarVisible": true,
+      "noOverlap": true
+    }
+  },
+  "conditions": "Physical PLE110 Chrome, USB localhost, reload with existing browser cache. Cadence includes swipes and waits; no GPU FPS measurement or controlled cold-load comparison."
+}

@@ -17,3 +17,11 @@ Treat device pixel ratio, asset size, texture memory and draw work as measurable
 For scroll-linked models, derive orientation from the observed container progress instead of elapsed time. Test both directions, snap settling, resized geometry and input at the first/last item. When motion is reduced, retain a useful static view and readable content. Verify a renderer/module-load failure as well as a missing model: a failed dependency can prevent component-level error handlers from running. Keep model credits and reuse conditions with the assets; a public demo does not make its models part of a freely reusable skill catalog.
 
 Record camera orbit/target, field of view, pose and when auto-framing occurs. Applying rotation before a model's initial fit can change its camera target and apparent scale. Separate framing/asset comparison at a matched pose from motion comparison under real input; neither proves the other. If source dependency drift or loading order changes the reference, retain that evidence and identify intentional corrections instead of silently changing the baseline.
+
+## Physical mobile loading and motion
+
+Measure first useful model readiness and warmed interaction separately, recording browser, viewport, device pixel ratio and cache conditions. A high-DPR phone can have substantially more render work than a desktop viewport of the same CSS size. Record frame interval distributions and long tasks; rAF timing alone cannot establish presented GPU frame rate.
+
+For galleries, consider warming the first model during the introduction and loading one adjacent model after interaction settles. Measure the extra initial work and loading latency before adopting the policy. Avoid starting every model together. Cancel pending work on teardown and avoid speculative loading while hidden. Cache recurring DOM lookups in the scroll path.
+
+Exercise portrait and landscape on the actual device, including browser chrome, safe areas, title wrapping, credits and controls. Confirm that controls remain visible and do not cover the scene. Restore device rotation settings after automation. Await observable state changes for touch actions; a short fixed delay can report a false failure on mobile. Keep reduced motion, keyboard access and context-loss fallback usable after optimizations.

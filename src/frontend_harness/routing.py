@@ -190,7 +190,8 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
         direct_clone = prefix.endswith('clone') and not prefix.endswith('git clone')
         return 'website' if direct_clone and not repository else ' '
 
-    normalized = f" {expand_excluded_lists(words(re.sub(r'https?://[^\s<>]+', url_intent, request)))} "
+    request_text = re.sub(r'https?://[^\s<>]+', url_intent, request)
+    normalized = f" {expand_excluded_lists(words(request_text))} "
     by_mode = {key: rule.matches(normalized) for key, rule in MODES.items()}
     by_cap = {key: rule.matches(normalized) for key, rule in CAPABILITIES.items()}
     selected = list(dict.fromkeys(modes)) or [key for key, matches in by_mode.items() if matches]

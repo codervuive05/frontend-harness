@@ -6,6 +6,18 @@ const models=products.map(c=>c.querySelector('model-viewer'));
 const reducedQuery=matchMedia('(prefers-reduced-motion: reduce)');
 const motionButton=document.querySelector('#motion');
 let reduced=reducedQuery.matches,queued=false,current=-1,disposed=false;
+let preloadTimer;
+const headings=products.map(card=>card.querySelector('h2'));
+const footers=products.map(card=>card.querySelector('footer'));
+function preloadNext(){
+  clearTimeout(preloadTimer);
+  preloadTimer=setTimeout(()=>{
+    if(disposed||document.hidden)return;
+    const active=models[Math.max(0,current-1)];
+    const next=models[Math.max(0,current)];
+    if(active?.loaded&&next)next.loading='eager';
+  },500);
+}
 const clamp=(v,min=0,max=1)=>Math.min(max,Math.max(min,v));
 function update(){
   queued=false;if(disposed)return;
@@ -23,9 +35,9 @@ function update(){
     card.dataset.progress=String(progress);
     const revealLeft=clamp((.5-progress)*4)*100;
     const revealRight=clamp((progress-.5)*4)*100;
-    card.querySelector('h2').style.clipPath=reduced?'none':`inset(0% ${revealRight}% 0% ${revealLeft}%)`;
+    headings[i].style.clipPath=reduced?'none':`inset(0% ${revealRight}% 0% ${revealLeft}%)`;
     const opacity=reduced?1:clamp(1-Math.abs(progress-.5)*10);
-    const footer=card.querySelector('footer');
+    const footer=footers[i];
     footer.style.opacity=String(opacity);
     // Invisible credits must not become an invisible keyboard destination.
     footer.inert=index!==i+1||(opacity<.99&&card.dataset.state!=='error');
@@ -37,7 +49,7 @@ function update(){
 function schedule(){if(!queued&&!disposed){queued=true;requestAnimationFrame(update);}}
 function setReduced(value){reduced=value;motionButton.setAttribute('aria-pressed',String(value));schedule();}
 function go(index){const width=cards[0].getBoundingClientRect().width;scroller.scrollTo({left:clamp(index,0,cards.length-1)*width,behavior:reduced?'instant':'smooth'});}
-scroller.addEventListener('scroll',schedule,{passive:true});
+scroller.addEventListener('scroll',()=>{schedule();preloadNext();},{passive:true});
 const resize=new ResizeObserver(schedule);resize.observe(scroller);
 document.querySelector('#previous').addEventListener('click',()=>go(current-1));
 document.querySelector('#next').addEventListener('click',()=>go(current+1));
@@ -53,7 +65,7 @@ document.querySelector('#about').addEventListener('click',()=>dialog.showModal()
 dialog.addEventListener('close',()=>document.querySelector('#about').focus());
 function failed(card,reason){card.dataset.state='error';card.querySelector('.fallback').textContent=`3D view unavailable (${reason}). The shoe name and credits remain available. Use the gallery controls to continue.`;schedule();}
 models.forEach((model,i)=>{
-  model.addEventListener('load',()=>{products[i].dataset.state='ready';schedule();});
+  model.addEventListener('load',()=>{products[i].dataset.state='ready';schedule();preloadNext();});
   model.addEventListener('error',event=>failed(products[i],
     event.detail?.type==='webglcontextlost'?'graphics context lost':'model or graphics error'));
 });
@@ -62,8 +74,8 @@ let supported=false;
 try{const c=document.createElement('canvas'),gl=c.getContext('webgl2');supported=!!gl;gl?.getExtension('WEBGL_lose_context')?.loseContext();}catch{}
 if(!supported){products.forEach(c=>failed(c,'WebGL unavailable'));}
 else{
-  try{await import('/assets/model-viewer.min.js');await customElements.whenDefined('model-viewer');schedule();}
+  try{await import('/assets/model-viewer.min.js');await customElements.whenDefined('model-viewer');models[0].loading='eager';schedule();}
   catch{products.forEach(c=>failed(c,'renderer unavailable'));}
 }
-window.addEventListener('pagehide',()=>{disposed=true;resize.disconnect();});
+window.addEventListener('pagehide',()=>{disposed=true;clearTimeout(preloadTimer);resize.disconnect();});
 window.addEventListener('pageshow',()=>{disposed=false;resize.observe(scroller);schedule();});
