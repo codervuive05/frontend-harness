@@ -1,57 +1,52 @@
-# Frontend Harness showcase
+# Frontend Harness Showcase
 
-Bộ demo gồm bảy trang có điểm vào và tệp page.css riêng. Điều hướng, các thành phần dùng chung và bằng chứng thử được giữ trong shared để có thể cập nhật một chỗ.
+[Mở bản public / Open the public site](https://frontend-harness.pages.dev/)
 
-| Trang | Luồng chính |
+Bộ demo gồm bảy trang tiếng Anh. Mỗi trang có điểm vào và stylesheet riêng, còn điều hướng, logic và tài nguyên nằm trong `shared/`.
+
+The showcase consists of seven English-language pages. Each page has its own entry point and stylesheet. Navigation, shared logic, and assets live in `shared/`.
+
+| Trang / Page | Nội dung / What to try |
 | --- | --- |
-| [Tổng quan](01-overview/) | Đổi dự án, xem khung nghiêng khi cuộn, phát qua hai bản chụp, đổi tab cài và xem lại quá trình review |
-| [Gallery](02-gallery/) | Duyệt sáu brief theo mục lục, lọc dự án, xem ảnh desktop/mobile và báo cáo |
-| [So sánh](03-compare/) | Đổi bộ ảnh, kéo trực tiếp để đối chiếu trước/sau trên Woodland Retreat và Little Dots |
-| [Catalog](04-catalog/) | Đổi sáng/tối, tìm font và màu, mở mẫu giao diện theo bảng màu từ catalog |
-| [Thử brief](05-workbench/) | Đọc chế độ, đầu ra, playbook và tiêu chí của bốn lần chạy CLI |
-| [Motion & 3D](06-motion/) | Chọn mốc cuộn, mở bản WebGL local, thử thêm cảnh CSS 3D và xem kết quả đo Android |
-| [Playbook](07-playbook/) | Tìm và lọc 18 playbook theo nhóm việc hoặc đầu ra, sắp xếp theo tên và xem cách cài |
+| [Tổng quan / Overview](01-overview/) | Đổi dự án, xem chuyển động khi cuộn, phát lại review và đổi tab cài đặt / Switch projects, see scroll motion, replay the review, and change install tabs |
+| [Gallery](02-gallery/) | Duyệt sáu brief, lọc dự án, đổi ảnh desktop/mobile / Browse six briefs, filter projects, and switch desktop and mobile screenshots |
+| [So sánh / Compare](03-compare/) | Kéo thanh trước/sau của Woodland Retreat và Little Dots / Drag the before-and-after divider for Woodland Retreat and Little Dots |
+| [Catalog](04-catalog/) | Tra 20 hướng thiết kế, thử sáng/tối và xem mẫu palette / Browse 20 design directions, toggle the theme, and inspect palette examples |
+| [Thử brief / Try a brief](05-workbench/) | Đối chiếu đầu ra thật của bốn brief CLI / Inspect actual CLI results for four briefs |
+| [Motion & 3D](06-motion/) | Chọn mốc cuộn, xoay cảnh CSS 3D và xem kết quả đo Android / Choose scroll positions, rotate the CSS 3D study, and read the Android results |
+| [Playbook](07-playbook/) | Tìm và lọc 18 playbook theo đầu ra hoặc nhóm việc / Search and filter 18 playbooks by output or task |
 
-## Mở local
+## Chạy local / Run locally
 
-Chạy từ thư mục gốc của repo.
+Chạy lệnh từ thư mục gốc của repo rồi mở [bản local](http://127.0.0.1:8770/websites/). Các prototype và WebGL dùng tài nguyên thử nghiệm trong checkout nếu có.
+
+Run from the repository root, then open the [local showcase](http://127.0.0.1:8770/websites/). The playable prototypes and WebGL evaluation use local evaluation assets when available.
 
 ```powershell
 python -B websites/serve.py
 ```
 
-Mở [bộ demo](http://127.0.0.1:8770/websites/). Chạy từ gốc repo để các liên kết bản thử và tài nguyên còn nằm ngoài `websites/` hoạt động. Phần 3D liên kết tới bản thử WebGL có sẵn trong checkout và chỉ tải khi người xem mở. Nếu chưa có bản build, trang vẫn xem được các ảnh chụp và dẫn tới hướng dẫn dựng bản thử.
+## Kiểm tra / Verify
 
-## Kiểm tra
+Cài Python Playwright, Chrome và Playwright WebKit. Lệnh đầu chạy bản local, lệnh sau kiểm tra cùng các luồng trên bản public. Suite chạy Chrome ở 320, 390, 768 và 1440 px, cùng WebKit ở 390 và 1440 px.
 
-Cần Python Playwright, Chrome và Playwright WebKit đã cài. Lệnh tự mở server loopback trong quá trình kiểm tra.
+Install Python Playwright, Chrome, and Playwright WebKit. The first command checks the local site and the second checks the public build. The suite runs Chrome at 320, 390, 768, and 1440 px, and WebKit at 390 and 1440 px.
 
 ```powershell
 python -B websites/verify.py --screenshots .local-research/web-proof
+python -B websites/verify.py --url https://frontend-harness.pages.dev/websites/
 ```
 
-Keep the IDs, interface types, font pairings, and palettes in `shared/catalog-data.json` in sync with the canonical catalog at `skills/frontend-harness/data/design-directions.json`. Translate the context, color distribution, and layout descriptions into English for the showcase. Chạy lại các brief bằng `frontend-harness route` và cập nhật `shared/routes.js` theo đầu ra CLI. Kiểm tra tự động đối chiếu hai bản dữ liệu với skill đang dùng.
+Suite đối chiếu ID, loại giao diện, font và bảng màu với catalog chính. Khi cập nhật dữ liệu, dịch các phần mô tả cho showcase và chạy lại bốn brief bằng CLI để cập nhật `shared/routes.js`. Kết quả FPS trên trang Motion trích từ phép đo Android của bài thử trước.
 
-Ảnh Gallery lấy từ các báo cáo thử nghiệm trong repo hoặc bằng chứng local tương ứng. Số FPS trên trang Motion thuộc lần đo Android được dẫn trong báo cáo, còn kiểm tra web demo dùng các trình duyệt và viewport đã nêu trong lệnh kiểm tra.
+The suite compares catalog IDs, interface types, fonts, and palettes to the canonical data. Translate the descriptions for the showcase and rerun the four CLI briefs when updating `shared/routes.js`. The Motion page quotes FPS from an earlier Android evaluation.
 
+## Triển khai / Deploy
 
-## Kết quả kiểm tra bản demo
+Build thư mục static từ thư mục gốc và upload `dist/showcase` vào dự án `frontend-harness` trên Cloudflare Pages. Bản public có ảnh chụp, liên kết báo cáo và cảnh CSS 3D. Giữ các prototype thử nghiệm và tài liệu nghiên cứu trong checkout local.
 
-- Chrome ở 320, 390, 768 và 1440 px. Playwright WebKit ở 390 và 1440 px. Cả bảy trang qua ở mỗi cấu hình.
-- Đã thử lọc Gallery, chuyển ảnh mobile, đóng bằng Escape và trả focus, kéo thanh so sánh bằng phím mũi tên, tìm catalog không dấu, đổi brief và xem tiêu chí, lọc playbook.
-- Chrome desktop đã tải model trong khung WebGL, thao tác chuyển mẫu, bật giảm chuyển động và mở hộp thoại. Clip AI trong bản thử Glaze Marks phát và đã tiến thời gian phát.
-- Đối chiếu 20 hướng thiết kế và bốn brief với dữ liệu canonical. Bộ kiểm thử Python của skill qua 35 bài.
-- Kết quả FPS trong showcase trích từ phép đo Android trước đó. Kiểm tra bộ demo lần này dùng các trình duyệt desktop với viewport mô phỏng mobile.
-
-
-## Public deployment
-
-Build the allowlisted Cloudflare static asset directory from the repository root:
+Build the static directory from the repository root and upload `dist/showcase` to the `frontend-harness` Cloudflare Pages project. The public site includes screenshots, report links, and the CSS 3D study. Keep evaluation prototypes and research files in the local checkout.
 
 ```powershell
 python -B websites/build_public.py
 ```
-
-Deploy `dist/showcase` as a Cloudflare Pages direct upload. The root opens the Overview. Keep the asset output separate from the source directory and local test media.
-
-The public site includes project screenshots, reports, and the interactive CSS 3D study. The local loopback preview additionally links to the playable evaluation projects and the WebGL test. For a browser smoke test of public assets, pass the deployed `/websites/` URL to `websites/verify.py --url`.
