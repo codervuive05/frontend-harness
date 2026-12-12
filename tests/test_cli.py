@@ -79,6 +79,30 @@ class CliTests(unittest.TestCase):
         error = self.cli("verify", "--run", "escape", expected=2)
         self.assertIn("project-relative", error)
 
+    def test_invalid_encoding_is_a_configuration_error(self):
+        self.cli("init")
+        self.config.write_bytes(b'\xff\xfeinvalid')
+        error = self.cli("verify", expected=2)
+        self.assertIn("invalid UTF-8 JSON", error)
+        self.assertNotIn("Traceback", error)
+
+    def test_reports_capture_revision_and_dirty_state(self):
+        self.cli("init")
+        self.assertEqual(self.cli("verify", expected=3)["source_state"]["status"], "unavailable")
+        def git(*args):
+            return subprocess.run(["git", "-C", str(self.root), *args],
+                                  check=True, capture_output=True, text=True)
+        git("init")
+        git("add", ".")
+        git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+            "-c", "commit.gpgsign=false", "commit", "-m", "Fixture")
+        expected = git("rev-parse", "HEAD").stdout.strip()
+        self.cli("route", "Fix the mobile menu", "--save")
+        clean = self.cli("verify", "--save", expected=3)["source_state"]
+        self.assertEqual(clean, {"status": "observed", "commit": expected, "dirty": False})
+        (self.root / "index.html").write_text("changed", encoding="utf-8")
+        self.assertTrue(self.cli("verify", expected=3)["source_state"]["dirty"])
+
     def test_media_plan_records_blocked_generation_without_success_claim(self):
         self.cli("init")
         plan = self.cli("route", "Tạo video logo outro cho website", "--save")

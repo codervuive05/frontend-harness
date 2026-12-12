@@ -14,7 +14,7 @@ from .checks import run_check
 from .preview import preview
 from .project import (
     PLAN, contained, harness_path, initialize, inspect_project, read_config,
-    read_object, verify_ignores, write_object,
+    read_object, source_state, verify_ignores, write_object,
 )
 from .routing import CAPABILITIES, CRITERIA, MODES, suggest
 
@@ -68,6 +68,7 @@ def verification(args, root: Path) -> tuple[dict, int]:
     result = {
         "observed_at": now.isoformat(), "request": plan.get("request") if plan else None,
         "checks": [], "criteria": criteria, "status": "in-progress",
+        "source_state": source_state(root),
     }
     if args.save:
         verify_ignores(root)

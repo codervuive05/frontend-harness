@@ -22,6 +22,8 @@ For contextual design trials, use an independently implemented brief where possi
 
 Use evidence terms consistently: **passed**, **failed**, **blocked**, **source-only**, and **not run**. A build or static scan only supports claims about the check actually run. Treat a manual observation provided to the CLI as reported evidence, and tie it to this task and source state. Leave gaps visible at handoff. When using `verify`, preview check commands before requesting trusted one-shot checks.
 
+CLI reports include the Git commit and dirty state observed before checks start, or `unavailable` when Git metadata cannot be read. A dirty checkout is not identified by its commit alone: retain the relevant patch or source snapshot with local evidence. If a check changes source, rerun verification against the resulting state before handing it off. Source metadata does not attest to manually reported observations.
+
 
 ## Publish an evidence gallery
 

@@ -358,6 +358,8 @@ if (motion) {
   const start = qs('launch-motion');
   const live = qs('live-motion');
   if (!localEvidence) {
+    document.querySelector('[aria-labelledby="motion-heading"] .section-head p').textContent = 'Select a scroll position to inspect the recorded WebGL scene, then try the interactive CSS 3D study below.';
+    document.querySelector('.motion-description').textContent = 'These are captured frames from the WebGL evaluation. Use the angle control below to explore CSS 3D perspective.';
     const studyLink = document.createElement('a');
     studyLink.className = start.className;
     studyLink.href = '#transform-title';

@@ -5,6 +5,8 @@ import json
 import os
 import subprocess
 import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urljoin, urlsplit
@@ -46,10 +48,12 @@ def verify_data():
             assert example[key] == value, (example["title"], key)
 
 
-def verify_page(page, base, name, width, screenshots):
+def verify_page(page, base, name, width, screenshots, checked_links=None, public=False):
     response = page.goto(urljoin(base, name + "/"), wait_until="networkidle")
     assert response and response.ok, name
-    local_evidence = urlsplit(base).hostname in {"localhost", "127.0.0.1", "::1"}
+    local_evidence = not public and urlsplit(base).hostname in {"localhost", "127.0.0.1", "::1"}
+    if checked_links is None:
+        checked_links = set()
     assert page.locator("h1").count() == 1
     expect(page.locator("html")).to_have_attribute("lang", "en")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name, width)
@@ -58,7 +62,11 @@ def verify_page(page, base, name, width, screenshots):
         if urlsplit(link).netloc != urlsplit(base).netloc:
             continue
         path, _, fragment = link.partition("#")
-        assert page.request.head(path).ok, (name, link)
+        if path not in checked_links:
+            # Retry transport resets only; HTTP failures must still fail the suite.
+            response = page.request.head(path, max_retries=2)
+            assert response.ok, (name, link, response.status)
+            checked_links.add(path)
         if fragment and path == page.url:
             assert page.evaluate("id => !!document.getElementById(id)", fragment), link
 
@@ -168,6 +176,7 @@ def verify_page(page, base, name, width, screenshots):
         page.wait_for_function("document.querySelector('#motion-frame img').naturalWidth > 0")
         if not local_evidence:
             expect(page.get_by_role("link", name="Try the interactive 3D study")).to_have_attribute("href", "#transform-title")
+            expect(page.locator('.motion-description')).to_contain_text('captured frames')
         if local_evidence and page.context.browser.browser_type.name == "chromium" and width == 1440:
             page.get_by_role("button", name="Open WebGL demo", exact=True).click()
             frame = page.frame_locator("#live-motion iframe")
@@ -200,29 +209,42 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", help="Use an already running preview server")
     parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--browser", choices=("all", "chrome", "chromium", "webkit"), default="all")
+    parser.add_argument("--public", action="store_true", help="Test the built public tree without optional local demos")
     args = parser.parse_args()
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
     verify_data()
     server = None
     if not args.url:
-        server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+        handler = QuietHandler
+        if args.public:
+            directory = ROOT / "dist/showcase"
+            if not (directory / "index.html").is_file():
+                parser.error("build the public tree with websites/build_public.py first")
+            handler = partial(SimpleHTTPRequestHandler, directory=str(directory))
+        server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         Thread(target=server.serve_forever, daemon=True).start()
         args.url = f"http://127.0.0.1:{server.server_port}/websites/"
     try:
-        run_browser_checks(args.url, args.screenshots)
+        run_browser_checks(args.url, args.screenshots, args.browser, args.public)
     finally:
         if server:
             server.shutdown()
             server.server_close()
 
 
-def run_browser_checks(url, output):
+def run_browser_checks(url, output, selected="all", public=False):
     with sync_playwright() as playwright:
-        engines = (
-            (playwright.chromium, {"channel": "chrome", "args": ["--enable-unsafe-swiftshader"]}, (320, 390, 768, 1440)),
-            (playwright.webkit, {}, (390, 1440)),
-        )
+        engines = []
+        if selected in {"all", "chrome", "chromium"}:
+            options = {"args": ["--enable-unsafe-swiftshader"]}
+            if selected != "chromium":
+                options["channel"] = "chrome"
+            engines.append((playwright.chromium, options, (320, 390, 768, 1440)))
+        if selected in {"all", "webkit"}:
+            engines.append((playwright.webkit, {}, (390, 1440)))
+        checked_links = set()
         for engine, options, widths in engines:
             browser = engine.launch(**options)
             for width in widths:
@@ -236,9 +258,9 @@ def run_browser_checks(url, output):
                 page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
                 for name in PAGES:
                     screenshots = output if engine.name == "chromium" else None
-                    verify_page(page, url, name, width, screenshots)
+                    verify_page(page, url, name, width, screenshots, checked_links, public)
                     assert not errors, (name, errors)
-                if urlsplit(url).hostname in {"localhost", "127.0.0.1", "::1"} and engine.name == "chromium" and width == 1440:
+                if not public and urlsplit(url).hostname in {"localhost", "127.0.0.1", "::1"} and engine.name == "chromium" and width == 1440:
                     page.goto(urljoin(url, "../evals/media-trial/ai-preview.html"))
                     page.locator("#play-film").click()
                     page.wait_for_function("document.querySelector('video').currentTime > 0", timeout=10000)

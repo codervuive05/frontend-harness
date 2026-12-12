@@ -93,6 +93,10 @@ The catalog includes 20 design directions and 18 font families. Use `catalog --q
 
 `verify` previews check commands and criteria. After reviewing the configuration, use `--run unit` to run a check once. Repeat `--run` for multiple checks. Use `--record render passed "320px, 768px, 1440px on /settings: no clipping"` to attach an observation to a criterion created by `route --save`. Record `passed`, `failed`, `blocked`, or `source-only`. Each `--save` writes a fresh report and distinguishes observations from subprocess results.
 
+Báo cáo có `source_state`: commit Git và cờ `dirty` được đọc trước khi chạy check; nếu không đọc được Git thì ghi `unavailable`, với commit và dirty là `null`. Khi có thay đổi chưa commit, giữ patch hoặc snapshot cùng bằng chứng local; SHA chỉ xác định commit nền. Metadata này không xác nhận thay cho các quan sát nhập qua `--record`.
+
+Reports include `source_state`: the Git commit and dirty flag observed before checks start. If Git cannot be read, the status is `unavailable`, with null commit and dirty values. For uncommitted changes, retain a patch or snapshot with local evidence; the SHA identifies only the base commit. This metadata does not independently validate observations supplied through `--record`.
+
 Ví dụ check frontend có thể dùng `"argv": ["npm", "run", "build"]`. Trên Windows, CLI có thể chạy npm đi kèm bản cài Node.js thông qua script JavaScript của npm và ghi lệnh thực thi vào báo cáo. Khai báo các lệnh chạy một lần và tự thoát. Timeout áp dụng cho tiến trình check trực tiếp.
 
 A frontend check can use `"argv": ["npm", "run", "build"]`. On Windows, the CLI can invoke npm through the JavaScript entry bundled with Node.js and records the executed command. Configure finite, one-shot checks. The timeout applies to the direct check process.
@@ -108,6 +112,24 @@ Với thay đổi UI web, chạy ứng dụng rồi mở route thật trên trì
 For web UI changes, start the application and open the affected route in a browser. Exercise the flow on desktop and a narrow viewport, fix issues, and retest. Before committing or pushing, run the project’s lint, build, and test commands. Record the results and any checks that were blocked or skipped.
 
 Xem [playbook kiểm thử / verification playbook](skills/frontend-harness/references/verification.md) và [kết quả thử nghiệm / evaluation evidence](evals/README.md).
+
+Để kiểm tra checkout, cài các công cụ phát triển rồi chạy các lệnh dưới đây. CI chạy lint, test CLI trên Windows/Linux, đóng gói wheel/ZIP, bốn dự án UI và bảy trang showcase trên Chromium/WebKit. Bản build public được test độc lập với tài nguyên thử nghiệm local. Đây là kiểm thử tự động trong trình duyệt; không thay cho phép đo mới trên điện thoại thật hoặc đánh giá thẩm mỹ của người dùng.
+
+To validate the checkout, install the development tools and run the commands below. CI covers lint, CLI tests on Windows/Linux, wheel/ZIP packaging, four UI projects, and all seven showcase pages on Chromium/WebKit. The public build is tested independently of optional local evaluation assets. These are automated browser checks, not fresh physical-phone measurements or user judgments of aesthetic quality.
+
+```powershell
+python -m pip install . build ruff playwright==1.60.0
+python -m playwright install chromium webkit
+python -m ruff check --isolated --select E9,F src tests websites
+python -m unittest discover -s tests -v
+python -m build
+python scripts/build_skill_zip.py
+python websites/build_public.py
+python websites/verify.py --public --browser chromium
+python websites/verify.py --public --browser webkit
+python evals/verify_projects.py --browser chromium --output .local-research/projects-chromium
+python evals/verify_projects.py --browser webkit --output .local-research/projects-webkit
+```
 
 ## Website demo / Showcase
 

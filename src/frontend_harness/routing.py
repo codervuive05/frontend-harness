@@ -12,6 +12,7 @@ NEGATED_PREFIX = (
     " chua can ", " bo qua ", " tranh dung ",
     " khong tao ", " khong sinh ", " without generating ", " do not generate ",
     " don't generate ", " don t generate ", " no generated ",
+    " do not use ", " don't use ", " don t use ", " without using ",
 )
 COMPLETED_PREFIX = (" da ", " vua ", " already ", " previously ")
 
@@ -25,7 +26,7 @@ def words(value: str) -> str:
 def expand_excluded_lists(value: str) -> str:
     """Carry a negation across a bounded list, not across later task clauses."""
     item = r'(?:anh|images?|videos?|animation|motion|3d)'
-    pattern = rf'\b(khong(?: can)?(?: tao| sinh)?|without(?: generating)?|no|do not generate) ({item}(?: (?:hoac|va|or|and) {item})+)\b'
+    pattern = rf'\b(khong(?: can)?(?: tao| sinh| dung)?|without(?: generating| using)?|no|do not(?: generate| use)?|don t(?: generate| use)?|skip|bo qua) ({item}(?: (?:hoac|va|or|and) {item})+)\b'
     return re.sub(pattern, lambda m: ' '.join(
         f'{m[1]} {part}' for part in re.split(r' (?:hoac|va|or|and) ', m[2])
     ), value)

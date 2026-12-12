@@ -37,6 +37,16 @@ python -B websites/verify.py --screenshots .local-research/web-proof
 python -B websites/verify.py --url https://frontend-harness.pages.dev/websites/
 ```
 
+Để kiểm tra đúng thư mục build mà không cần prototype/video/WebGL local, dùng `--public`. Chọn `--browser chromium` hoặc `--browser webkit` khi chỉ cài engine đó; `--browser chrome` dùng Chrome hệ thống. CI chạy hai engine với bản build public. Các URL nội bộ được kiểm tra một lần trong mỗi lần chạy; lỗi HTTP vẫn làm bài kiểm tra thất bại.
+
+Use `--public` to test the built directory without local prototypes, video, or WebGL assets. Select `--browser chromium` or `--browser webkit` when only that engine is installed; `--browser chrome` uses system Chrome. CI tests both engines against the public build. Internal URLs are checked once per run; HTTP errors still fail verification.
+
+```powershell
+python -B websites/build_public.py
+python -B websites/verify.py --public --browser chromium
+python -B websites/verify.py --public --browser webkit
+```
+
 Suite đối chiếu ID, loại giao diện, font và bảng màu với catalog chính. Khi cập nhật dữ liệu, dịch các phần mô tả cho showcase và chạy lại bốn brief bằng CLI để cập nhật `shared/routes.js`. Kết quả FPS trên trang Motion trích từ phép đo Android của bài thử trước.
 
 The suite compares catalog IDs, interface types, fonts, and palettes to the canonical data. Translate the descriptions for the showcase and rerun the four CLI briefs when updating `shared/routes.js`. The Motion page quotes FPS from an earlier Android evaluation.

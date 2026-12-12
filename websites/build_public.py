@@ -1,4 +1,4 @@
-"""Build the public Workers static assets for the showcase."""
+"""Build the public Cloudflare Pages static assets for the showcase."""
 
 import argparse
 from pathlib import Path
@@ -30,6 +30,14 @@ def build(output: Path) -> None:
         destination = output / "websites" / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         copyfile(SITE / relative, destination)
+        if relative == Path("shared/app.js"):
+            source = destination.read_text(encoding="utf-8")
+            lines = source.splitlines(keepends=True)
+            assert sum(line.startswith("const localEvidence = ") for line in lines) == 1
+            destination.write_text("".join(
+                "const localEvidence = false;\n" if line.startswith("const localEvidence = ") else line
+                for line in lines
+            ), encoding="utf-8")
     root_page = (SITE / "index.html").read_text(encoding="utf-8")
     (output / "index.html").write_text(
         root_page.replace("01-overview/", "/websites/01-overview/"), encoding="utf-8"

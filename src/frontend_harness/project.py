@@ -2,6 +2,7 @@
 
 import json
 import os
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -31,10 +32,31 @@ def harness_path(root: Path, relative: str) -> Path:
 
 
 def read_object(path: Path) -> dict:
-    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"invalid UTF-8 JSON in {path}: {exc}") from exc
     if not isinstance(data, dict):
         raise ValueError(f"expected a JSON object in {path}")
     return data
+
+
+def source_state(root: Path) -> dict:
+    """Capture revision and dirty state without recording filenames or remotes."""
+    def git(*args):
+        return subprocess.run(
+            ["git", "-C", str(root), *args], capture_output=True,
+            timeout=5, check=False,
+        )
+    try:
+        revision = git("rev-parse", "HEAD")
+        status = git("status", "--porcelain", "--untracked-files=normal")
+    except (OSError, subprocess.TimeoutExpired):
+        return {"status": "unavailable", "commit": None, "dirty": None}
+    if revision.returncode or status.returncode:
+        return {"status": "unavailable", "commit": None, "dirty": None}
+    return {"status": "observed", "commit": revision.stdout.decode("ascii").strip(),
+            "dirty": bool(status.stdout)}
 
 
 def write_object(path: Path, data: dict, *, create_only=False) -> None:

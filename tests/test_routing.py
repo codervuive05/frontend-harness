@@ -19,6 +19,13 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(suggest("Tích hợp video vào web rồi test")["deliverable"], "frontend-change")
 
     def test_scroll_discovery_and_coordinated_exclusions(self):
+        for prefix in ('do not use', "don't use", 'without using', 'không dùng', 'skip', 'bỏ qua'):
+            with self.subTest(prefix=prefix):
+                result = suggest(f'Fix mobile navigation; {prefix} 3D and animation')
+                self.assertFalse({'3d', 'motion'} & set(result['capabilities']))
+                self.assertNotIn('immersive', result['surfaces'])
+                later = suggest(f'Fix mobile navigation; {prefix} 3D and animation; test video playback')
+                self.assertIn('video', later['capabilities'])
         request = 'Clone https://example.org/3d/ với cuộn ngang, mô hình xoay theo vị trí cuộn, tiêu đề reveal và footer fade; test UI/UX desktop/mobile, không tạo ảnh hoặc video.'
         result = suggest(request)
         self.assertIn('motion', result['capabilities'])

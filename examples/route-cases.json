@@ -1,5 +1,21 @@
 [
   {
+    "name": "English excluded effects stay outside a mobile fix",
+    "request": "Fix mobile navigation; do not use 3D or animation",
+    "modes": ["fix"],
+    "surfaces": [],
+    "include": ["redesign-and-repair", "frontend-implementation", "verification"],
+    "exclude": ["motion", "web-3d"]
+  },
+  {
+    "name": "Vietnamese excluded effects stay outside a mobile fix",
+    "request": "Sửa menu trên điện thoại, không dùng 3D và animation",
+    "modes": ["fix"],
+    "surfaces": [],
+    "include": ["redesign-and-repair", "frontend-implementation", "verification"],
+    "exclude": ["motion", "web-3d"]
+  },
+  {
     "name": "Clone UI keeps fidelity and implementation without redesign",
     "request": "Clone giao diện website từ URL rồi test trên mobile",
     "modes": ["clone", "test"],
