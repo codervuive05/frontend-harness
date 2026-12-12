@@ -115,5 +115,41 @@
     "evidence/source/capture.json": "5b9f61b4f1ca3f3ed802f2aea5c783923721db16d0207e32c105d8633fb214d9",
     "evidence/local/report.json": "edb0c75e8a5b36eb1d034ad7a5d7f00c0539b34077b2cdf515d5eba0caaf4777",
     "evidence/profile/report.json": "e9c05397165789d66bf9806fbf3a3681b4953bd3bcefc76f23f93b1f99c823fc"
+  },
+  "retest": {
+    "browser": "158.0.8127.90",
+    "checks_total": 152,
+    "failed_checks": [],
+    "regression_tests": 34,
+    "adidas_768_two_fresh_source_scene_mae_255": [
+      0.0,
+      0.0
+    ],
+    "adidas_768_delayed_load": {
+      "camera": {
+        "x": 3.4655351638793945,
+        "y": 43.16036370396614,
+        "z": 6.627065658569336,
+        "theta": 0,
+        "phi": 1.3089969389957472,
+        "radius": 375.02882964676996,
+        "fov": 30.000000000000004
+      },
+      "pose": "0deg 0deg -224.8155deg",
+      "central_mae": 0.0
+    },
+    "scroll_profile": {
+      "mean_angle_error_deg": 1.2789769243681804e-14,
+      "max_angle_error_deg": 5.684341886080802e-14,
+      "raf_samples": 393,
+      "raf_median_ms": 6.099999999999909,
+      "raf_p95_ms": 6.200000000000273,
+      "long_tasks_ms": [],
+      "video": "evidence/profile-retest/local/page@68c6f4d224eebb3de25e0bde2c1aeda9.webm"
+    },
+    "limits": [
+      "historical reference framing remains unexplained",
+      "no physical-device performance or screen reader testing"
+    ]
   }
 }

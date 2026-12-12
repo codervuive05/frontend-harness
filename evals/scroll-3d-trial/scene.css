@@ -7,4 +7,11 @@ model-viewer{position:absolute;inset:0;width:100%;height:100%;display:block;z-in
 .fallback{margin:0 24px;padding:16px;border-radius:8px;background:white;z-index:1;font:14px/1.5 system-ui,sans-serif;max-width:30ch}.card[data-state=ready] .fallback{display:none}.card[data-state=error] model-viewer{display:none}.card[data-state=error] h2{clip-path:none!important}.card[data-state=error] footer{opacity:1!important}
 .controls{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;max-width:calc(100% - 16px);padding:4px;border-radius:8px;background:#fff;font:13px system-ui,sans-serif;z-index:3}.controls button,dialog button{min-width:36px;min-height:32px;border:1px solid #8a8a8a;border-radius:5px;background:white;color:#171717;cursor:pointer;font:inherit;padding:5px 9px}.controls button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){background:#eee}button:focus-visible,a:focus-visible,.cards:focus-visible{outline:3px solid #2454a6;outline-offset:3px}button[aria-pressed=true]{background:#173e70;color:white}
 dialog{max-width:min(560px,calc(100vw - 40px));border:1px solid #333;border-radius:12px;padding:24px;font:16px/1.5 system-ui,sans-serif}dialog::backdrop{background:rgb(0 0 0/.4)}dialog h2{margin-top:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-@media(max-height:500px){.controls{left:auto;right:8px;top:8px;bottom:auto;transform:none;flex-direction:column}.controls button{font-size:12px}.cards{margin-right:120px}}
+.product footer{background:#fff;color:#171717;font:400 .8125rem/1.4 system-ui,sans-serif;padding:6px 8px}
+.product footer p{margin:0}
+.controls button,dialog button{min-width:44px;min-height:44px;border-color:#666}
+@media(max-height:500px){
+  body{padding-bottom:60px}
+  .cards{width:min(90vmin,calc(100svh - 76px));height:min(90vmin,calc(100svh - 76px))}
+  .card h2{margin:0;top:.5rem;left:.5rem;max-width:calc(100% - 1rem)}
+}

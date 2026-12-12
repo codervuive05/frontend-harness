@@ -1,13 +1,14 @@
 """Verify real scrolling/3D, source geometry, UX and failure paths in Chrome."""
 from pathlib import Path
 import json
-import math
+import re
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageChops,ImageStat
+from recheck_framing import CAMERA, OUT as FRAMING
 
 ROOT=Path(__file__).resolve().parent
 SOURCE=json.loads((ROOT/'evidence/source/capture.json').read_text(encoding='utf-8'))
-OUT=ROOT/'evidence/local'
+OUT=ROOT/'evidence/local-retest'
 OUT.mkdir(parents=True,exist_ok=True)
 URL='http://127.0.0.1:8767/'
 STATE="""() => {let s=document.querySelector('.cards');return {scroll:s.scrollLeft,client:s.clientWidth,total:s.scrollWidth,rect:s.getBoundingClientRect().toJSON(),cards:[...s.children].map(e=>{let m=e.querySelector('model-viewer'),h=e.querySelector('h2'),f=e.querySelector('footer');return {width:e.getBoundingClientRect().width,x:e.getBoundingClientRect().x,orientation:m?.orientation,loaded:m?.loaded,state:e.dataset.state,clip:h&&getComputedStyle(h).clipPath,opacity:f&&getComputedStyle(f).opacity}})}}"""
@@ -17,11 +18,22 @@ def wait_loaded(page,i):
     page.wait_for_function('(i)=>document.querySelectorAll("model-viewer")[i].loaded',arg=i,timeout=60000)
     page.wait_for_timeout(450)
 def angle(value):return float(value.split()[-1].removesuffix('deg'))
-def pixel(a,b):
+def pixel(a,b,scene_only=False):
     with Image.open(a) as x,Image.open(b) as y:
         w,h=min(x.width,y.width),min(x.height,y.height)
-        diff=ImageChops.difference(x.convert('RGB').crop((0,0,w,h)),y.convert('RGB').crop((0,0,w,h)))
+        crop=(round(.12*w),round(.28*h),round(.88*w),round(.79*h)) if scene_only else (0,0,w,h)
+        diff=ImageChops.difference(x.convert('RGB').crop(crop),y.convert('RGB').crop(crop))
         return round(sum(ImageStat.Stat(diff).mean)/3,3)
+
+def insets(value):
+    values=[float(n) for n in re.findall(r'(-?[\d.]+)%', value)]
+    if len(values)==1:
+        return values*4
+    if len(values)==2:
+        return values*2
+    if len(values)==3:
+        return [*values,values[1]]
+    return values
 
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome',headless=True)
@@ -59,6 +71,15 @@ with sync_playwright() as p:
             page.wait_for_timeout(450)
             page.screenshot(path=str(OUT/f'{width}-matched-pose-{i}.png'))
             state['matched_pose_rgb_mae_255']=pixel(ROOT/f'evidence/source/{width}-shoe-{i}.png',OUT/f'{width}-matched-pose-{i}.png')
+            if width==768 and i==2:
+                state['historical_adidas_mae']=state['matched_pose_rgb_mae_255']
+                state['fresh_adidas_scene_mae']=[]
+                camera=page.locator('model-viewer').nth(i).evaluate(CAMERA)
+                for attempt,reference in enumerate(json.loads((FRAMING/'source.json').read_text(encoding='utf-8')),1):
+                    error=pixel(FRAMING/f'source-{attempt}.png',OUT/f'{width}-matched-pose-{i}.png',scene_only=True)
+                    state['fresh_adidas_scene_mae'].append(error)
+                    check(error<=1,f'768 Adidas central scene matches fresh source {attempt}')
+                    check(max(abs(camera[k]-reference['camera'][k]) for k in camera)<=.001,f'768 Adidas camera matches fresh source {attempt}')
         # Return by real reverse wheel input.
         page.mouse.wheel(-step*3,0);page.wait_for_timeout(700)
         check(abs(page.locator('.cards').evaluate('(e)=>e.scrollLeft')-step)<2,f'{width} reverse wheel returns to first shoe')
@@ -72,6 +93,8 @@ with sync_playwright() as p:
             check(abs(angle(state['cards'][1]['orientation'])-expected)<.05,f'{width} fractional {fraction} orientation current')
             baseline=source['probes'][len(probes)-1]
             check(abs(float(state['cards'][1]['opacity'])-float(baseline['cards'][1]['opacity']))<.01,f'{width} fractional {fraction} footer matches source')
+            a,b=(insets(s['cards'][1]['clip']) for s in (state,baseline))
+            check(len(a)==len(b)==4 and max(abs(x-y) for x,y in zip(a,b))<.5,f'{width} fractional {fraction} heading reveal matches source')
             page.screenshot(path=str(OUT/f'{width}-probe-{fraction}.png'))
         page.locator('.cards').evaluate('(e)=>e.style.scrollSnapType=""')
         page.locator('.cards').focus();page.keyboard.press('Home');page.wait_for_timeout(800)
@@ -94,7 +117,7 @@ with sync_playwright() as p:
         page.locator('.cards').focus();page.keyboard.press('ArrowLeft');page.wait_for_timeout(200)
         a=page.locator('model-viewer').evaluate_all('(es)=>es.map(e=>e.orientation)')
         check(all(abs(angle(v)+225)<.01 for v in a),f'{width} reduced motion keeps static useful pose')
-        check(page.locator('.product footer').evaluate_all('(es)=>es.every(e=>getComputedStyle(e).opacity==="1"&&!e.inert)'),f'{width} reduced motion retains readable credits')
+        check(page.locator('.product footer').evaluate_all('(es)=>es.every(e=>getComputedStyle(e).opacity==="1") && es.filter(e=>!e.inert).length===1 && !es.at(-1).inert'),f'{width} reduced motion exposes only visible credits to keyboard')
         check(page.evaluate('document.documentElement.scrollWidth<=innerWidth'),f'{width} no page horizontal overflow')
         check(not errors,f'{width} no page errors')
         report['views'][str(width)]={'states':states,'probes':probes,'errors':errors}
@@ -109,6 +132,25 @@ with sync_playwright() as p:
     cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});page.wait_for_timeout(900)
     check(page.locator('.cards').evaluate('(e)=>e.scrollLeft')>100,'emulated touch swipes nested gallery')
     page.screenshot(path=str(OUT/'touch.png'));context.close()
+    for width,height in [(320,568),(568,320),(844,390),(1024,500)]:
+        page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce')
+        page.goto(URL,wait_until='networkidle')
+        page.locator('#next').click()
+        wait_loaded(page,0)
+        layout=page.evaluate("""() => {
+          const stage=document.querySelector('.cards').getBoundingClientRect();
+          const toolbar=document.querySelector('.controls').getBoundingClientRect();
+          const footer=document.querySelector('.product footer');
+          return {
+            fits:stage.left>=0 && stage.right<=innerWidth && toolbar.left>=0 && toolbar.right<=innerWidth && toolbar.bottom<=innerHeight && stage.bottom<toolbar.top,
+            targets:[...document.querySelectorAll('.controls button')].every(b=>b.offsetWidth>=44 && b.offsetHeight>=44),
+            creditColors:[getComputedStyle(footer).color,getComputedStyle(footer).backgroundColor]
+          };
+        }""")
+        check(layout['fits'],f'{width}x{height} gallery and toolbar fit without overlap')
+        check(layout['targets'],f'{width}x{height} gallery targets are at least 44 CSS px')
+        check(layout['creditColors']==['rgb(23, 23, 23)','rgb(255, 255, 255)'],f'{width}x{height} visible credits have 17.9:1 contrast')
+        page.screenshot(path=str(OUT/f'layout-{width}x{height}.png'));page.close()
     # Real dependency/model failures, not a demo checkbox that pretends to fail.
     for kind,pattern in [('model','**/nike_air_max_90.glb'),('module','**/model-viewer.min.js'),('webgl',None)]:
         context=browser.new_context(viewport={'width':390,'height':844})
@@ -124,6 +166,31 @@ with sync_playwright() as p:
         page.screenshot(path=str(OUT/f'failure-{kind}.png'))
         report['failures'][kind]=page.locator('.product').first.locator('.fallback').inner_text()
         context.close()
+    page=browser.new_page(viewport={'width':768,'height':900},reduced_motion='reduce')
+    page.add_init_script("""(() => {
+      const original=HTMLCanvasElement.prototype.getContext;
+      window.testGraphicsContexts=new Set();
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        const context=original.call(this,type,...args);
+        if(context && /webgl/.test(type))window.testGraphicsContexts.add(context);
+        return context;
+      };
+    })()""")
+    page.goto(URL,wait_until='networkidle')
+    page.locator('#next').click()
+    wait_loaded(page,0)
+    lost=page.evaluate("""() => {
+      const active=[...window.testGraphicsContexts].filter(gl=>!gl.isContextLost());
+      const extensions=active.map(gl=>gl.getExtension('WEBGL_lose_context')).filter(Boolean);
+      extensions.forEach(ext=>ext.loseContext());
+      return extensions.length;
+    }""")
+    check(lost>0,'real rendering context targeted after load')
+    page.locator('.product').first.locator('.fallback').wait_for(state='visible')
+    check('graphics context lost' in page.locator('.product').first.locator('.fallback').inner_text(),'context loss triggers readable fallback')
+    page.locator('#next').click()
+    check(page.locator('.cards').evaluate('e=>e.scrollLeft')>1300,'context loss preserves navigation')
+    page.screenshot(path=str(OUT/'context-loss.png'));page.close()
     browser.close()
 (OUT/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 failed=[c for c in report['checks'] if c['status']=='failed']

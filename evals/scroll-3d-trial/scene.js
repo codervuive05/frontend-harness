@@ -11,6 +11,7 @@ function update(){
   queued=false;if(disposed)return;
   const width=cards[0].getBoundingClientRect().width;
   const offset=scroller.scrollLeft;
+  const index=Math.round(offset/width);
   products.forEach((card,i)=>{
     const progress=clamp((offset-i*width)/(2*width));
     const model=models[i];
@@ -27,9 +28,8 @@ function update(){
     const footer=card.querySelector('footer');
     footer.style.opacity=String(opacity);
     // Invisible credits must not become an invisible keyboard destination.
-    footer.inert=opacity<.99&&card.dataset.state!=='error';
+    footer.inert=index!==i+1||(opacity<.99&&card.dataset.state!=='error');
   });
-  const index=Math.round(offset/width);
   document.querySelector('#previous').disabled=index<=0;
   document.querySelector('#next').disabled=index>=cards.length-1;
   if(index!==current){current=index;document.querySelector('#announcement').textContent=`Card ${index+1} of ${cards.length}: ${cards[index]?.querySelector('h1,h2')?.textContent||'End of gallery'}`;}
@@ -51,10 +51,11 @@ reducedQuery.addEventListener('change',e=>setReduced(e.matches));
 const dialog=document.querySelector('dialog');
 document.querySelector('#about').addEventListener('click',()=>dialog.showModal());
 dialog.addEventListener('close',()=>document.querySelector('#about').focus());
-function failed(card,reason){card.dataset.state='error';card.querySelector('.fallback').textContent=`3D view unavailable (${reason}). The shoe name and credits remain available. Use the gallery controls to continue.`;card.querySelector('footer').inert=false;}
+function failed(card,reason){card.dataset.state='error';card.querySelector('.fallback').textContent=`3D view unavailable (${reason}). The shoe name and credits remain available. Use the gallery controls to continue.`;schedule();}
 models.forEach((model,i)=>{
   model.addEventListener('load',()=>{products[i].dataset.state='ready';schedule();});
-  model.addEventListener('error',()=>failed(products[i],'model or graphics error'));
+  model.addEventListener('error',event=>failed(products[i],
+    event.detail?.type==='webglcontextlost'?'graphics context lost':'model or graphics error'));
 });
 setReduced(reduced);
 let supported=false;

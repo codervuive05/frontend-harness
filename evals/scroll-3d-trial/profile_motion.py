@@ -5,7 +5,7 @@ import statistics
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parent
-OUT=ROOT/'evidence/profile'
+OUT=ROOT/'evidence/profile-retest'
 OUT.mkdir(parents=True,exist_ok=True)
 report={'conditions':'Chrome headless, 768x900, DPR 1; no CPU throttle; snap disabled only for controlled incremental probes. rAF cadence is not rendered GPU FPS.','runs':{}}
 with sync_playwright() as p:
