@@ -8,6 +8,20 @@ from frontend_harness.routing import CAPABILITIES, MODES, suggest
 
 
 class RoutingTests(unittest.TestCase):
+    def test_scroll_discovery_and_coordinated_exclusions(self):
+        request = 'Clone https://example.org/3d/ với cuộn ngang, mô hình xoay theo vị trí cuộn, tiêu đề reveal và footer fade; test UI/UX desktop/mobile, không tạo ảnh hoặc video.'
+        result = suggest(request)
+        self.assertIn('motion', result['capabilities'])
+        self.assertNotIn('video', result['capabilities'])
+        self.assertNotIn('image', result['capabilities'])
+        self.assertNotIn('3d', result['capabilities'])  # URL alone is not renderer evidence.
+        confirmed = suggest(request, capabilities=['3d'])
+        self.assertIn('references/web-3d.md', confirmed['references'])
+        self.assertTrue({'motion','3d','fidelity'} <= {c['id'] for c in confirmed['criteria']})
+        self.assertNotIn('3d', suggest('Clone website, no animation or 3D')['capabilities'])
+        self.assertIn('video', suggest('Clone website, không tạo ảnh hoặc video; dùng video có sẵn')['capabilities'])
+        self.assertIn('motion', suggest('Clone website without images or video; test animation')['capabilities'])
+
     def test_url_clone_preserves_fidelity_without_design_or_media_generation(self):
         result = suggest('Clone https://books.toscrape.com/ giữ font, màu và bố cục gốc; không tạo ảnh, không video; test desktop và mobile')
         self.assertEqual(result['modes'], ['clone', 'test'])

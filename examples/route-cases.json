@@ -105,5 +105,12 @@
     "modes": ["redesign", "clone"],
     "include": ["interface-cloning", "visual-direction", "redesign-and-repair"],
     "exclude": ["image-generation"]
+  },
+  {
+    "name": "Scroll motion and coordinated media exclusions",
+    "request": "Clone https://scroll-driven-animations.style/demos/3d-shoe-explorer/css/ với cuộn ngang, mô hình xoay theo vị trí cuộn, tiêu đề reveal và footer fade; test UI/UX desktop/mobile, không tạo ảnh hoặc video.",
+    "modes": ["clone", "test"],
+    "include": ["interface-cloning", "frontend-implementation", "motion", "verification"],
+    "exclude": ["video-assets", "image-generation", "web-3d"]
   }
 ]

@@ -14,6 +14,8 @@ Keep a short page/section map and asset inventory in the project's existing docu
 
 For Framer sites or scroll-driven scenes, also read [Clone motion inspection](clone-motion-inspection.md). Preserve observed motion rather than selecting a new effect by taste.
 
+Treat routing as two passes. The request gives an initial playbook set; inspecting the source may reveal capabilities the user did not name. Confirm whether depth comes from CSS transforms, prerecorded media or a real mesh/shader renderer. Add [Motion](motion.md) and/or [Web 3D](web-3d.md) only when that evidence warrants them; update the CLI route with explicit capabilities when available. A URL's filename is not proof of a renderer. Record discovered capabilities and exclusions with the route so the implementation follows the observed source.
+
 ## Build and compare
 
 Apply [Frontend implementation](frontend-implementation.md) for component, state and accessibility contracts. Extract source tokens and build a representative section before expanding; fidelity work does not require choosing a new palette or font catalog entry. Reuse authorized original imagery; record unavailable assets as approximations. Read [Image generation](image-generation.md) only for requested replacement/new imagery, and [Video assets](video-assets.md) when media integration needs it.

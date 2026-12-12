@@ -21,6 +21,15 @@ def words(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", value))
 
 
+def expand_excluded_lists(value: str) -> str:
+    """Carry a negation across a bounded list, not across later task clauses."""
+    item = r'(?:anh|images?|videos?|animation|motion|3d)'
+    pattern = rf'\b(khong(?: can)?(?: tao| sinh)?|without(?: generating)?|no|do not generate) ({item}(?: (?:hoac|va|or|and) {item})+)\b'
+    return re.sub(pattern, lambda m: ' '.join(
+        f'{m[1]} {part}' for part in re.split(r' (?:hoac|va|or|and) ', m[2])
+    ), value)
+
+
 @dataclass(frozen=True)
 class Rule:
     reference: str
@@ -124,6 +133,8 @@ CAPABILITIES = {
     "motion": Rule("motion", (
         "motion", "animation", "animate", "gsap", "scrolltrigger", "micro interaction",
         "hiệu ứng", "chuyển động", "chuyển cảnh", "hoạt ảnh",
+        "scroll driven", "scroll linked", "scroll scrub", "parallax", "reveal", "fade",
+        "cuộn ngang", "cuộn ngược", "xoay theo vị trí cuộn", "ghim khi cuộn",
     )),
     "3d": Rule("web-3d", (
         "3d", "three js", "threejs", "r3f", "react three fiber", "spline", "blender",
@@ -179,7 +190,7 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
         direct_clone = prefix.endswith('clone') and not prefix.endswith('git clone')
         return 'website' if direct_clone and not repository else ' '
 
-    normalized = f" {words(re.sub(r'https?://[^\s<>]+', url_intent, request))} "
+    normalized = f" {expand_excluded_lists(words(re.sub(r'https?://[^\s<>]+', url_intent, request)))} "
     by_mode = {key: rule.matches(normalized) for key, rule in MODES.items()}
     by_cap = {key: rule.matches(normalized) for key, rule in CAPABILITIES.items()}
     selected = list(dict.fromkeys(modes)) or [key for key, matches in by_mode.items() if matches]

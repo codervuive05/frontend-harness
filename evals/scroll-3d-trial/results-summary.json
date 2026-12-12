@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-12",
+  "browser": "158.0.8127.90",
+  "checks_total": 118,
+  "failed_checks": [],
+  "regression_tests": 34,
+  "asset_bytes": 15132094,
+  "matched_pose_mae_255": {
+    "1440": [
+      0.302,
+      0.302,
+      0.302,
+      0.302
+    ],
+    "768": [
+      0.518,
+      0.518,
+      7.974,
+      0.518
+    ],
+    "390": [
+      0.793,
+      0.793,
+      0.793,
+      0.793
+    ]
+  },
+  "routing": {
+    "before": {
+      "modes": [
+        "clone",
+        "test"
+      ],
+      "capabilities": [
+        "browser-ui",
+        "responsive",
+        "ui-clone",
+        "video"
+      ],
+      "references": [
+        "references/interface-cloning.md",
+        "references/frontend-implementation.md",
+        "references/video-assets.md",
+        "references/verification.md"
+      ]
+    },
+    "after_text": {
+      "modes": [
+        "clone",
+        "test"
+      ],
+      "capabilities": [
+        "browser-ui",
+        "responsive",
+        "ui-clone",
+        "motion"
+      ],
+      "references": [
+        "references/interface-cloning.md",
+        "references/frontend-implementation.md",
+        "references/motion.md",
+        "references/verification.md"
+      ]
+    },
+    "after_inspection": {
+      "modes": [
+        "clone",
+        "test"
+      ],
+      "capabilities": [
+        "3d",
+        "browser-ui",
+        "responsive",
+        "ui-clone",
+        "motion"
+      ],
+      "references": [
+        "references/interface-cloning.md",
+        "references/web-3d.md",
+        "references/frontend-implementation.md",
+        "references/motion.md",
+        "references/verification.md"
+      ]
+    }
+  },
+  "profile": {
+    "source": {
+      "mean_angle_error_deg": 5.208476262546341,
+      "max_angle_error_deg": 5.210391265032996,
+      "raf_samples": 388,
+      "raf_median_ms": 6.099999999999454,
+      "raf_p95_ms": 6.200000000000728,
+      "long_tasks_ms": [],
+      "video": "evidence/profile/source/page@ecfbe016165075ce7eb92a85bead8167.webm"
+    },
+    "local": {
+      "mean_angle_error_deg": 1.2789769243681804e-14,
+      "max_angle_error_deg": 5.684341886080802e-14,
+      "raf_samples": 392,
+      "raf_median_ms": 6.099999999999909,
+      "raf_p95_ms": 6.200000000000273,
+      "long_tasks_ms": [],
+      "video": "evidence/profile/local/page@70bdb4d4fbb4590af66952592a408215.webm"
+    }
+  },
+  "source_helper_observed": "@bramus/sda-utilities@1 resolved to 1.1.2; ScrollTimeline branch samples progress in the scroll listener",
+  "fidelity": "failed: one Adidas 768px baseline discrepancy remains; matched-pose comparison is separate from input behavior",
+  "sha256": {
+    "build.py": "137cb27ffe5f60de52de533d0ce4b16d7ab960f08849fab3a3fe8e8ed006601a",
+    "inspect_source.py": "9dfcee81c452e8884e03240dd7ed283d108325721abf5a140339f0e8c068ff4d",
+    "profile_motion.py": "26a68d22043154b408fed98b35a20a20de1d1ed69cbf292d23f5729fd8ccf004",
+    "verify.py": "268f7bde711ed937cc57fee586c8b045b1acd015ec32563db8fcf56994346024",
+    "scene.css": "a61b595452807a0722cdb653f3f03eef1ef44f38da588d6d94f494c7dc184dcd",
+    "scene.js": "01bfa4b41aa59f3716fb4f9a9e4f435311218f7f3472222574d9e2c46a525bcc",
+    "evidence/source/capture.json": "5b9f61b4f1ca3f3ed802f2aea5c783923721db16d0207e32c105d8633fb214d9",
+    "evidence/local/report.json": "edb0c75e8a5b36eb1d034ad7a5d7f00c0539b34077b2cdf515d5eba0caaf4777",
+    "evidence/profile/report.json": "e9c05397165789d66bf9806fbf3a3681b4953bd3bcefc76f23f93b1f99c823fc"
+  }
+}
