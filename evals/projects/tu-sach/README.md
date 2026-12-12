@@ -10,4 +10,6 @@ Hướng `community-reading-finder-vi-v1` được tổng quát hóa rồi lưu 
 
 Trang tủ sách qua các luồng browser trên Chromium và WebKit ở 320, 390, 768 và 1440 CSS px. Axe không báo vi phạm trong tám lượt quét trạng thái ban đầu và trạng thái rỗng trên Chromium. Kiểm tra accessibility có phạm vi nêu trên. Chưa xác minh VoiceOver hoặc thiết bị iOS thật.
 
+Chrome 158 trên điện thoại Android PLE110 ở 365 × 687 CSS px cũng qua lượt thử thông báo rỗng, chạm nút xóa, phục hồi đủ ba tài liệu và không tràn chiều ngang.
+
 Chạy `python evals/verify_projects.py --browser chromium` hoặc `--browser webkit` sau khi cài Playwright và engine tương ứng. Mã thử, log host chi tiết, ảnh và thư viện cá nhân có phạm vi lưu riêng. Repo chỉ chứa trang thử hư cấu và hướng dẫn tái hiện.
