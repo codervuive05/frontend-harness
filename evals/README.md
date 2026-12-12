@@ -6,6 +6,10 @@ For nested scrolling and real WebGL meshes, see the [scroll-driven 3D trial](scr
 
 The [exhibition media trial](media-trial/README.md) covers routing a combined design, media integration and QA brief, shipping Vietnamese typography, and exporting then testing image, logo and video in a browser. It also records which assistant hosts could be exercised.
 
+The [community catalogue trial](projects/tu-sach/README.md) covers a Codex CLI redesign of an existing Vietnamese search flow, the library reuse round trip and the router defect found by the independent trial.
+
+CI runs the project entry points with Chromium and WebKit. Chromium also tests the exhibition's keyboard playback and failed-media state with temporary synthetic assets. Generated art, fonts and video are optional inputs for the more extensive local media evaluation. WebKit engine evidence covers the named Playwright environment.
+
 These prototypes evaluate the skill's observable output across different briefs. They are outside the installed skill. Serve the repository using `python -m http.server 8765 --bind 127.0.0.1` and open `/evals/projects/<name>/`. Data and submissions are demonstrations.
 
 See the [2026-12-12 report](reports/2026-12-12/REPORT.md) for original outcomes, reviewer corrections, screenshots and verification limits. `python evals/verify_projects.py` runs assertions against actual file entry points with Python Playwright and installed Chrome; these are optional evaluation dependencies, not CLI runtime dependencies.

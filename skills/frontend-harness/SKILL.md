@@ -43,6 +43,7 @@ Use this skill and its relative Markdown references in any host that supports Ag
 
 ## Carry out the selected work
 
+- For mixed requests, distinguish existing facts from the changes requested. Keep each requested step through delivery, such as creating a clip, integrating it, and testing playback. Carry explicit boundaries into implementation and verification, including no-code requests and existing flows to preserve.
 - Keep the brief, product truth, existing functionality, and confirmed design decisions authoritative. Reuse compatible stack, tokens, components, assets, and established project documents. Make an intentional replacement direction when the request calls for redesign.
 - Derive typography, color distribution, density, layout, and motion from content, audience, brand and user goals. A domain, template, style suggestion, or font library entry supplies options. Verify decisions against actual content and user actions.
 - When reference examples do not fit, create a contextual direction and follow [the library growth workflow](references/library-growth.md). Reuse the configured shared library across projects and save sanitized new candidates or verified directions after the relevant checks.

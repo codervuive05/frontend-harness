@@ -147,3 +147,5 @@ class RoutingTests(unittest.TestCase):
                     self.assertEqual(route["surfaces"], case["surfaces"])
                 self.assertTrue(set(case["include"]) <= references)
                 self.assertFalse(set(case.get("exclude", [])) & references)
+                self.assertEqual(route["deliverable"], case.get("deliverable", route["deliverable"]))
+                self.assertTrue(set(case.get("criteria", [])) <= {item["id"] for item in route["criteria"]})

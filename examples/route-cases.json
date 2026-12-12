@@ -107,6 +107,39 @@
     "exclude": ["image-generation"]
   },
   {
+    "name": "Vietnamese media creation includes integration and phone validation",
+    "request": "Tạo video bằng AI rồi gắn vào trang giới thiệu, kiểm tra trên điện thoại",
+    "modes": ["build", "generate", "test"],
+    "deliverable": "frontend-change",
+    "criteria": ["media", "interaction", "accessibility"],
+    "include": ["design-assets", "frontend-implementation", "video-assets", "verification"]
+  },
+  {
+    "name": "Existing dashboard needs a redesign and a specific repair",
+    "request": "Làm mới bảng quản trị kho nhưng giữ toàn bộ luồng, sửa nút lọc trên mobile và test bàn phím",
+    "modes": ["redesign", "fix", "test"],
+    "deliverable": "frontend-change",
+    "criteria": ["direction", "interaction", "accessibility"],
+    "include": ["redesign-and-repair", "visual-direction", "frontend-implementation", "verification"],
+    "exclude": ["video-assets"]
+  },
+  {
+    "name": "Review and propose changes without touching code",
+    "request": "Đánh giá màn thanh toán và đề xuất sửa UI trên mobile, chưa code",
+    "modes": ["plan", "design", "audit"],
+    "deliverable": "design-artifact",
+    "include": ["product-discovery", "visual-direction", "verification"],
+    "exclude": ["frontend-implementation", "redesign-and-repair"]
+  },
+  {
+    "name": "English request includes media generation and deployment into the page",
+    "request": "Generate a video and embed it on the website, then verify mobile playback",
+    "modes": ["build", "generate", "test"],
+    "deliverable": "frontend-change",
+    "criteria": ["media", "interaction"],
+    "include": ["frontend-implementation", "video-assets", "verification"]
+  },
+  {
     "name": "Scroll motion and coordinated media exclusions",
     "request": "Clone https://scroll-driven-animations.style/demos/3d-shoe-explorer/css/ với cuộn ngang, mô hình xoay theo vị trí cuộn, tiêu đề reveal và footer fade; test UI/UX desktop/mobile, không tạo ảnh hoặc video.",
     "modes": ["clone", "test"],

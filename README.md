@@ -19,6 +19,8 @@ Dùng cùng bộ [`skills/frontend-harness`](skills/frontend-harness/) trên cá
 
 Ở phạm vi repo, các agent hỗ trợ `.agents/skills/` có thể dùng chung một bản sao. Ký hiệu `~` tương ứng với thư mục người dùng, trên Windows thường là `%USERPROFILE%`. Mở phiên mới trong repo cần làm và thử *“Dùng frontend-harness để sửa menu tràn ở mobile rồi test lại trên route thật.”* Có thể gọi thẳng bằng `$frontend-harness` trong Codex, hoặc `/frontend-harness` trong Claude Code và Antigravity.
 
+Codex CLI và Antigravity CLI là hai host tham chiếu. Codex đã đọc playbook, sửa trang và chạy kiểm tra. Antigravity đã đọc và sửa trang, còn quyền chạy lệnh phụ thuộc chế độ phiên. Với một host mới, xác nhận host tìm thấy skill, đọc được playbook tương đối và có công cụ chạy bài kiểm tra của dự án. [Bằng chứng thử host](evals/media-trial/README.md#kiểm-tra-lại-hai-host).
+
 Với công cụ chat hỗ trợ đọc tệp, gửi `SKILL.md` cùng playbook liên quan và bối cảnh cần thiết của dự án, rồi yêu cầu áp dụng quy trình. Các thao tác sửa source, mở trình duyệt hoặc truy cập Figma dùng khả năng có sẵn trong phiên. CLI là phần cài tùy chọn. Khi dùng nội dung từ `frontend-harness skill-path`, đặt tên thư mục đích là `frontend-harness`.
 
 Skill đọc brief, repo và giao diện hiện hành. Nó chọn hướng dẫn cần thiết cho thiết kế, redesign, sửa UI, responsive, accessibility, UI native, Figma, ảnh, đồ họa 2D, biểu đồ, motion, shader, 3D hoặc kiểm thử. Khi brief cần một hướng thị giác mới, dùng các vai trò chữ và màu, nội dung thực tế và mục đích của màn hình để chọn hướng, rồi lưu quy tắc theo dự án.

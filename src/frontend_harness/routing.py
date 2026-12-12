@@ -61,12 +61,13 @@ MODES = {
     )),
     "redesign": Rule("redesign-and-repair", (
         "redesign", "rebrand", "refresh the design", "thiết kế lại", "làm lại giao diện", "đổi phong cách",
+        "làm mới giao diện", "làm mới bảng quản trị", "làm mới dashboard",
     )),
     "build": Rule("frontend-implementation", (
         "implement", "build", "design to code", "from figma", "chuyển thành code",
         "triển khai", "dựng giao diện", "viết code", "dựng web", "làm landing page", "code từ figma",
         "rồi tích hợp vào web", "rồi tích hợp vào trang web", "tích hợp ảnh", "tích hợp video",
-        "integrate into the website",
+        "integrate into the website", "gắn vào trang giới thiệu", "gắn vào trang web", "embed it on the website",
     )),
     "clone": Rule("interface-cloning", (
         "clone website", "clone a website", "clone this website", "clone web", "clone ui", "clone giao diện",
@@ -88,6 +89,7 @@ MODES = {
     )),
     "test": Rule("verification", (
         "test", "verify", "qa", "regression", "kiểm thử", "kiểm tra lại", "kiểm tra giao diện",
+        "kiểm tra trên điện thoại", "kiểm tra trên mobile",
     )),
 }
 
@@ -120,7 +122,7 @@ CAPABILITIES = {
     )),
     "video": Rule("video-assets", (
         "video", "clip", "remotion", "text to video", "image to video", "b roll",
-        "phim", "đoạn phim", "video nền",
+        "đoạn phim", "tạo phim", "sinh phim", "phim giới thiệu", "phim nền", "video nền",
     )),
     "brand-assets": Rule("brand-assets", (
         "logo", "wordmark", "brand kit", "brandkit", "favicon", "app icon", "icon set",
@@ -202,7 +204,7 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
     prompt_only = bool(PROMPT_ONLY.matches(normalized))
     design_only = bool(DESIGN_ONLY.matches(normalized)) or prompt_only
     if design_only and not modes:
-        selected = [key for key in selected if key not in {"build", "clone"}]
+        selected = [key for key in selected if key not in {"build", "clone", "fix"}]
         selected = list(dict.fromkeys(["plan", "design", *selected]))
     if not selected:
         by_mode["design"] = CREATIVE_INTENT.matches(normalized)
@@ -221,12 +223,15 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
     cap_set = set(selected_caps)
     references = ["product-discovery"] if modes_set & {"plan", "design", "redesign"} else []
     references.extend(MODES[key].reference for key in selected if key not in {"audit", "test"})
+    if "redesign" in modes_set:
+        references.append("visual-direction")
     references.extend(
         CAPABILITIES[key].reference
         for key in selected_caps
         if key != "accessibility" and (
             key not in {"browser-ui", "responsive", "native-ui"}
-            or bool(modes_set & {"design", "build", "redesign", "fix", "clone"})
+            or (bool(modes_set & {"design", "build", "redesign", "fix", "clone"})
+                and (not design_only or bool(modes_set & {"build", "clone"})))
         )
     )
     if "clone" in modes_set:
@@ -277,7 +282,7 @@ def suggest(request: str, modes=(), capabilities=()) -> dict:
         "capabilities": selected_caps,
         "needs_review": (
             (not modes and not any(by_mode.values()))
-            or ("plan" in modes_set and bool(modes_set & {"build", "redesign", "fix"}))
+            or (not design_only and "plan" in modes_set and bool(modes_set & {"build", "redesign", "fix"}))
         ),
         "references": [f"references/{key}.md" for key in dict.fromkeys(references)],
         "matches": {
